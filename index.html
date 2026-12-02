@@ -408,6 +408,11 @@ body.standalone .page{padding-bottom:calc(34px + env(safe-area-inset-bottom));
   font-size:20px;font-weight:800;display:grid;place-items:center}
 .idea .go:disabled{background:var(--s2);color:var(--mute);cursor:default}
 .ideahint{margin:-6px 0 14px;color:var(--mute);font-size:12.5px;font-weight:600}
+.ideahint.err{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:12px;
+  background:color-mix(in srgb,var(--pk) 14%,transparent);color:var(--ink);line-height:1.4}
+.ideahint.err b{flex:1;font-weight:600}
+.ideahint.err .lnk{flex:none;border:0;background:transparent;color:var(--mute);font:inherit;
+  font-size:12px;font-weight:800;text-decoration:underline;padding:0}
 .is-phone .idea input,.is-phone .idea .mic,.is-phone .idea .go{border-radius:14px;background:var(--fill2)}
 .is-phone .idea .go{background:var(--pw);color:var(--pwi)}
 .is-phone .idea .mic.rec{background:var(--hot);color:#fff}
@@ -466,6 +471,24 @@ body.standalone .page{padding-bottom:calc(34px + env(safe-area-inset-bottom));
 .is-phone .frow{border-top:.5px solid var(--sep);padding:11px 13px;font-size:14px}
 .is-phone .frow .fl{color:var(--lab2)}
 .is-phone .frow b,.is-phone .frow .fv{color:var(--ptxt)}
+
+.tape.ed{cursor:pointer}
+.tadd{align-items:center;gap:8px;margin-top:10px}
+.tadd .tl{flex:none;color:var(--mute);font-size:12.5px;font-weight:700}
+.tadd input[type=time]{flex:1;min-width:0}
+.is-phone .tadd .tl{color:var(--lab2);font-size:14px}
+.frow .tx.ed{color:var(--mute)}
+.frow .tx.ed:hover{color:var(--ink)}
+.frow .tx.yes{color:var(--ok,#5BD98A);font-size:15px;font-weight:800}
+.frow.ed{flex-wrap:wrap;gap:6px;padding:9px 10px}
+.frow .fi{min-height:36px;padding:0 9px;border:1px solid var(--line);border-radius:10px;
+  background:var(--s2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;min-width:0}
+.frow .fi-sel,.frow select.fi{flex:1 1 100%}
+.frow .fi-number{flex:1 1 70px;width:70px}
+.frow .fi-text{flex:1 1 100%}
+.frow .fi-time{flex:0 0 auto;width:104px}
+.is-phone .frow .fi{background:var(--fill);border:.5px solid var(--glass-edge);color:var(--ptxt);min-height:40px;font-size:14px}
+.is-phone .frow .tx.ed{color:var(--lab2)}
 
 /* ===== analitikada tarix aralığı ===== */
 .rng{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
@@ -705,6 +728,7 @@ const SVG={
  food:'<path d="M7 3v6.4a2 2 0 0 0 4 0V3M9 9.4V21"/><path d="M16.4 3c1.5 2.4 1.9 5 1.9 7h-2.9v11"/>',
  gym:'<path d="M3 9.5v5M6.4 7v10M17.6 7v10M21 9.5v5M6.4 12h11.2"/>',
  mic:'<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/>',
+pen:'<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 6.5l3 3"/>',
  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/>'};
 function ico(n,sz){const w=document.createElementNS('http://www.w3.org/2000/svg','svg');
   w.setAttribute('viewBox','0 0 24 24');w.setAttribute('width',sz||18);w.setAttribute('height',sz||18);
@@ -837,7 +861,7 @@ const DEFCATS=[
 const KEY='lwos-proto-1';
 /* Məlumat: Teymurun '17 noyabr – 2 dekabr tam hesabat' faylından. Başqa heç nə yoxdur. */
 const DV='2026-12-02-txt2';
-const IMPORT={"last":"2026-12-02","smoke":[1794888000000,1794890700000,1794893400000,1794896100000,1794898800000,1794901500000,1794904200000,1794906900000,1794909600000,1794912300000,1794915000000,1794917700000,1794920400000,1794923100000,1794925800000,1794928500000,1794931200000,1794933900000,1794936600000,1794939300000,1794942000000,1794974400000,1794977100000,1794979800000,1794982500000,1794985200000,1794987900000,1794990600000,1794993300000,1794996000000,1794998700000,1795001400000,1795004100000,1795006800000,1795009500000,1795012200000,1795014900000,1795017600000,1795020300000,1795023000000,1795025700000,1795028400000,1795060800000,1795063320000,1795065900000,1795068480000,1795071060000,1795073640000,1795076220000,1795078800000,1795081320000,1795083900000,1795086480000,1795089060000,1795091640000,1795094220000,1795096800000,1795099320000,1795101900000,1795104480000,1795107060000,1795109640000,1795112220000,1795114800000,1795147200000,1795150800000,1795154400000,1795158000000,1795161600000,1795165200000,1795168800000,1795172400000,1795176000000,1795179600000,1795183200000,1795186800000,1795190400000,1795194000000,1795197600000,1795201200000,1795233600000,1795235820000,1795238100000,1795240320000,1795242600000,1795244820000,1795247100000,1795249320000,1795251600000,1795253820000,1795256100000,1795258320000,1795260600000,1795262820000,1795265100000,1795267320000,1795269600000,1795271820000,1795274100000,1795276320000,1795278600000,1795280820000,1795283100000,1795285320000,1795287600000,1795320000000,1795324860000,1795329780000,1795334700000,1795339620000,1795344540000,1795349400000,1795354320000,1795359240000,1795364160000,1795369080000,1795374000000,1795406400000,1795409760000,1795413120000,1795416480000,1795419900000,1795423260000,1795426620000,1795429980000,1795433400000,1795436760000,1795440120000,1795443480000,1795446900000,1795450260000,1795453620000,1795456980000,1795460400000,1795492800000,1795496640000,1795500480000,1795504320000,1795508220000,1795512060000,1795515900000,1795519800000,1795523640000,1795527480000,1795531320000,1795535220000,1795539060000,1795542900000,1795546800000,1795579200000,1795584600000,1795590000000,1795595400000,1795600800000,1795606200000,1795611600000,1795617000000,1795622400000,1795627800000,1795633200000,1795665600000,1795669200000,1795672800000,1795676400000,1795680000000,1795683600000,1795687200000,1795690800000,1795694400000,1795698000000,1795701600000,1795705200000,1795708800000,1795712400000,1795716000000,1795719600000,1795752000000,1795755000000,1795758000000,1795761000000,1795764000000,1795767000000,1795770000000,1795773000000,1795776000000,1795779000000,1795782000000,1795785000000,1795788000000,1795791000000,1795794000000,1795797000000,1795800000000,1795803000000,1795806000000,1795838400000,1795840920000,1795843500000,1795846080000,1795848660000,1795851240000,1795853820000,1795856400000,1795858920000,1795861500000,1795864080000,1795866660000,1795869240000,1795871820000,1795874400000,1795876920000,1795879500000,1795882080000,1795884660000,1795887240000,1795889820000,1795892400000,1795924800000,1795928160000,1795931520000,1795934880000,1795938300000,1795941660000,1795945020000,1795948380000,1795951800000,1795955160000,1795958520000,1795961880000,1795965300000,1795968660000,1795972020000,1795975380000,1795978800000,1796011200000,1796013720000,1796016300000,1796018880000,1796021460000,1796024040000,1796026620000,1796029200000,1796031720000,1796034300000,1796036880000,1796039460000,1796042040000,1796044620000,1796047200000,1796049720000,1796052300000,1796054880000,1796057460000,1796060040000,1796062620000,1796065200000,1796097600000,1796100600000,1796103600000,1796106600000,1796109600000,1796112600000,1796115600000,1796118600000,1796121600000,1796124600000,1796127600000,1796130600000,1796133600000,1796136600000,1796139600000,1796142600000,1796145600000,1796148600000,1796151600000,1796184000000,1796187600000,1796191200000,1796194800000,1796198400000,1796202000000,1796205600000,1796209200000,1796212800000,1796216400000,1796220000000,1796223600000,1796227200000,1796230800000,1796234400000,1796238000000],"money":[{"id":"e202611170","day":"2026-11-17","cat":"metro","amt":1.2,"auto":false,"at":1794891600000},{"id":"e202611171","day":"2026-11-17","cat":"ev","amt":2.15,"auto":false,"at":1794900240000},{"id":"e202611172","day":"2026-11-17","cat":"siqaret","amt":4.6,"auto":false,"at":1794908880000},{"id":"e202611173","day":"2026-11-17","cat":"aile","amt":20.0,"auto":false,"at":1794917520000},{"id":"e202611174","day":"2026-11-17","cat":"siqaret","amt":5.4,"auto":false,"at":1794926160000},{"id":"e202611175","day":"2026-11-17","cat":"bayir","amt":1.79,"auto":false,"at":1794934800000},{"id":"e202611180","day":"2026-11-18","cat":"metro","amt":1.2,"auto":false,"at":1794978000000},{"id":"e202611181","day":"2026-11-18","cat":"dost","amt":19.25,"auto":false,"at":1794986640000},{"id":"e202611182","day":"2026-11-18","cat":"digrxrclr","amt":5.0,"auto":false,"at":1794995280000},{"id":"e202611183","day":"2026-11-18","cat":"ev","amt":12.0,"auto":false,"at":1795003920000},{"id":"e202611184","day":"2026-11-18","cat":"ev","amt":11.16,"auto":false,"at":1795012560000},{"id":"e202611185","day":"2026-11-18","cat":"aile","amt":30.0,"auto":false,"at":1795021200000},{"id":"e202611190","day":"2026-11-19","cat":"siqaret","amt":5.4,"auto":false,"at":1795064400000},{"id":"e202611191","day":"2026-11-19","cat":"bayir","amt":1.0,"auto":false,"at":1795069800000},{"id":"e202611192","day":"2026-11-19","cat":"metro","amt":1.2,"auto":false,"at":1795075200000},{"id":"e202611193","day":"2026-11-19","cat":"siqaret","amt":4.6,"auto":false,"at":1795080600000},{"id":"e202611194","day":"2026-11-19","cat":"aile","amt":15.0,"auto":false,"at":1795086000000},{"id":"e202611195","day":"2026-11-19","cat":"ev","amt":12.0,"auto":false,"at":1795091400000},{"id":"e202611196","day":"2026-11-19","cat":"taksi","amt":28.0,"auto":false,"at":1795096800000},{"id":"e202611197","day":"2026-11-19","cat":"yenipc","amt":1950.0,"auto":false,"at":1795102200000},{"id":"e202611198","day":"2026-11-19","cat":"yenipc","amt":20.0,"auto":false,"at":1795107600000},{"id":"e202611200","day":"2026-11-20","cat":"digrxrclr","amt":11.0,"auto":false,"at":1795150800000},{"id":"e202611201","day":"2026-11-20","cat":"metro","amt":1.8,"auto":false,"at":1795165200000},{"id":"e202611202","day":"2026-11-20","cat":"siqaret","amt":10.0,"auto":false,"at":1795179600000},{"id":"e202611203","day":"2026-11-20","cat":"aile","amt":15.0,"auto":false,"at":1795194000000},{"id":"e202611210","day":"2026-11-21","cat":"kommunal","amt":3.0,"auto":false,"at":1795237200000},{"id":"e202611211","day":"2026-11-21","cat":"bayir","amt":9.34,"auto":false,"at":1795245840000},{"id":"e202611212","day":"2026-11-21","cat":"aile","amt":15.0,"auto":false,"at":1795254480000},{"id":"e202611213","day":"2026-11-21","cat":"monitor","amt":150.0,"auto":false,"at":1795263120000},{"id":"e202611214","day":"2026-11-21","cat":"ev","amt":2.89,"auto":false,"at":1795271760000},{"id":"e202611215","day":"2026-11-21","cat":"kontur","amt":17.0,"auto":false,"at":1795280400000},{"id":"e202611220","day":"2026-11-22","cat":"siqaret","amt":4.7,"auto":false,"at":1795323600000},{"id":"e202611221","day":"2026-11-22","cat":"bayir","amt":36.0,"auto":false,"at":1795330800000},{"id":"e202611222","day":"2026-11-22","cat":"aile","amt":100.0,"auto":false,"at":1795338000000},{"id":"e202611223","day":"2026-11-22","cat":"taksi","amt":4.7,"auto":false,"at":1795345200000},{"id":"e202611224","day":"2026-11-22","cat":"taksi","amt":5.0,"auto":false,"at":1795352400000},{"id":"e202611225","day":"2026-11-22","cat":"metro","amt":1.2,"auto":false,"at":1795359600000},{"id":"e202611226","day":"2026-11-22","cat":"taksi","amt":5.9,"auto":false,"at":1795366800000},{"id":"e202611230","day":"2026-11-23","cat":"ev","amt":14.5,"auto":false,"at":1795431600000},{"id":"e202611240","day":"2026-11-24","cat":"xestexana","amt":28.0,"auto":false,"at":1795496400000},{"id":"e202611241","day":"2026-11-24","cat":"taksi","amt":22.0,"auto":false,"at":1795510800000},{"id":"e202611242","day":"2026-11-24","cat":"ev","amt":9.55,"auto":false,"at":1795525200000},{"id":"e202611243","day":"2026-11-24","cat":"aile","amt":10.0,"auto":false,"at":1795539600000},{"id":"e202611250","day":"2026-11-25","cat":"siqaret","amt":10.0,"auto":false,"at":1795582800000},{"id":"e202611251","day":"2026-11-25","cat":"ev","amt":4.34,"auto":false,"at":1795604400000},{"id":"e202611252","day":"2026-11-25","cat":"kommunal","amt":25.0,"auto":false,"at":1795626000000},{"id":"e202611260","day":"2026-11-26","cat":"siqaret","amt":5.0,"auto":false,"at":1795669200000},{"id":"e202611261","day":"2026-11-26","cat":"ev","amt":20.0,"auto":false,"at":1795680000000},{"id":"e202611262","day":"2026-11-26","cat":"metro","amt":1.2,"auto":false,"at":1795690800000},{"id":"e202611263","day":"2026-11-26","cat":"kontur","amt":2.0,"auto":false,"at":1795701600000},{"id":"e202611264","day":"2026-11-26","cat":"kontur","amt":0.86,"auto":false,"at":1795712400000},{"id":"e202611270","day":"2026-11-27","cat":"siqaret","amt":17.0,"auto":false,"at":1795755600000},{"id":"e202611271","day":"2026-11-27","cat":"taksi","amt":7.0,"auto":false,"at":1795770000000},{"id":"e202611272","day":"2026-11-27","cat":"bayir","amt":15.0,"auto":false,"at":1795784400000},{"id":"e202611273","day":"2026-11-27","cat":"metro","amt":0.6,"auto":false,"at":1795798800000},{"id":"e202611280","day":"2026-11-28","cat":"ev","amt":4.0,"auto":false,"at":1795842000000},{"id":"e202611281","day":"2026-11-28","cat":"aile","amt":25.0,"auto":false,"at":1795848120000},{"id":"e202611282","day":"2026-11-28","cat":"taksi","amt":5.0,"auto":false,"at":1795854300000},{"id":"e202611283","day":"2026-11-28","cat":"bayir","amt":15.0,"auto":false,"at":1795860480000},{"id":"e202611284","day":"2026-11-28","cat":"ev","amt":4.9,"auto":false,"at":1795866660000},{"id":"e202611285","day":"2026-11-28","cat":"siqaret","amt":11.0,"auto":false,"at":1795872840000},{"id":"e202611286","day":"2026-11-28","cat":"bayir","amt":18.0,"auto":false,"at":1795879020000},{"id":"e202611287","day":"2026-11-28","cat":"taksi","amt":5.7,"auto":false,"at":1795885200000},{"id":"e202611290","day":"2026-11-29","cat":"bayir","amt":4.6,"auto":false,"at":1795928400000},{"id":"e202611291","day":"2026-11-29","cat":"ev","amt":7.6,"auto":false,"at":1795971600000},{"id":"e202611300","day":"2026-11-30","cat":"metro","amt":0.6,"auto":false,"at":1796014800000},{"id":"e202611301","day":"2026-11-30","cat":"siqaret","amt":4.6,"auto":false,"at":1796022000000},{"id":"e202611302","day":"2026-11-30","cat":"bayir","amt":2.2,"auto":false,"at":1796029200000},{"id":"e202611303","day":"2026-11-30","cat":"bayir","amt":6.0,"auto":false,"at":1796036400000},{"id":"e202611304","day":"2026-11-30","cat":"siqaret","amt":10.0,"auto":false,"at":1796043600000},{"id":"e202611305","day":"2026-11-30","cat":"ev","amt":6.55,"auto":false,"at":1796050800000},{"id":"e202611306","day":"2026-11-30","cat":"aile","amt":100.0,"auto":false,"at":1796058000000},{"id":"e202612010","day":"2026-12-01","cat":"ev","amt":2.0,"auto":false,"at":1796101200000},{"id":"e202612011","day":"2026-12-01","cat":"metro","amt":1.2,"auto":false,"at":1796115600000},{"id":"e202612012","day":"2026-12-01","cat":"ev","amt":14.8,"auto":false,"at":1796130000000},{"id":"e202612013","day":"2026-12-01","cat":"aile","amt":5.0,"auto":false,"at":1796144400000},{"id":"e202612020","day":"2026-12-02","cat":"bayir","amt":6.85,"auto":false,"at":1796187600000},{"id":"e202612021","day":"2026-12-02","cat":"siqaret","amt":4.6,"auto":false,"at":1796209200000},{"id":"e202612022","day":"2026-12-02","cat":"aile","amt":7.0,"auto":false,"at":1796230800000}],"cats":[{"id":"siqaret","name":"Siqaret","color":"#FF4F8B"},{"id":"bayir","name":"Gündəlik bayırdakı xərclər","color":"#FFB36B"},{"id":"ev","name":"Ev üçün xərclər","color":"#5BD98A"},{"id":"aile","name":"Ailə","color":"#7AA2E3"},{"id":"taksi","name":"Taksi xərcləri","color":"#E0C45A"},{"id":"dost","name":"Dostlarla xərclər","color":"#A996E0"},{"id":"kiraye","name":"Kirayə ödənişi","color":"#6FD8D8"},{"id":"kommunal","name":"Kommunal və internet","color":"#FF6B6B"},{"id":"kredit","name":"Kredit ödənişi","color":"#9BD15B"},{"id":"metro","name":"Metro","color":"#FF8A4C"},{"id":"digrxrclr","name":"Digər xərclər","color":"#3FD5E6"},{"id":"yenipc","name":"Yeni pc","color":"#C8A2FF"},{"id":"monitor","name":"Monitor","color":"#7CE0B0"},{"id":"kontur","name":"Kontur","color":"#FFD166"},{"id":"xestexana","name":"Xestexana","color":"#EF8FA8"}],"sport":{"2026-11-17":{"pushup":20},"2026-11-18":{"pushup":25}},"book":{"2026-11-17":10,"2026-11-23":10,"2026-11-29":10,"2026-11-30":15,"2026-12-01":10},"btitle":"Quran","btotal":565,"bread":95,"bookEv":[{"id":"b20261117","day":"2026-11-17","n":10,"at":1794936600000},{"id":"b20261123","day":"2026-11-23","n":10,"at":1795455000000},{"id":"b20261129","day":"2026-11-29","n":10,"at":1795973400000},{"id":"b20261130","day":"2026-11-30","n":15,"at":1796059800000},{"id":"b20261201","day":"2026-12-01","n":10,"at":1796146200000}],"sportEv":[{"id":"s20261117pushup","day":"2026-11-17","ex":"pushup","n":20,"at":1794924000000},{"id":"s20261118pushup","day":"2026-11-18","ex":"pushup","n":25,"at":1795010400000}]};
+const IMPORT={"last":"2026-12-02","smoke":[1794888000000,1794890700000,1794893400000,1794896100000,1794898800000,1794901500000,1794904200000,1794906900000,1794909600000,1794912300000,1794915000000,1794917700000,1794920400000,1794923100000,1794925800000,1794928500000,1794931200000,1794933900000,1794936600000,1794939300000,1794942000000,1794974400000,1794977100000,1794979800000,1794982500000,1794985200000,1794987900000,1794990600000,1794993300000,1794996000000,1794998700000,1795001400000,1795004100000,1795006800000,1795009500000,1795012200000,1795014900000,1795017600000,1795020300000,1795023000000,1795025700000,1795028400000,1795060800000,1795063320000,1795065900000,1795068480000,1795071060000,1795073640000,1795076220000,1795078800000,1795081320000,1795083900000,1795086480000,1795089060000,1795091640000,1795094220000,1795096800000,1795099320000,1795101900000,1795104480000,1795107060000,1795109640000,1795112220000,1795114800000,1795147200000,1795150800000,1795154400000,1795158000000,1795161600000,1795165200000,1795168800000,1795172400000,1795176000000,1795179600000,1795183200000,1795186800000,1795190400000,1795194000000,1795197600000,1795201200000,1795233600000,1795235820000,1795238100000,1795240320000,1795242600000,1795244820000,1795247100000,1795249320000,1795251600000,1795253820000,1795256100000,1795258320000,1795260600000,1795262820000,1795265100000,1795267320000,1795269600000,1795271820000,1795274100000,1795276320000,1795278600000,1795280820000,1795283100000,1795285320000,1795287600000,1795320000000,1795324860000,1795329780000,1795334700000,1795339620000,1795344540000,1795349400000,1795354320000,1795359240000,1795364160000,1795369080000,1795374000000,1795406400000,1795409760000,1795413120000,1795416480000,1795419900000,1795423260000,1795426620000,1795429980000,1795433400000,1795436760000,1795440120000,1795443480000,1795446900000,1795450260000,1795453620000,1795456980000,1795460400000,1795492800000,1795496640000,1795500480000,1795504320000,1795508220000,1795512060000,1795515900000,1795519800000,1795523640000,1795527480000,1795531320000,1795535220000,1795539060000,1795542900000,1795546800000,1795579200000,1795584600000,1795590000000,1795595400000,1795600800000,1795606200000,1795611600000,1795617000000,1795622400000,1795627800000,1795633200000,1795665600000,1795669200000,1795672800000,1795676400000,1795680000000,1795683600000,1795687200000,1795690800000,1795694400000,1795698000000,1795701600000,1795705200000,1795708800000,1795712400000,1795716000000,1795719600000,1795752000000,1795755000000,1795758000000,1795761000000,1795764000000,1795767000000,1795770000000,1795773000000,1795776000000,1795779000000,1795782000000,1795785000000,1795788000000,1795791000000,1795794000000,1795797000000,1795800000000,1795803000000,1795806000000,1795838400000,1795840920000,1795843500000,1795846080000,1795848660000,1795851240000,1795853820000,1795856400000,1795858920000,1795861500000,1795864080000,1795866660000,1795869240000,1795871820000,1795874400000,1795876920000,1795879500000,1795882080000,1795884660000,1795887240000,1795889820000,1795892400000,1795924800000,1795928160000,1795931520000,1795934880000,1795938300000,1795941660000,1795945020000,1795948380000,1795951800000,1795955160000,1795958520000,1795961880000,1795965300000,1795968660000,1795972020000,1795975380000,1795978800000,1796011200000,1796013720000,1796016300000,1796018880000,1796021460000,1796024040000,1796026620000,1796029200000,1796031720000,1796034300000,1796036880000,1796039460000,1796042040000,1796044620000,1796047200000,1796049720000,1796052300000,1796054880000,1796057460000,1796060040000,1796062620000,1796065200000,1796097600000,1796100600000,1796103600000,1796106600000,1796109600000,1796112600000,1796115600000,1796118600000,1796121600000,1796124600000,1796127600000,1796130600000,1796133600000,1796136600000,1796139600000,1796142600000,1796145600000,1796148600000,1796151600000,1796184000000,1796187600000,1796191200000,1796194800000,1796198400000,1796202000000,1796205600000,1796209200000,1796212800000,1796216400000,1796220000000,1796223600000,1796227200000,1796230800000,1796234400000,1796238000000],"money":[{"id":"e202611170","day":"2026-11-17","cat":"metro","amt":1.2,"auto":false,"at":1794891600000},{"id":"e202611171","day":"2026-11-17","cat":"ev","amt":2.15,"auto":false,"at":1794900240000},{"id":"e202611172","day":"2026-11-17","cat":"siqaret","amt":4.6,"auto":false,"at":1794908880000},{"id":"e202611173","day":"2026-11-17","cat":"aile","amt":20.0,"auto":false,"at":1794917520000},{"id":"e202611174","day":"2026-11-17","cat":"siqaret","amt":5.4,"auto":false,"at":1794926160000},{"id":"e202611175","day":"2026-11-17","cat":"bayir","amt":1.79,"auto":false,"at":1794934800000},{"id":"e202611180","day":"2026-11-18","cat":"metro","amt":1.2,"auto":false,"at":1794978000000},{"id":"e202611181","day":"2026-11-18","cat":"dost","amt":19.25,"auto":false,"at":1794986640000},{"id":"e202611182","day":"2026-11-18","cat":"digrxrclr","amt":5.0,"auto":false,"at":1794995280000},{"id":"e202611183","day":"2026-11-18","cat":"ev","amt":12.0,"auto":false,"at":1795003920000},{"id":"e202611184","day":"2026-11-18","cat":"ev","amt":11.16,"auto":false,"at":1795012560000},{"id":"e202611185","day":"2026-11-18","cat":"aile","amt":30.0,"auto":false,"at":1795021200000},{"id":"e202611190","day":"2026-11-19","cat":"siqaret","amt":5.4,"auto":false,"at":1795064400000},{"id":"e202611191","day":"2026-11-19","cat":"bayir","amt":1.0,"auto":false,"at":1795069800000},{"id":"e202611192","day":"2026-11-19","cat":"metro","amt":1.2,"auto":false,"at":1795075200000},{"id":"e202611193","day":"2026-11-19","cat":"siqaret","amt":4.6,"auto":false,"at":1795080600000},{"id":"e202611194","day":"2026-11-19","cat":"aile","amt":15.0,"auto":false,"at":1795086000000},{"id":"e202611195","day":"2026-11-19","cat":"ev","amt":12.0,"auto":false,"at":1795091400000},{"id":"e202611196","day":"2026-11-19","cat":"taksi","amt":28.0,"auto":false,"at":1795096800000},{"id":"e202611197","day":"2026-11-19","cat":"yenipc","amt":1950.0,"auto":false,"at":1795102200000},{"id":"e202611198","day":"2026-11-19","cat":"yenipc","amt":20.0,"auto":false,"at":1795107600000},{"id":"e202611200","day":"2026-11-20","cat":"digrxrclr","amt":11.0,"auto":false,"at":1795150800000},{"id":"e202611201","day":"2026-11-20","cat":"metro","amt":1.8,"auto":false,"at":1795165200000},{"id":"e202611202","day":"2026-11-20","cat":"siqaret","amt":10.0,"auto":false,"at":1795179600000},{"id":"e202611203","day":"2026-11-20","cat":"aile","amt":15.0,"auto":false,"at":1795194000000},{"id":"e202611210","day":"2026-11-21","cat":"kommunal","amt":3.0,"auto":false,"at":1795237200000},{"id":"e202611211","day":"2026-11-21","cat":"bayir","amt":9.34,"auto":false,"at":1795245840000},{"id":"e202611212","day":"2026-11-21","cat":"aile","amt":15.0,"auto":false,"at":1795254480000},{"id":"e202611213","day":"2026-11-21","cat":"monitor","amt":150.0,"auto":false,"at":1795263120000},{"id":"e202611214","day":"2026-11-21","cat":"ev","amt":2.89,"auto":false,"at":1795271760000},{"id":"e202611215","day":"2026-11-21","cat":"kontur","amt":17.0,"auto":false,"at":1795280400000},{"id":"e202611220","day":"2026-11-22","cat":"siqaret","amt":4.7,"auto":false,"at":1795323600000},{"id":"e202611221","day":"2026-11-22","cat":"bayir","amt":36.0,"auto":false,"at":1795330800000},{"id":"e202611222","day":"2026-11-22","cat":"aile","amt":100.0,"auto":false,"at":1795338000000},{"id":"e202611223","day":"2026-11-22","cat":"taksi","amt":4.7,"auto":false,"at":1795345200000},{"id":"e202611224","day":"2026-11-22","cat":"taksi","amt":5.0,"auto":false,"at":1795352400000},{"id":"e202611225","day":"2026-11-22","cat":"metro","amt":1.2,"auto":false,"at":1795359600000},{"id":"e202611226","day":"2026-11-22","cat":"taksi","amt":5.9,"auto":false,"at":1795366800000},{"id":"e202611230","day":"2026-11-23","cat":"ev","amt":14.5,"auto":false,"at":1795431600000},{"id":"e202611240","day":"2026-11-24","cat":"xestexana","amt":28.0,"auto":false,"at":1795496400000},{"id":"e202611241","day":"2026-11-24","cat":"taksi","amt":22.0,"auto":false,"at":1795510800000},{"id":"e202611242","day":"2026-11-24","cat":"ev","amt":9.55,"auto":false,"at":1795525200000},{"id":"e202611243","day":"2026-11-24","cat":"aile","amt":10.0,"auto":false,"at":1795539600000},{"id":"e202611250","day":"2026-11-25","cat":"siqaret","amt":10.0,"auto":false,"at":1795582800000},{"id":"e202611251","day":"2026-11-25","cat":"ev","amt":4.34,"auto":false,"at":1795604400000},{"id":"e202611252","day":"2026-11-25","cat":"kommunal","amt":25.0,"auto":false,"at":1795626000000},{"id":"e202611260","day":"2026-11-26","cat":"siqaret","amt":5.0,"auto":false,"at":1795669200000},{"id":"e202611261","day":"2026-11-26","cat":"ev","amt":20.0,"auto":false,"at":1795680000000},{"id":"e202611262","day":"2026-11-26","cat":"metro","amt":1.2,"auto":false,"at":1795690800000},{"id":"e202611263","day":"2026-11-26","cat":"kontur","amt":2.0,"auto":false,"at":1795701600000},{"id":"e202611264","day":"2026-11-26","cat":"kontur","amt":0.86,"auto":false,"at":1795712400000},{"id":"e202611270","day":"2026-11-27","cat":"siqaret","amt":17.0,"auto":false,"at":1795755600000},{"id":"e202611271","day":"2026-11-27","cat":"taksi","amt":7.0,"auto":false,"at":1795770000000},{"id":"e202611272","day":"2026-11-27","cat":"bayir","amt":15.0,"auto":false,"at":1795784400000},{"id":"e202611273","day":"2026-11-27","cat":"metro","amt":0.6,"auto":false,"at":1795798800000},{"id":"e202611280","day":"2026-11-28","cat":"ev","amt":4.0,"auto":false,"at":1795842000000},{"id":"e202611281","day":"2026-11-28","cat":"aile","amt":25.0,"auto":false,"at":1795848120000},{"id":"e202611282","day":"2026-11-28","cat":"taksi","amt":5.0,"auto":false,"at":1795854300000},{"id":"e202611283","day":"2026-11-28","cat":"bayir","amt":15.0,"auto":false,"at":1795860480000},{"id":"e202611284","day":"2026-11-28","cat":"ev","amt":4.9,"auto":false,"at":1795866660000},{"id":"e202611285","day":"2026-11-28","cat":"siqaret","amt":11.0,"auto":false,"at":1795872840000},{"id":"e202611286","day":"2026-11-28","cat":"bayir","amt":18.0,"auto":false,"at":1795879020000},{"id":"e202611287","day":"2026-11-28","cat":"taksi","amt":5.7,"auto":false,"at":1795885200000},{"id":"e202611290","day":"2026-11-29","cat":"bayir","amt":4.6,"auto":false,"at":1795928400000},{"id":"e202611291","day":"2026-11-29","cat":"ev","amt":7.6,"auto":false,"at":1795971600000},{"id":"e202611300","day":"2026-11-30","cat":"metro","amt":0.6,"auto":false,"at":1796014800000},{"id":"e202611301","day":"2026-11-30","cat":"siqaret","amt":4.6,"auto":false,"at":1796022000000},{"id":"e202611302","day":"2026-11-30","cat":"bayir","amt":2.2,"auto":false,"at":1796029200000},{"id":"e202611303","day":"2026-11-30","cat":"bayir","amt":6.0,"auto":false,"at":1796036400000},{"id":"e202611304","day":"2026-11-30","cat":"siqaret","amt":10.0,"auto":false,"at":1796043600000},{"id":"e202611305","day":"2026-11-30","cat":"ev","amt":6.55,"auto":false,"at":1796050800000},{"id":"e202611306","day":"2026-11-30","cat":"aile","amt":100.0,"auto":false,"at":1796058000000},{"id":"e202612010","day":"2026-12-01","cat":"ev","amt":2.0,"auto":false,"at":1796101200000},{"id":"e202612011","day":"2026-12-01","cat":"metro","amt":1.2,"auto":false,"at":1796115600000},{"id":"e202612012","day":"2026-12-01","cat":"ev","amt":14.8,"auto":false,"at":1796130000000},{"id":"e202612013","day":"2026-12-01","cat":"aile","amt":5.0,"auto":false,"at":1796144400000},{"id":"e202612020","day":"2026-12-02","cat":"bayir","amt":6.85,"auto":false,"at":1796187600000},{"id":"e202612021","day":"2026-12-02","cat":"siqaret","amt":4.6,"auto":false,"at":1796209200000},{"id":"e202612022","day":"2026-12-02","cat":"aile","amt":7.0,"auto":false,"at":1796230800000}],"cats":[{"id":"siqaret","name":"Siqaret","color":"#FF4F8B"},{"id":"bayir","name":"Gündəlik bayırdakı xərclər","color":"#FFB36B"},{"id":"ev","name":"Ev üçün xərclər","color":"#5BD98A"},{"id":"aile","name":"Ailə","color":"#7AA2E3"},{"id":"taksi","name":"Taksi xərcləri","color":"#E0C45A"},{"id":"dost","name":"Dostlarla xərclər","color":"#A996E0"},{"id":"kiraye","name":"Kirayə ödənişi","color":"#6FD8D8"},{"id":"kommunal","name":"Kommunal və internet","color":"#FF6B6B"},{"id":"kredit","name":"Kredit ödənişi","color":"#9BD15B"},{"id":"metro","name":"Metro","color":"#FF8A4C"},{"id":"digrxrclr","name":"Digər xərclər","color":"#3FD5E6"},{"id":"yenipc","name":"Yeni pc","color":"#C8A2FF"},{"id":"monitor","name":"Monitor","color":"#7CE0B0"},{"id":"kontur","name":"Kontur","color":"#FFD166"},{"id":"xestexana","name":"Xestexana","color":"#EF8FA8"}],"sport":{"2026-11-17":{"pushup":20},"2026-11-18":{"pushup":25}},"book":{"2026-11-17":10,"2026-11-23":10,"2026-11-29":10,"2026-11-30":15,"2026-12-01":10},"btitle":"Quran","btotal":565,"bread":55,"bookEv":[{"id":"b20261117","day":"2026-11-17","n":10,"at":1794936600000},{"id":"b20261123","day":"2026-11-23","n":10,"at":1795455000000},{"id":"b20261129","day":"2026-11-29","n":10,"at":1795973400000},{"id":"b20261130","day":"2026-11-30","n":15,"at":1796059800000},{"id":"b20261201","day":"2026-12-01","n":10,"at":1796146200000}],"sportEv":[{"id":"s20261117pushup","day":"2026-11-17","ex":"pushup","n":20,"at":1794924000000},{"id":"s20261118pushup","day":"2026-11-18","ex":"pushup","n":25,"at":1795010400000}]};
 function seed(){
   const td=today();
   return{
@@ -994,11 +1018,13 @@ function agoShort(ms){const m=Math.floor((Date.now()-ms)/6e4);
   const h=Math.floor(m/60);return h<24?tf('ago.hour',h):tf('ago.day',Math.floor(h/24));}
 const hhmm=ms=>pad(new Date(ms).getHours())+':'+pad(new Date(ms).getMinutes());
 /* Zenith üslubunda yığın: son 3 qeyd, vaxt + izah + neçə əvvəl */
-let listOpen=false;
+let listOpen=false,rowEdit=null;
 function stack(items,total,full){
   if(!items.length)return null;
   return el('div',{},
-    el('div',{class:'tapes'},items.map((it,i)=>el('div',{class:'tape c'+(i%3),style:{zIndex:String(30-i)}},
+    el('div',{class:'tapes'},items.map((it,i)=>el('div',{class:'tape c'+(i%3)+(it.eid?' ed':''),
+      style:{zIndex:String(30-i)},title:it.eid?'Dəyişmək üçün toxun':null,
+      onclick:it.eid?(e=>{if(e.target.closest('.tx'))return;listOpen=true;rowEdit=it.eid;draw();}):null},
       el('span',{class:'tn'},it.pic?el('img',{src:it.pic,alt:''}):String(it.n)),
       el('span',{class:'tt'},el('b',{text:it.time}),el('small',{text:it.label})),
       el('span',{class:'tg',text:it.ago}),
@@ -1007,10 +1033,36 @@ function stack(items,total,full){
       onclick:()=>{listOpen=!listOpen;draw();}},
       el('span',{text:tf('cnt.entries',total)}),el('span',{class:'cv',text:listOpen?'▴':'▾'}))
       :(total>items.length&&el('div',{class:'tmore'},el('span',{text:tf('cnt.entries',total)}))),
-    listOpen&&full&&full.length?el('div',{class:'flist'},full.map(f=>el('div',{class:'frow'},
-      el('b',{text:f.time}),el('span',{class:'fl',text:f.label}),
-      f.val&&el('span',{class:'fv',text:f.val}),
-      f.del&&el('button',{class:'tx',text:'×','aria-label':'Sil',onclick:f.del})))):null);}
+    listOpen&&full&&full.length?el('div',{class:'flist'},full.map(f=>
+      (rowEdit===f.id&&f.ed)?editRow(f):el('div',{class:'frow'},
+        el('b',{text:f.time}),el('span',{class:'fl',text:f.label}),
+        f.val&&el('span',{class:'fv',text:f.val}),
+        f.ed&&el('button',{class:'tx ed','aria-label':'Dəyiş',title:'Dəyiş',
+          onclick:()=>{rowEdit=f.id;draw();}},ico('pen',14)),
+        f.del&&el('button',{class:'tx',text:'×','aria-label':'Sil',onclick:f.del})))):null);}
+
+/* bir qeydi yerindəcə dəyişmək */
+function editRow(f){
+  const v={},ins=[];
+  f.ed.fields.forEach(fl=>{
+    v[fl.k]=fl.value;
+    let n;
+    if(fl.type==='sel'){
+      n=el('select',{'aria-label':fl.lab||'',onchange:e=>{v[fl.k]=e.target.value;}},
+        fl.opts.map(o=>el('option',{value:o[0],selected:o[0]===fl.value,text:o[1]})));
+    }else{
+      n=el('input',{type:fl.type,value:String(fl.value),'aria-label':fl.lab||'',
+        step:fl.step||(fl.type==='number'?'1':null),min:fl.type==='number'?'0':null,
+        inputmode:fl.type==='number'?'decimal':null,
+        oninput:e=>{v[fl.k]=e.target.value;},
+        onkeydown:e=>{if(e.key==='Enter')ok();}});
+    }
+    n.classList.add('fi','fi-'+fl.type);
+    ins.push(n);});
+  const ok=()=>{rowEdit=null;f.ed.save(v);};
+  return el('div',{class:'frow ed'},ins,
+    el('button',{class:'tx yes',text:'✓','aria-label':'Yadda saxla',onclick:ok}),
+    el('button',{class:'tx',text:'×','aria-label':'Bağla',onclick:()=>{rowEdit=null;draw();}}));}
 
 let editing='';
 function numEdit(key,val,show,on,step){
@@ -1117,6 +1169,7 @@ function toTop(){try{scrollTo(0,0);}catch(e){}
 function act(fn){fn();syncSmokeMoney();save();draw();}
 const uid=()=>Math.random().toString(36).slice(2,9);
 const addSmoke=()=>act(()=>{S.smoke.push(Date.now());});
+const addSmokeAt=(day,hm)=>act(()=>{S.smoke.push(atTime(day,hm));S.smoke.sort((a,b)=>a-b);});
 const undoSmoke=()=>act(()=>{for(let i=S.smoke.length-1;i>=0;i--)if(ds(new Date(S.smoke[i]))===TD()){S.smoke.splice(i,1);break;}});
 const delSmoke=ts=>act(()=>{const i=S.smoke.indexOf(ts);if(i>=0)S.smoke.splice(i,1);});
 const addMoney=(amt,cat)=>act(()=>{S.money.push({id:uid(),day:TD(),cat:cat||'bayir',amt,auto:false,at:Date.now()});});
@@ -1302,11 +1355,11 @@ function dayNav(kind){
     el('div',{class:'dn-t'},el('b',{text:title}),el('span',{text:fmtLong(k)})),
     el('div',{class:'dn-b'},
       el('button',{'aria-label':'Əvvəlki gün',title:'Əvvəlki gün',disabled:k<=addDays(td,-730),
-        onclick:()=>{VD=addDays(k,-1);CAL=null;listOpen=false;draw();}},'‹'),
+        onclick:()=>{VD=addDays(k,-1);CAL=null;listOpen=false;rowEdit=null;draw();}},'‹'),
       el('button',{class:CAL?'on':'','aria-label':'Təqvim',title:'Təqvim','aria-pressed':String(!!CAL),
         onclick:()=>{CAL=CAL?null:k.slice(0,7);draw();}},ico('cal',16)),
       el('button',{'aria-label':'Növbəti gün',title:'Növbəti gün',disabled:k>=td,
-        onclick:()=>{const n=addDays(k,1);VD=n===td?null:n;CAL=null;listOpen=false;draw();}},'›')));}
+        onclick:()=>{const n=addDays(k,1);VD=n===td?null:n;CAL=null;listOpen=false;rowEdit=null;draw();}},'›')));}
 function calBox(kind){
   if(!CAL)return null;
   const mk=CAL,pp=mk.split('-').map(Number),nd=new Date(pp[0],pp[1],0).getDate();
@@ -1330,6 +1383,14 @@ function calBox(kind){
           el('b',{text:String(i+1)}),el('span',{text:v?fm(v):'·'}));})),
     el('div',{class:'cal-f'},el('span',{text:'Ay cəmi'}),el('b',{text:fm(Math.round(tot*100)/100)})));}
 const roNote=()=>el('div',{class:'hintline ro',text:'Keçmiş günə yazmaq olmur — yalnız baxış.'});
+/* 'HH:MM' → həmin günün vaxt möhürü */
+const atTime=(day,hm)=>{const p=String(hm||'12:00').split(':');
+  return new Date(day+'T'+pad(+p[0]||0)+':'+pad(+p[1]||0)+':00').getTime();};
+/* qeydlərdən günlük cəmi yenidən qur */
+function reSport(day){const d={};(S.sport.ev||[]).filter(e=>e.day===day).forEach(e=>{d[e.ex]=(d[e.ex]||0)+e.n;});
+  if(Object.keys(d).length)S.sport.log[day]=d;else delete S.sport.log[day];}
+function reBook(day){let n=0;(S.book.ev||[]).filter(e=>e.day===day).forEach(e=>{n+=e.n;});
+  if(n)S.book.log[day]=n;else delete S.book.log[day];}
 
 function cardSmoke(){
   const k=VK(),p=PAST(),n=smokeOn(k);
@@ -1343,22 +1404,34 @@ function cardSmoke(){
   else if(n<y)line=el('span',{text:tf('sm.less',y,y-n)});
   else if(n>y)line=el('span',{text:tf('sm.more',y,n-y)});
   else line=el('span',{text:tf('sm.same',y)});
-  const tapes=tod.slice(-3).reverse().map((x,j)=>({n:tod.length-j,time:hhmm(x.t),
+  const tapes=tod.slice(-3).reverse().map((x,j)=>({n:tod.length-j,time:hhmm(x.t),eid:'sm'+x.i,
     label:tf('sm.nth',lang()==='az'?ord(tod.length-j):(tod.length-j)),ago:p?hhmm(x.t):agoShort(x.t),del:()=>delSmoke(x.t)}));
+  const now=new Date();
+  const tm=el('input',{class:'n',type:'time','aria-label':'Saat',
+    value:p?'12:00':pad(now.getHours())+':'+pad(now.getMinutes())});
+  const addAt=()=>{if(tm.value)addSmokeAt(k,tm.value);};
+  tm.addEventListener('keydown',e=>{if(e.key==='Enter')addAt();});
+  const forgot=el('div',{class:'form tadd'},
+    el('span',{class:'tl',text:'Unutmuşam'}),tm,
+    el('button',{class:'go',text:'+','aria-label':'Unutduğun siqareti əlavə et',onclick:addAt}));
   return el('section',{class:'card glow'},
     el('div',{class:'ch'},el('h3',{text:'Siqaret'}),
       el('div',{class:'sub'},'hədəf: gündə ',numEdit('goal',S.set.smokeGoal,v=>String(v),v=>setOpt('smokeGoal',Math.round(v))))),
     dayNav('smoke'),calBox('smoke'),
-    stack(tapes,tod.length,tod.map((x,i)=>({time:hhmm(x.t),
-      label:tf('sm.nth',lang()==='az'?ord(i+1):(i+1)),del:()=>delSmoke(x.t)}))),
+    stack(tapes,tod.length,tod.map((x,i)=>({id:'sm'+x.i,time:hhmm(x.t),
+      label:tf('sm.nth',lang()==='az'?ord(i+1):(i+1)),del:()=>delSmoke(x.t),
+      ed:{fields:[{k:'t',type:'time',value:hhmm(x.t),lab:'Saat'}],
+        save:w=>act(()=>{const ix=S.smoke.indexOf(x.t);if(ix>=0)S.smoke[ix]=atTime(k,w.t);
+          S.smoke.sort((a,b)=>a-b);})}}))),
     el('div',{class:'num'},String(n),el('small',{text:'ədəd'})),
     el('div',{class:'meta'},line),
     el('div',{class:'meta'},last?el('span',{text:tf('sm.last',p?hhmm(last):ago(last),money(spent))})
       :el('span',{text:p?'Qeyd yoxdur':tf('sm.none')})),
-    p?roNote():el('div',{class:'meta'},'Paket ',numEdit('pack',S.set.pack,v=>money(v),v=>setOpt('pack',v),'0.1'),
+    !p&&el('div',{class:'meta'},'Paket ',numEdit('pack',S.set.pack,v=>money(v),v=>setOpt('pack',v),'0.1'),
       ' / ',numEdit('per',S.set.perPack,v=>String(v),v=>setOpt('perPack',Math.max(1,Math.round(v)))),
       ' ədəd · 1 siqaret ≈ ',el('b',{text:money(perCig())})),
-    !p&&el('button',{class:'tap',onclick:addSmoke},'Çəkdim',el('span',{class:'plus',text:'+1'})));}
+    !p&&el('button',{class:'tap',onclick:addSmoke},'Çəkdim',el('span',{class:'plus',text:'+1'})),
+    forgot);}
 
 let catEdit=false;
 function cardMoney(){
@@ -1400,9 +1473,14 @@ function cardMoney(){
     el('div',{},S.cats.map(row)),
     catEdit&&nw,
     !ro&&el('div',{class:'minor'},el('button',{text:catEdit?'Bitdi':'Bölmələri dəyiş',onclick:()=>{catEdit=!catEdit;draw();}})),
-    !catEdit&&stack(today_.slice(-3).reverse().map((x,j)=>({n:today_.length-j,time:hhmm(x.at),
+    !catEdit&&stack(today_.slice(-3).reverse().map((x,j)=>({n:today_.length-j,time:hhmm(x.at),eid:'mn'+x.id,
       label:catName(x.cat)+' · '+money(x.amt),ago:ro?hhmm(x.at):agoShort(x.at),del:()=>delMoney(x.id)})),today_.length,
-      today_.map(x=>({time:hhmm(x.at),label:catName(x.cat),val:money(x.amt),del:()=>delMoney(x.id)}))));}
+      today_.map(x=>({id:'mn'+x.id,time:hhmm(x.at),label:catName(x.cat),val:money(x.amt),del:()=>delMoney(x.id),
+        ed:{fields:[{k:'c',type:'sel',value:x.cat,lab:'Bölmə',opts:S.cats.map(c=>[c.id,c.name])},
+                    {k:'a',type:'number',value:x.amt,step:'0.01',lab:'Məbləğ'},
+                    {k:'t',type:'time',value:hhmm(x.at),lab:'Saat'}],
+          save:w=>act(()=>{const m=S.money.find(z=>z.id===x.id);if(!m)return;
+            m.cat=w.c;m.amt=Math.max(0,Math.round(+w.a*100)/100);m.at=atTime(m.day,w.t);})}}))));}
 
 function cardKcal(){
   const k=VK(),ro=PAST(),c=dayKcal(k),lim=S.set.kcal,p=Math.min(100,c/lim*100);
@@ -1453,9 +1531,14 @@ function cardKcal(){
     !ro&&el('div',{class:'chips'},['1 çay şəkərlə','1 şokolad','2 paxlava','1 alma','1 qutab'].map(t=>
       el('button',{text:t,onclick:()=>{const r=parseFood(t);addFood(t,r.reduce((a,b)=>a+b.kcal,0));}}))),
     !ro&&el('div',{class:'hintline'},el('b',{text:sweet})),
-    stack(list.slice(-3).reverse().map((x,j)=>({n:list.length-j,time:hhmm(x.at),pic:x.pic,
+    stack(list.slice(-3).reverse().map((x,j)=>({n:list.length-j,time:hhmm(x.at),pic:x.pic,eid:'fd'+x.id,
       label:x.t+' · '+x.kcal+' kkal',ago:ro?hhmm(x.at):agoShort(x.at),del:()=>delFood(x.id)})),list.length,
-      list.map(x=>({time:hhmm(x.at),label:x.t,val:x.kcal+' kkal',del:()=>delFood(x.id)}))));}
+      list.map(x=>({id:'fd'+x.id,time:hhmm(x.at),label:x.t,val:x.kcal+' kkal',del:()=>delFood(x.id),
+        ed:{fields:[{k:'n',type:'text',value:x.t,lab:'Yeməyin adı'},
+                    {k:'c',type:'number',value:x.kcal,step:'10',lab:'Kalori'},
+                    {k:'t',type:'time',value:hhmm(x.at),lab:'Saat'}],
+          save:w=>act(()=>{const f=S.food.find(z=>z.id===x.id);if(!f)return;
+            f.t=String(w.n||'').trim()||f.t;f.kcal=Math.max(0,Math.round(+w.c)||0);f.at=atTime(f.day,w.t);})}}))));}
 
 let exGroup='';
 function cardSport(){
@@ -1474,9 +1557,13 @@ function cardSport(){
   return el('section',{class:'card glow'},
     el('div',{class:'ch'},el('h3',{text:'İdman'}),el('div',{class:'sub',text:tf('sp.total',all)})),
     dayNav('sport'),calBox('sport'),
-    stack(sev.slice(-3).reverse().map((x,j)=>({n:sev.length-j,time:hhmm(x.at),
+    stack(sev.slice(-3).reverse().map((x,j)=>({n:sev.length-j,time:hhmm(x.at),eid:'sp'+x.id,
       label:x.n+' '+t(UNIT[(EXM[x.ex]||e0).u])+' · '+exName(x.ex),ago:ro?hhmm(x.at):agoShort(x.at),del:()=>delReps(x.id)})),sev.length,
-      sev.map(x=>({time:hhmm(x.at),label:exName(x.ex),val:'+'+x.n,del:()=>delReps(x.id)}))),
+      sev.map(x=>({id:'sp'+x.id,time:hhmm(x.at),label:exName(x.ex),val:'+'+x.n,del:()=>delReps(x.id),
+        ed:{fields:[{k:'e',type:'sel',value:x.ex,lab:'Məşq',opts:EXL.map(z=>[z.id,exName(z.id)])},
+                    {k:'n',type:'number',value:x.n,lab:'Say'},{k:'t',type:'time',value:hhmm(x.at),lab:'Saat'}],
+          save:w=>act(()=>{const e=S.sport.ev.find(z=>z.id===x.id);if(!e)return;
+            e.ex=w.e;e.n=Math.max(0,Math.round(+w.n)||0);e.at=atTime(e.day,w.t);reSport(e.day);})}}))),
     el('div',{class:'num'},String(n),el('small',{text:t(UNIT[u])+' · '+exName(ex)})),
     el('div',{class:'meta'},el('span',{text:y?tf('sp.yest',y):tf('sp.noyest')})),
     ro?roNote():el('div',{class:'reps'},QUICK[u].map(v=>el('button',{text:'+'+v,onclick:()=>addReps(v)}))),
@@ -1537,9 +1624,13 @@ function cardBook(){
   return el('section',{class:'card'},
     el('div',{class:'ch'},el('h3',{text:'Kitab'}),el('div',{class:'sub',text:b.total>0?(left?tf('bk.left',left):t('bitdi')):'—'})),
     dayNav('book'),calBox('book'),
-    stack(bev.slice(-3).reverse().map((x,j)=>({n:bev.length-j,time:hhmm(x.at),
+    stack(bev.slice(-3).reverse().map((x,j)=>({n:bev.length-j,time:hhmm(x.at),eid:'bk'+x.id,
       label:x.n+' '+t('səhifə'),ago:ro?hhmm(x.at):agoShort(x.at),del:()=>delPages(x.id)})),bev.length,
-      bev.map(x=>({time:hhmm(x.at),label:t('səhifə'),val:'+'+x.n,del:()=>delPages(x.id)}))),
+      bev.map(x=>({id:'bk'+x.id,time:hhmm(x.at),label:t('səhifə'),val:'+'+x.n,del:()=>delPages(x.id),
+        ed:{fields:[{k:'n',type:'number',value:x.n,lab:'Səhifə'},{k:'t',type:'time',value:hhmm(x.at),lab:'Saat'}],
+          save:w=>act(()=>{const e=S.book.ev.find(z=>z.id===x.id);if(!e)return;
+            const nn=Math.max(0,Math.round(+w.n)||0);S.book.read=Math.max(0,Math.min(S.book.total,S.book.read+nn-e.n));
+            e.n=nn;e.at=atTime(e.day,w.t);reBook(e.day);})}}))),
     el('div',{class:'num'},String(n),el('small',{text:ro?'səhifə · '+fmtDay(td):'səhifə bu gün'})),
     el('div',{class:'meta'},el('span',{text:b.total>0?tf('bk.of',b.title||'—',b.read,b.total,Math.round(p))
       :'Kitabı dəyiş — ad və səhifə sayını yaz'})),
@@ -1624,7 +1715,20 @@ function cardMenu(){
    Fikir tutmaq: ağlına gələni yaz və ya səslə de — "Fikirlər" lövhəsinə düşür.
    ======================================================================= */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recOn=false,recObj=null,recText='';
+let recOn=false,recObj=null,recText='',recMsg='',recGot=false;
+let recFinal='',recWant=false,recTries=0;
+const FATAL={'not-allowed':1,'service-not-allowed':1,'audio-capture':1,'language-not-supported':1,'bad-grammar':1};
+/* Brauzer hər dili tanımır: az-AZ alınmasa türk, sonra ingilis dilinə keçir */
+const MICL=['az-AZ','tr-TR','en-US'];
+const micLang=()=>MICL[Math.min(S.set.micL||0,MICL.length-1)];
+const MICERR={
+  'not-allowed':'Mikrofona icazə verilməyib. Ünvan sətrindəki kilid ikonuna bas → Mikrofon → İcazə ver.',
+  'service-not-allowed':'Mikrofona icazə verilməyib. Ünvan sətrindəki kilid ikonuna bas → Mikrofon → İcazə ver.',
+  'audio-capture':'Mikrofon tapılmadı. Cihazda mikrofonun qoşulu olduğunu yoxla.',
+  'no-speech':'Səs eşidilmədi. Mikrofona yaxın danış və bir də cəhd et.',
+  'network':'Şəbəkə lazımdır — səs tanıma internet üzərindən işləyir.',
+  'aborted':'',
+  'language-not-supported':'Bu brauzer seçilən dili tanımır.'};
 const addIdea=t=>act(()=>{S.work.push({id:uid(),board:'fikir',title:t,due:'',time:'',steps:0,sdone:0,est:0,
   list:'todo',done:false,at:Date.now()});S.board='fikir';});
 function cardIdea(){
@@ -1633,23 +1737,65 @@ function cardIdea(){
     onkeydown:e=>{if(e.key==='Enter')send();}});
   const send=()=>{const t=(inp.value||'').trim();if(!t)return;recText='';addIdea(t);};
   const go=el('button',{class:'go',text:'+',disabled:!recText.trim(),'aria-label':'Fikri saxla',onclick:send});
+  /* Danışılanı yığmaq: bitmiş hissələr recFinal-da toplanır, yalnız son
+     (hələ bitməmiş) hissə üstünə əlavə olunur — belə olanda köhnə sözlər silinmir. */
+  const paint2=()=>{
+    const t=(recFinal+(recInterim?' '+recInterim:'')).replace(/\s+/g,' ').trim();
+    recText=t;
+    const n=document.querySelector('.idea input');if(n)n.value=t;
+    const g=document.querySelector('.idea .go');if(g)g.disabled=!t;};
+  let recInterim='';
+  const startRec=retry=>{
+    try{
+      recObj=new SR();
+      recObj.lang=micLang();recObj.interimResults=true;recObj.continuous=true;recObj.maxAlternatives=1;
+      recGot=false;
+      recObj.onresult=ev=>{
+        recInterim='';
+        for(let i=ev.resultIndex;i<ev.results.length;i++){
+          const r=ev.results[i],txt=r[0]&&r[0].transcript||'';
+          if(r.isFinal){recFinal=(recFinal+' '+txt).replace(/\s+/g,' ').trim();recGot=true;}
+          else recInterim+=txt;}
+        if(recInterim.trim())recGot=true;
+        paint2();};
+      recObj.onerror=ev=>{
+        const code=(ev&&ev.error)||'';
+        if(FATAL[code])recWant=false;
+        /* dili tanımırsa növbəti dilə keç və bir dəfə təkrar cəhd et */
+        if((code==='language-not-supported'||code==='bad-grammar')&&!retry
+           &&(S.set.micL||0)<MICL.length-1){
+          S.set.micL=(S.set.micL||0)+1;save();
+          recMsg='Brauzer "'+MICL[(S.set.micL||1)-1]+'" dilini tanımadı — "'+micLang()+'" ilə sınayıram.';
+          recWant=true;recOn=false;draw();setTimeout(()=>startRec(true),250);return;}
+        if(code==='no-speech'||code==='aborted')return;   /* özü yenidən başlayacaq */
+        recOn=false;
+        recMsg=MICERR[code]!==undefined?(MICERR[code]||''):('Mikrofon xətası: '+code);
+        draw();};
+      recObj.onend=()=>{
+        /* Chrome sessiyanı fasilədə özü bağlayır — istifadəçi dayandırmayıbsa davam et */
+        if(recWant&&recTries<40){recTries++;
+          try{recObj.start();return;}catch(e){}}
+        recOn=false;recWant=false;
+        if(recInterim.trim()){recFinal=(recFinal+' '+recInterim).replace(/\s+/g,' ').trim();recInterim='';}
+        recText=recFinal;
+        if(!recGot&&!recMsg)recMsg='Səs tutulmadı. Bir də cəhd et, ya da klaviaturadakı mikrofonla diktə et.';
+        draw();const n=document.querySelector('.idea input');if(n)n.focus();};
+      recObj.start();recOn=true;recMsg='';draw();
+    }catch(e){recOn=false;recWant=false;recMsg='Mikrofon açılmadı: '+(e&&e.message||e);draw();}};
   const mic=SR&&el('button',{class:'mic'+(recOn?' rec':''),'aria-label':recOn?'Dayandır':'Səslə yaz',
     title:recOn?'Dayandır':'Səslə yaz',onclick:()=>{
-      if(recOn){try{recObj&&recObj.stop();}catch(e){}return;}
-      try{
-        recObj=new SR();recObj.lang='az-AZ';recObj.interimResults=true;recObj.continuous=false;
-        recObj.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;
-          recText=t;const n=document.querySelector('.idea input');if(n){n.value=t;}
-          const g=document.querySelector('.idea .go');if(g)g.disabled=!t.trim();};
-        recObj.onerror=()=>{recOn=false;draw();};
-        recObj.onend=()=>{recOn=false;draw();const n=document.querySelector('.idea input');if(n)n.focus();};
-        recObj.start();recOn=true;draw();
-      }catch(e){recOn=false;draw();}
+      if(recOn){recWant=false;try{recObj&&recObj.stop();}catch(e){}return;}
+      recMsg='';recWant=true;recTries=0;recInterim='';
+      recFinal=((document.querySelector('.idea input')||{}).value||'').trim();
+      startRec(false);
     }},ico('mic',20));
   return el('div',{},
     el('div',{class:'idea'},inp,mic||null,go),
-    el('div',{class:'ideahint',text:SR
-      ? (recOn?tf('idea.rec'):tf('idea.hint')):tf('idea.hintNoMic')}));}
+    recMsg?el('div',{class:'ideahint err'},el('b',{text:recMsg}),
+      el('button',{class:'lnk',text:'Bağla',onclick:()=>{recMsg='';draw();}}))
+      :el('div',{class:'ideahint',text:SR
+        ? (recOn?tf('idea.rec'):tf('idea.hint')+(micLang()!=='az-AZ'?' (dil: '+micLang()+')':''))
+        :tf('idea.hintNoMic')}));}
 
 /* ---------- Work ---------- */
 function workPage(phone){
