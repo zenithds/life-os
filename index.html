@@ -1163,9 +1163,11 @@ const nextList=id=>act(()=>{const t=S.work.find(x=>x.id===id);if(!t||t.done)retu
   t.list=LISTS[i+1][0];if(t.list==='done'){t.done=true;t.sdone=t.steps;}});
 
 /* ---------- ekranlar ---------- */
+/* Default: real proqram — cihaz özü qərar verir (PC-də PC, telefonda telefon).
+   ?demo=1 — prototip önizləməsi (PC / Telefon / Yan-yana). */
+const DEMO=/[?&]demo=1/.test(location.search);
 const TESTMODE=/[?&]app=1/.test(location.search);
-const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)
-  ||window.navigator.standalone===true||TESTMODE;
+const STANDALONE=!DEMO||TESTMODE;
 /* tam ekran sınağında hansı versiya: ?v=phone / ?v=pc, yoxsa ekranın eninə görə */
 let barePick=/[?&]v=phone/.test(location.search)?'phone':(/[?&]v=pc/.test(location.search)?'pc':null);
 document.body.classList.toggle('standalone',STANDALONE);
@@ -1179,7 +1181,7 @@ function drawChrome(){
     el('button',{class:mode===id?'on':'',text:nm,'aria-pressed':String(mode===id),onclick:()=>{mode=id;xpOpen=null;draw();}})));
   $('#note').textContent=t('Hər iki ekran eyni məlumatı göstərir')+' · '+fmtLong(TD());
   const fs=document.querySelector('.chrome a.rst');
-  if(fs)fs.setAttribute('href','?app=1&v='+(mode==='pc'?'pc':'phone'));
+  if(fs)fs.setAttribute('href','?demo=1&app=1&v='+(mode==='pc'?'pc':'phone'));
   $('.brand span').textContent='· '+t('prototip');
   document.querySelectorAll('.chrome .rst').forEach(x=>{const k=x.dataset.az||x.textContent;x.dataset.az=k;x.textContent=t(k);});
 }
@@ -1681,7 +1683,7 @@ function taskCard(t){
 function testBar(){
   const cur=barePick||(innerWidth<900?'phone':'pc');
   return el('div',{class:'tbar'},
-    el('a',{class:'b',href:location.pathname,text:'‹ Prototip'}),
+    el('a',{class:'b',href:location.pathname+'?demo=1',text:'‹ Prototip'}),
     ['pc','phone'].map(k=>el('button',{class:'b'+(cur===k?' on':''),'aria-pressed':String(cur===k),
       text:k==='pc'?'PC':'Telefon',onclick:()=>{barePick=k;draw();toTop();}})));}
 function bare(){
