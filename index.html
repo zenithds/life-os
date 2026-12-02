@@ -413,6 +413,9 @@ body.standalone .page{padding-bottom:calc(34px + env(safe-area-inset-bottom));
 .ideahint.err b{flex:1;font-weight:600}
 .ideahint.err .lnk{flex:none;border:0;background:transparent;color:var(--mute);font:inherit;
   font-size:12px;font-weight:800;text-decoration:underline;padding:0}
+.ideahint.hi{padding:9px 13px;border-radius:12px;background:var(--s2);color:var(--ink);line-height:1.4}
+.ideahint.hi b{font-weight:600}
+.is-phone .ideahint.hi{background:var(--fill2);color:var(--ptxt)}
 .is-phone .idea input,.is-phone .idea .mic,.is-phone .idea .go{border-radius:14px;background:var(--fill2)}
 .is-phone .idea .go{background:var(--pw);color:var(--pwi)}
 .is-phone .idea .mic.rec{background:var(--hot);color:#fff}
@@ -1715,15 +1718,20 @@ function cardMenu(){
    Fikir tutmaq: ağlına gələni yaz və ya səslə de — "Fikirlər" lövhəsinə düşür.
    ======================================================================= */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recOn=false,recObj=null,recText='',recMsg='',recGot=false;
+let recOn=false,recObj=null,recText='',recMsg='',recGot=false,kbdHint=false;
 let recFinal='',recWant=false,recTries=0;
 const FATAL={'not-allowed':1,'service-not-allowed':1,'audio-capture':1,'language-not-supported':1,'bad-grammar':1};
 /* Brauzer hər dili tanımır: az-AZ alınmasa türk, sonra ingilis dilinə keçir */
 const MICL=['az-AZ','tr-TR','en-US'];
 const micLang=()=>MICL[Math.min(S.set.micL||0,MICL.length-1)];
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)
+  ||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const DENY=IOS
+  ? 'Mikrofona icazə verilməyib. Safari-də ünvan sətrindəki «ᴀA» ikonuna bas → Veb Sayt Ayarları → Mikrofon → İcazə ver. Həm də Ayarlar → Ümumi → Klaviatura → Diktə açıq olmalıdır. Alınmasa qutuya toxun və klaviaturadakı mikrofonla danış.'
+  : 'Mikrofona icazə verilməyib. Ünvan sətrindəki kilid ikonuna bas → Mikrofon → İcazə ver.';
 const MICERR={
-  'not-allowed':'Mikrofona icazə verilməyib. Ünvan sətrindəki kilid ikonuna bas → Mikrofon → İcazə ver.',
-  'service-not-allowed':'Mikrofona icazə verilməyib. Ünvan sətrindəki kilid ikonuna bas → Mikrofon → İcazə ver.',
+  'not-allowed':DENY,
+  'service-not-allowed':DENY,
   'audio-capture':'Mikrofon tapılmadı. Cihazda mikrofonun qoşulu olduğunu yoxla.',
   'no-speech':'Səs eşidilmədi. Mikrofona yaxın danış və bir də cəhd et.',
   'network':'Şəbəkə lazımdır — səs tanıma internet üzərindən işləyir.',
@@ -1782,18 +1790,28 @@ function cardIdea(){
         draw();const n=document.querySelector('.idea input');if(n)n.focus();};
       recObj.start();recOn=true;recMsg='';draw();
     }catch(e){recOn=false;recWant=false;recMsg='Mikrofon açılmadı: '+(e&&e.message||e);draw();}};
-  const mic=SR&&el('button',{class:'mic'+(recOn?' rec':''),'aria-label':recOn?'Dayandır':'Səslə yaz',
-    title:recOn?'Dayandır':'Səslə yaz',onclick:()=>{
-      if(recOn){recWant=false;try{recObj&&recObj.stop();}catch(e){}return;}
-      recMsg='';recWant=true;recTries=0;recInterim='';
-      recFinal=((document.querySelector('.idea input')||{}).value||'').trim();
-      startRec(false);
-    }},ico('mic',20));
+  /* iPhone: Safari veb səs tanımanı praktikada vermir — klaviaturanın öz diktəsi açılır */
+  const mic=IOS
+    ? el('button',{class:'mic','aria-label':'Klaviatura ilə danış',title:'Klaviatura ilə danış',
+        onclick:()=>{recMsg='';kbdHint=true;draw();
+          setTimeout(()=>{const n=document.querySelector('.idea input');if(n){n.focus();
+            try{n.setSelectionRange(n.value.length,n.value.length);}catch(e){}}},0);}},ico('mic',20))
+    : (SR&&el('button',{class:'mic'+(recOn?' rec':''),'aria-label':recOn?'Dayandır':'Səslə yaz',
+        title:recOn?'Dayandır':'Səslə yaz',onclick:()=>{
+          if(recOn){recWant=false;try{recObj&&recObj.stop();}catch(e){}return;}
+          recMsg='';recWant=true;recTries=0;recInterim='';
+          recFinal=((document.querySelector('.idea input')||{}).value||'').trim();
+          startRec(false);
+        }},ico('mic',20)));
   return el('div',{},
     el('div',{class:'idea'},inp,mic||null,go),
     recMsg?el('div',{class:'ideahint err'},el('b',{text:recMsg}),
       el('button',{class:'lnk',text:'Bağla',onclick:()=>{recMsg='';draw();}}))
-      :el('div',{class:'ideahint',text:SR
+    :IOS?el('div',{class:'ideahint'+(kbdHint?' hi':'')},
+        el('b',{text:kbdHint
+          ? 'Klaviaturada boşluq düyməsinin yanındakı mikrofona bas və danış. Bitəndə klaviaturanı bağla, sonra + ilə saxla.'
+          : 'Mikrofona toxun — klaviatura açılacaq, oradakı mikrofonla danış. Fikir "Fikirlər" lövhəsinə düşür.'}))
+    :el('div',{class:'ideahint',text:SR
         ? (recOn?tf('idea.rec'):tf('idea.hint')+(micLang()!=='az-AZ'?' (dil: '+micLang()+')':''))
         :tf('idea.hintNoMic')}));}
 
