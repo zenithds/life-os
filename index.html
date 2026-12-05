@@ -398,7 +398,7 @@ body.standalone .page{padding-bottom:calc(34px + env(safe-area-inset-bottom));
 .is-phone .inl2{text-decoration-color:var(--lab3)}
 .is-phone .lsec{gap:14px}
 
-/* ---------- fikir tutmaq (səslə) ---------- */
+/* ---------- (silindi) ---------- */
 .idea{display:flex;gap:8px;align-items:center;margin-bottom:14px}
 .idea input{flex:1;min-width:0;min-height:48px;padding:0 16px;border:1px solid transparent;border-radius:16px;
   background:var(--s2);font-weight:600}
@@ -665,6 +665,8 @@ body[data-theme="gray"] .frame.pc .screen{background:linear-gradient(170deg,#2f3
 body[data-theme="gray"] .frame.ph .win{background:#23252b}
 body[data-theme="gray"].standalone .top{background:rgb(24 26 30 / .86)}
 body[data-theme="gray"] .itile{background:linear-gradient(160deg,#5b606b,#2a2d33 52%,#15161a)}
+  .snaps .srow{align-items:flex-start;gap:10px}
+  .snaps .sl small{display:block;color:var(--mute);font-size:11.5px;font-weight:700;margin-top:3px}
 </style>
 </head>
 <body>
@@ -716,8 +718,8 @@ function el(tag,attrs,...kids){const n=document.createElement(tag);
 const LANGS=[["az","Azərbaycan"],["en","English"],["ru","Русский"],["tr","Türkçe"],["es","Español"],["de","Deutsch"],["fr","Français"],["zh","中文"],["ja","日本語"],["ko","한국어"]];
 const LI={az:0,en:1,ru:2,tr:3,es:4,de:5,fr:6,zh:7,ja:8,ko:9};
 const LOC={az:'az-AZ',en:'en-US',ru:'ru-RU',tr:'tr-TR',es:'es-ES',de:'de-DE',fr:'fr-FR',zh:'zh-CN',ja:'ja-JP',ko:'ko-KR'};
-const DICT={"Siqaret":["Smoking","Сигареты","Sigara","Tabaco","Rauchen","Tabac","吸烟","喫煙","흡연"],"Xərclər":["Expenses","Расходы","Harcamalar","Gastos","Ausgaben","Dépenses","开支","支出","지출"],"Kitab":["Book","Книга","Kitap","Libro","Buch","Livre","阅读","読書","독서"],"Yemək":["Food","Еда","Yemek","Comida","Essen","Repas","饮食","食事","식사"],"İdman":["Workout","Спорт","Spor","Deporte","Sport","Sport","运动","運動","운동"],"Analitika":["Insights","Аналитика","Analiz","Análisis","Auswertung","Analyse","分析","分析","분석"],"Ayarlar":["Settings","Настройки","Ayarlar","Ajustes","Einstellungen","Réglages","设置","設定","설정"],"Kalori":["Calories","Калории","Kalori","Calorías","Kalorien","Calories","卡路里","カロリー","칼로리"],"Life bölmələri":["Life sections","Разделы Life","Life bölümleri","Secciones de Life","Life-Bereiche","Sections Life","Life 分区","Life セクション","Life 섹션"],"Əlavə et":["Add","Добавить","Ekle","Añadir","Hinzufügen","Ajouter","添加","追加","추가"],"Əl ilə əlavə et":["Add manually","Добавить вручную","Elle ekle","Añadir a mano","Manuell hinzufügen","Ajouter à la main","手动添加","手動で追加","직접 추가"],"Sil":["Delete","Удалить","Sil","Eliminar","Löschen","Supprimer","删除","削除","삭제"],"Bağla":["Close","Закрыть","Kapat","Cerrar","Schließen","Fermer","关闭","閉じる","닫기"],"Bitdi":["Done","Готово","Bitti","Listo","Fertig","Terminé","完成","完了","완료"],"Yadda saxla":["Save","Сохранить","Kaydet","Guardar","Speichern","Enregistrer","保存","保存","저장"],"Dəyişmək üçün toxun":["Tap to change","Нажмите, чтобы изменить","Değiştirmek için dokun","Toca para cambiar","Zum Ändern tippen","Toucher pour modifier","点击修改","タップして変更","눌러서 변경"],"ədəd":["cigarettes","штук","adet","unidades","Stück","unités","支","本","개비"],"səhifə":["pages","стр.","sayfa","páginas","Seiten","pages","页","ページ","쪽"],"səhifə bu gün":["pages today","страниц сегодня","sayfa bugün","páginas hoy","Seiten heute","pages aujourd’hui","今天页数","今日のページ","오늘 쪽수"],"təkrar":["reps","повторов","tekrar","reps","Wdh.","reps","次","回","회"],"qram":["grams","граммы","gram","gramos","Gramm","grammes","克","グラム","그램"],"₼ bu gün":["₼ today","₼ сегодня","₼ bugün","₼ hoy","₼ heute","₼ aujourd’hui","₼ 今天","₼ 今日","₼ 오늘"],"bu ay":["this month","в этом месяце","bu ay","este mes","diesen Monat","ce mois","本月","今月","이번 달"],"Lv":["Lv","Ур","Sv","Nv","Lv","Niv","等级","Lv","레벨"],"Çəkdim":["Smoked one","Выкурил","İçtim","Fumé uno","Geraucht","Fumée","抽了一支","吸った","피웠음"],"hədəf: gündə":["goal: per day","цель в день","hedef: günde","meta: al día","Ziel pro Tag","objectif par jour","每日目标","1日の目標","하루 목표"],"Paket":["Pack","Пачка","Paket","Paquete","Packung","Paquet","每包","1箱","한 갑"],"ədəd · 1 siqaret ≈":["cigarettes · 1 cigarette ≈","шт. · 1 сигарета ≈","adet · 1 sigara ≈","unidades · 1 cigarrillo ≈","Stück · 1 Zigarette ≈","unités · 1 cigarette ≈","支 · 1 支 ≈","本 · 1 本 ≈","개비 · 1개비 ≈"],"Bölmələr":["Categories","Категории","Bölümler","Categorías","Kategorien","Catégories","分类","カテゴリ","분류"],"Bölmənin adı":["Category name","Название категории","Bölüm adı","Nombre de la categoría","Name der Kategorie","Nom de la catégorie","分类名称","カテゴリ名","분류 이름"],"Yeni bölmə":["New category","Новая категория","Yeni bölüm","Nueva categoría","Neue Kategorie","Nouvelle catégorie","新分类","新しいカテゴリ","새 분류"],"Yeni bölmənin adı":["New category name","Название новой категории","Yeni bölümün adı","Nombre de la nueva categoría","Name der neuen Kategorie","Nom de la nouvelle catégorie","新分类名称","新しいカテゴリ名","새 분류 이름"],"Bölmələri dəyiş":["Edit categories","Изменить категории","Bölümleri düzenle","Editar categorías","Kategorien ändern","Modifier les catégories","编辑分类","カテゴリを編集","분류 편집"],"Məbləği yaz, + düyməsinə bas":["Type the amount, press +","Введите сумму и нажмите +","Tutarı yaz, + bas","Escribe el importe y pulsa +","Betrag eingeben, + drücken","Saisis le montant, appuie sur +","输入金额并按 +","金額を入力して + を押す","금액을 입력하고 + 누르기"],"Adı dəyiş və ya sil":["Rename or delete","Переименовать или удалить","Adını değiştir ya da sil","Renombrar o eliminar","Umbenennen oder löschen","Renommer ou supprimer","重命名或删除","名前の変更か削除","이름 변경 또는 삭제"],"Aylıq büdcə":["Monthly budget","Бюджет на месяц","Aylık bütçe","Presupuesto mensual","Monatsbudget","Budget mensuel","月度预算","月の予算","월 예산"],"qalıb":["left","осталось","kaldı","restante","übrig","restant","剩余","残り","남음"],"aşıb":["over","превышено","aşıldı","excedido","überschritten","dépassé","超出","超過","초과"],"Gündəlik bayırdakı xərclər":["Daily out-and-about","Повседневные траты вне дома","Günlük dışarı harcamaları","Gastos diarios fuera","Tägliche Ausgaben unterwegs","Dépenses quotidiennes dehors","日常外出开支","日々の外出費","일상 외출 지출"],"Ev üçün xərclər":["Household","Дом","Ev harcamaları","Hogar","Haushalt","Maison","家庭开支","家の費用","집 지출"],"Ailə":["Family","Семья","Aile","Familia","Familie","Famille","家人","家族","가족"],"Taksi xərcləri":["Taxi","Такси","Taksi","Taxi","Taxi","Taxi","打车","タクシー","택시"],"Dostlarla xərclər":["With friends","С друзьями","Arkadaşlarla","Con amigos","Mit Freunden","Avec des amis","朋友聚会","友人との出費","친구와 지출"],"Kirayə ödənişi":["Rent","Аренда","Kira","Alquiler","Miete","Loyer","房租","家賃","월세"],"Kommunal və internet":["Utilities and internet","Коммуналка и интернет","Faturalar ve internet","Servicios e internet","Nebenkosten und Internet","Charges et internet","水电网费","光熱費・通信費","공과금·인터넷"],"Kredit ödənişi":["Loan payment","Платёж по кредиту","Kredi ödemesi","Pago del préstamo","Kreditrate","Remboursement de prêt","贷款还款","ローン返済","대출 상환"],"Kitabın adı":["Book title","Название книги","Kitabın adı","Título del libro","Buchtitel","Titre du livre","书名","本のタイトル","책 제목"],"Cəmi səhifə":["Total pages","Всего страниц","Toplam sayfa","Páginas totales","Seiten gesamt","Pages au total","总页数","総ページ","전체 쪽수"],"Oxunan səhifə":["Pages read","Прочитано страниц","Okunan sayfa","Páginas leídas","Gelesene Seiten","Pages lues","已读页数","読んだページ","읽은 쪽수"],"Səhifə sayını əl ilə yaz":["Type the page count","Введите число страниц","Sayfa sayısını yaz","Escribe el número de páginas","Seitenzahl eingeben","Saisis le nombre de pages","输入页数","ページ数を入力","쪽수 입력"],"Kitabı dəyiş":["Change book","Сменить книгу","Kitabı değiştir","Cambiar de libro","Buch wechseln","Changer de livre","更换书籍","本を変更","책 변경"],"Son 7 gün, səhifə":["Last 7 days, pages","Последние 7 дней, страницы","Son 7 gün, sayfa","Últimos 7 días, páginas","Letzte 7 Tage, Seiten","7 derniers jours, pages","最近 7 天页数","直近7日のページ","최근 7일 쪽수"],"Son 7 gün":["Last 7 days","Последние 7 дней","Son 7 gün","Últimos 7 días","Letzte 7 Tage","7 derniers jours","最近 7 天","直近7日","최근 7일"],"bitdi":["finished","прочитана","bitti","terminado","fertig","terminé","已读完","読了","완독"],"Nə yedim":["What I ate","Что я съел","Ne yedim","Qué comí","Was ich gegessen habe","Ce que j’ai mangé","我吃了什么","食べたもの","먹은 것"],"Nə yedim? 2 paxlava, 200 q plov…":["What did you eat? 2 pastries, 200 g rice…","Что вы съели? 2 пахлавы, 200 г плова…","Ne yedin? 2 baklava, 200 g pilav…","¿Qué comiste? 2 dulces, 200 g de arroz…","Was hast du gegessen? 2 Stück Gebäck, 200 g Reis…","Qu’as-tu mangé ? 2 pâtisseries, 200 g de riz…","吃了什么?2 块点心、200 克米饭…","何を食べた?お菓子2個、ご飯200g…","무엇을 먹었나요? 과자 2개, 밥 200g…"],"Yeməyin adı":["Food name","Название блюда","Yemeğin adı","Nombre del plato","Name des Gerichts","Nom du plat","食物名称","料理名","음식 이름"],"yeməyin adı":["food name","название блюда","yemeğin adı","nombre del plato","Name des Gerichts","nom du plat","食物名称","料理名","음식 이름"],"Qramaj":["Grams","Граммы","Gramaj","Gramos","Gramm","Grammes","克数","グラム数","그램"],"Yeməyin şəklini çək":["Take a photo of the food","Сфотографируйте еду","Yemeğin fotoğrafını çek","Haz una foto de la comida","Foto vom Essen machen","Photographie le plat","给食物拍照","料理を撮影","음식 사진 찍기"],"Şəkil çək və ya yüklə":["Take or upload a photo","Снимок или загрузка","Fotoğraf çek ya da yükle","Hacer o subir una foto","Foto aufnehmen oder hochladen","Prendre ou charger une photo","拍照或上传","撮影またはアップロード","촬영 또는 업로드"],"Şəkil oxunur…":["Reading the photo…","Распознаю фото…","Fotoğraf okunuyor…","Leyendo la foto…","Foto wird gelesen…","Lecture de la photo…","正在识别图片…","写真を読み取り中…","사진 분석 중…"],"Gemini · 1 sorğu":["Gemini · 1 request","Gemini · 1 запрос","Gemini · 1 istek","Gemini · 1 solicitud","Gemini · 1 Anfrage","Gemini · 1 requête","Gemini · 1 次请求","Gemini · 1 リクエスト","Gemini · 요청 1회"],"Günün menyusu":["Today’s menu","Меню дня","Günün menüsü","Menú del día","Menü des Tages","Menu du jour","今日菜单","今日のメニュー","오늘의 식단"],"Menyunu kalorilərə yaz":["Log this menu","Записать меню в калории","Menüyü kaloriye yaz","Registrar el menú","Menü eintragen","Ajouter le menu","记入卡路里","メニューを記録","식단 기록"],"Səhər":["Morning","Утро","Sabah","Mañana","Morgens","Matin","早餐","朝","아침"],"Günorta":["Midday","День","Öğle","Mediodía","Mittags","Midi","午餐","昼","점심"],"Axşam":["Evening","Вечер","Akşam","Noche","Abends","Soir","晚餐","夜","저녁"],"Təkrar sayını əl ilə yaz":["Type the number of reps","Введите число повторов","Tekrar sayısını yaz","Escribe el número de reps","Anzahl Wiederholungen eingeben","Saisis le nombre de reps","输入次数","回数を入力","횟수 입력"],"Evdə":["At home","Дома","Evde","En casa","Zu Hause","À la maison","居家","自宅","집에서"],"Zalda":["At the gym","В зале","Salonda","En el gimnasio","Im Studio","En salle","健身房","ジム","헬스장"],"saniyə":["seconds","секунд","saniye","segundos","Sekunden","secondes","秒","秒","초"],"dəqiqə":["minutes","минут","dakika","minutos","Minuten","minutes","分钟","分","분"],"Günün yekunu":["Day summary","Итог дня","Günün özeti","Resumen del día","Tagesbilanz","Bilan du jour","今日总结","今日のまとめ","오늘 요약"],"Həftəlik analiz":["Weekly analysis","Анализ недели","Haftalık analiz","Análisis semanal","Wochenanalyse","Analyse hebdo","每周分析","週間分析","주간 분석"],"Aylıq hesabat":["Monthly report","Отчёт за месяц","Aylık rapor","Informe mensual","Monatsbericht","Rapport mensuel","月度报告","月次レポート","월간 리포트"],"məlumat dəyişib":["data changed","данные изменились","veri değişti","los datos cambiaron","Daten geändert","données modifiées","数据已变","データが変わりました","데이터 변경됨"],"Gemini açarı":["Gemini key","Ключ Gemini","Gemini anahtarı","Clave de Gemini","Gemini-Schlüssel","Clé Gemini","Gemini 密钥","Gemini キー","Gemini 키"],"Gemini açarı qoşulub":["Gemini key connected","Ключ Gemini добавлен","Gemini anahtarı bağlı","Clave de Gemini conectada","Gemini-Schlüssel verbunden","Clé Gemini connectée","Gemini 密钥已连接","Gemini キー設定済み","Gemini 키 연결됨"],"AI Studio açarı":["AI Studio key","Ключ AI Studio","AI Studio anahtarı","Clave de AI Studio","AI-Studio-Schlüssel","Clé AI Studio","AI Studio 密钥","AI Studio キー","AI Studio 키"],"Ağlına gələn fikir…":["An idea that came to mind…","Пришедшая в голову идея…","Aklına gelen fikir…","Una idea que se te ocurrió…","Eine Idee, die dir kam…","Une idée qui te vient…","想到的点子…","思いついたこと…","떠오른 아이디어…"],"Yeni fikir":["New idea","Новая идея","Yeni fikir","Nueva idea","Neue Idee","Nouvelle idée","新点子","新しいアイデア","새 아이디어"],"Fikri saxla":["Save the idea","Сохранить идею","Fikri kaydet","Guardar la idea","Idee speichern","Enregistrer l’idée","保存点子","アイデアを保存","아이디어 저장"],"Səslə yaz":["Speak it","Записать голосом","Sesle yaz","Dictar","Diktieren","Dicter","语音输入","音声で入力","음성으로 입력"],"Dayandır":["Stop","Остановить","Durdur","Detener","Stopp","Arrêter","停止","停止","중지"],"Fikirlər":["Ideas","Идеи","Fikirler","Ideas","Ideen","Idées","点子","アイデア","아이디어"],"Ediləcək":["To do","Сделать","Yapılacak","Por hacer","Zu erledigen","À faire","待办","やること","할 일"],"Davam edir":["In progress","В работе","Devam ediyor","En curso","In Arbeit","En cours","进行中","進行中","진행 중"],"Yoxlanılır":["In review","На проверке","İnceleniyor","En revisión","In Prüfung","En revue","审核中","確認中","검토 중"],"Hazır":["Done","Готово","Hazır","Hecho","Erledigt","Terminé","已完成","完了","완료"],"Növbəti mərhələ":["Next stage","Следующий этап","Sonraki aşama","Siguiente etapa","Nächste Stufe","Étape suivante","下一阶段","次の段階","다음 단계"],"prototip":["prototype","прототип","prototip","prototipo","Prototyp","prototype","原型","プロトタイプ","프로토타입"],"masaüstü proqram":["desktop app","программа для ПК","masaüstü program","app de escritorio","Desktop-App","appli bureau","桌面程序","デスクトップ版","데스크톱 앱"],"Telefon":["Phone","Телефон","Telefon","Teléfono","Handy","Téléphone","手机","スマホ","휴대폰"],"Yan-yana":["Side by side","Рядом","Yan yana","Lado a lado","Nebeneinander","Côte à côte","并排","並べて","나란히"],"Tam ekran (PWA) sınağı":["Full-screen (PWA) test","Полный экран (PWA)","Tam ekran (PWA) denemesi","Pantalla completa (PWA)","Vollbild (PWA) testen","Plein écran (PWA)","全屏 (PWA) 测试","全画面 (PWA) テスト","전체 화면 (PWA) 테스트"],"Məlumatı sıfırla":["Reset data","Сбросить данные","Verileri sıfırla","Restablecer datos","Daten zurücksetzen","Réinitialiser","重置数据","データをリセット","데이터 초기화"],"Hər iki ekran eyni məlumatı göstərir":["Both screens show the same data","Оба экрана показывают одни данные","Her iki ekran aynı veriyi gösterir","Ambas pantallas muestran los mismos datos","Beide Bildschirme zeigen dieselben Daten","Les deux écrans montrent les mêmes données","两个屏幕显示同一份数据","両方の画面が同じデータを表示","두 화면이 같은 데이터를 보여줍니다"],"Bu günün hədəfləri":["Today’s goals","Цели на сегодня","Bugünün hedefleri","Metas de hoy","Ziele für heute","Objectifs du jour","今日目标","今日の目標","오늘의 목표"],"Bitən tapşırıq":["Task finished","Завершённая задача","Biten görev","Tarea terminada","Erledigte Aufgabe","Tâche terminée","完成任务","完了タスク","완료한 작업"],"Günlük büdcəyə sığ":["Stay in the daily budget","Уложиться в дневной бюджет","Günlük bütçede kal","Respetar el presupuesto diario","Tagesbudget einhalten","Tenir le budget du jour","不超当日预算","1日の予算内に収める","하루 예산 지키기"],"Kalori limitinə sığ":["Stay under the calorie limit","Уложиться в лимит калорий","Kalori sınırında kal","No pasar el límite de calorías","Kalorienlimit einhalten","Rester sous la limite de calories","不超卡路里上限","カロリー上限を守る","칼로리 한도 지키기"],"Siqareti azalt":["Smoke less","Курить меньше","Sigarayı azalt","Fumar menos","Weniger rauchen","Fumer moins","少抽烟","喫煙を減らす","덜 피우기"],"Görünüş":["Appearance","Оформление","Görünüm","Apariencia","Darstellung","Apparence","外观","外観","화면"],"Tünd":["Dark","Тёмная","Koyu","Oscuro","Dunkel","Sombre","深色","ダーク","어두움"],"Açıq":["Light","Светлая","Açık","Claro","Hell","Clair","浅色","ライト","밝음"],"Boz qradient":["Gray gradient","Серый градиент","Gri gradyan","Degradado gris","Grauer Verlauf","Dégradé gris","灰色渐变","グレーのグラデーション","회색 그라데이션"],"Dil":["Language","Язык","Dil","Idioma","Sprache","Langue","语言","言語","언어"],"Məlumat":["Data","Данные","Veri","Datos","Daten","Données","数据","データ","데이터"],"Gündəlik sorğu həddi":["Daily request limit","Лимит запросов в день","Günlük istek sınırı","Límite diario de solicitudes","Tageslimit für Anfragen","Limite de requêtes par jour","每日请求上限","1日のリクエスト上限","하루 요청 한도"],"Paketin qiyməti":["Pack price","Цена пачки","Paket fiyatı","Precio del paquete","Packungspreis","Prix du paquet","每包价格","1箱の値段","한 갑 가격"],"Paketdə siqaret":["Cigarettes per pack","Сигарет в пачке","Pakette sigara","Cigarrillos por paquete","Zigaretten pro Packung","Cigarettes par paquet","每包支数","1箱の本数","갑당 개비"],"Siqaret hədəfi":["Smoking goal","Цель по сигаретам","Sigara hedefi","Meta de cigarrillos","Rauch-Ziel","Objectif cigarettes","吸烟目标","喫煙の目標","흡연 목표"],"Gündəlik kalori":["Daily calories","Калории в день","Günlük kalori","Calorías diarias","Kalorien pro Tag","Calories par jour","每日卡路里","1日のカロリー","하루 칼로리"],"Hamısını sıfırla":["Reset everything","Сбросить всё","Hepsini sıfırla","Restablecer todo","Alles zurücksetzen","Tout réinitialiser","全部重置","すべてリセット","전체 초기화"]};
-const TPL={"sm.cost":["Bu gün {0} siqaretə gedib.","{0} went on cigarettes today.","Сегодня на сигареты ушло {0}.","Bugün sigaraya {0} gitti.","Hoy se fueron {0} en tabaco.","Heute gingen {0} für Zigaretten drauf.","{0} sont partis en cigarettes aujourd’hui.","今天烟钱花了 {0}。","今日はたばこに {0} 使いました。","오늘 담배에 {0} 썼습니다."],"sm.less":["Dünən bu vaxta qədər {0} idi — {1} az çəkmisən.","By this time yesterday it was {0} — {1} fewer.","Вчера к этому времени было {0} — на {1} меньше.","Dün bu saatte {0} idi — {1} az içtin.","Ayer a esta hora eran {0} — {1} menos.","Gestern um diese Zeit waren es {0} — {1} weniger.","Hier à cette heure : {0} — {1} de moins.","昨天此时是 {0} 支,少了 {1} 支。","昨日の今頃は {0} 本、{1} 本少ない。","어제 이 시간엔 {0}개비, {1}개비 적습니다."],"sm.more":["Dünən bu vaxta qədər {0} idi — {1} çox çəkmisən.","By this time yesterday it was {0} — {1} more.","Вчера к этому времени было {0} — на {1} больше.","Dün bu saatte {0} idi — {1} fazla içtin.","Ayer a esta hora eran {0} — {1} más.","Gestern um diese Zeit waren es {0} — {1} mehr.","Hier à cette heure : {0} — {1} de plus.","昨天此时是 {0} 支,多了 {1} 支。","昨日の今頃は {0} 本、{1} 本多い。","어제 이 시간엔 {0}개비, {1}개비 많습니다."],"sm.same":["Dünən bu vaxta qədər də {0} idi.","By this time yesterday it was {0} too.","Вчера к этому времени тоже было {0}.","Dün bu saatte de {0} idi.","Ayer a esta hora también eran {0}.","Gestern um diese Zeit waren es auch {0}.","Hier à cette heure aussi : {0}.","昨天此时也是 {0} 支。","昨日の今頃も {0} 本でした。","어제 이 시간에도 {0}개비였습니다."],"sm.none":["Bu gün hələ çəkməmisən.","You haven’t smoked today.","Сегодня вы ещё не курили.","Bugün henüz içmedin.","Hoy aún no has fumado.","Heute noch nicht geraucht.","Tu n’as pas encore fumé aujourd’hui.","今天还没抽。","今日はまだ吸っていません。","오늘은 아직 안 피웠습니다."],"sm.last":["Sonuncu {0} · {1} xərclərə yazıldı","Last one {0} · {1} logged to expenses","Последняя {0} · {1} записано в расходы","Sonuncusu {0} · {1} harcamalara yazıldı","La última {0} · {1} anotado en gastos","Letzte {0} · {1} in Ausgaben gebucht","La dernière {0} · {1} ajouté aux dépenses","最后一支 {0} · {1} 已记入开支","最後は{0} · {1} を支出に記録","마지막 {0} · {1} 지출에 기록"],"sm.nth":["{0} siqaret","cigarette no. {0}","сигарета № {0}","{0}. sigara","cigarrillo n.º {0}","Zigarette Nr. {0}","cigarette n° {0}","第 {0} 支","{0} 本目","{0}번째"],"ago.now":["indicə","just now","только что","az önce","ahora mismo","gerade eben","à l’instant","刚刚","たった今","방금"],"ago.min":["{0} dəq əvvəl","{0} min ago","{0} мин назад","{0} dk önce","hace {0} min","vor {0} Min.","il y a {0} min","{0} 分钟前","{0}分前","{0}분 전"],"ago.hour":["{0} saat əvvəl","{0} h ago","{0} ч назад","{0} saat önce","hace {0} h","vor {0} Std.","il y a {0} h","{0} 小时前","{0}時間前","{0}시간 전"],"ago.day":["{0} gün əvvəl","{0} d ago","{0} дн назад","{0} gün önce","hace {0} d","vor {0} T.","il y a {0} j","{0} 天前","{0}日前","{0}일 전"],"cnt.entries":["bu gün cəmi {0} qeyd","{0} entries today","всего записей сегодня: {0}","bugün toplam {0} kayıt","{0} registros hoy","heute {0} Einträge","{0} entrées aujourd’hui","今天共 {0} 条","今日は合計 {0} 件","오늘 총 {0}건"],"mn.day":["Bu gün {0}","{0} today","Сегодня {0}","Bugün {0}","Hoy {0}","Heute {0}","{0} aujourd’hui","今天 {0}","今日 {0}","오늘 {0}"],"mn.dayMonth":["Bu gün {0}, bu ay {1}","{0} today, {1} this month","Сегодня {0}, за месяц {1}","Bugün {0}, bu ay {1}","Hoy {0}, este mes {1}","Heute {0}, diesen Monat {1}","{0} aujourd’hui, {1} ce mois","今天 {0},本月 {1}","今日 {0}、今月 {1}","오늘 {0}, 이번 달 {1}"],"mn.noneMonth":["Bu gün yoxdur, bu ay {0}","None today, {0} this month","Сегодня нет, за месяц {0}","Bugün yok, bu ay {0}","Hoy nada, este mes {0}","Heute nichts, diesen Monat {0}","Rien aujourd’hui, {0} ce mois","今天无,本月 {0}","今日なし、今月 {0}","오늘 없음, 이번 달 {0}"],"mn.none":["Bu gün yoxdur","None today","Сегодня нет","Bugün yok","Hoy nada","Heute nichts","Rien aujourd’hui","今天无","今日なし","오늘 없음"],"bk.of":["{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0} : {1} / {2} · {3}%","{0}:{1} / {2} · {3}%","{0}:{1} / {2} · {3}%","{0}: {1} / {2} · {3}%"],"bk.left":["{0} səhifə qalıb","{0} pages left","осталось {0} стр.","{0} sayfa kaldı","quedan {0} páginas","noch {0} Seiten","{0} pages restantes","还剩 {0} 页","残り {0} ページ","{0}쪽 남음"],"sp.total":["bu gün cəmi {0} təkrar","{0} reps today","всего сегодня {0} повторов","bugün toplam {0} tekrar","{0} reps hoy","heute {0} Wdh.","{0} reps aujourd’hui","今天共 {0} 次","今日は合計 {0} 回","오늘 총 {0}회"],"sp.yest":["Dünən {0} təkrar idi.","Yesterday it was {0} reps.","Вчера было {0} повторов.","Dün {0} tekrardı.","Ayer fueron {0} reps.","Gestern waren es {0} Wdh.","Hier : {0} reps.","昨天是 {0} 次。","昨日は {0} 回でした。","어제는 {0}회였습니다."],"sp.noyest":["Dünən bu məşq yoxdur.","No session of this yesterday.","Вчера этого упражнения не было.","Dün bu hareket yok.","Ayer no hiciste este ejercicio.","Gestern keine Einheit davon.","Pas cet exercice hier.","昨天没有这个动作。","昨日はこの種目なし。","어제는 이 운동이 없습니다."],"fd.left":["{0} kkal qalıb","{0} kcal left","осталось {0} ккал","{0} kcal kaldı","quedan {0} kcal","noch {0} kcal","{0} kcal restantes","还剩 {0} 千卡","残り {0} kcal","{0} kcal 남음"],"fd.over":["{0} kkal aşıb","{0} kcal over","превышено на {0} ккал","{0} kcal aşıldı","{0} kcal de más","{0} kcal darüber","{0} kcal en trop","超出 {0} 千卡","{0} kcal 超過","{0} kcal 초과"],"fd.guess":["≈ {0} kkal · {1}","≈ {0} kcal · {1}","≈ {0} ккал · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}","≈ {0} 千卡 · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}"],"fd.manual":["≈ {0} kkal · {1} · 100 q = {2} kkal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} ккал · {1} · 100 г = {2} ккал","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} 千卡 · {1} · 100 克 = {2} 千卡","≈ {0} kcal · {1} · 100g = {2} kcal","≈ {0} kcal · {1} · 100g = {2} kcal"],"fd.approx":["təxmini","approx.","примерно","tahmini","aprox.","ungefähr","approx.","估算","概算","대략"],"fd.added":["≈ {0} kkal · günə yazıldı","≈ {0} kcal · added to today","≈ {0} ккал · записано на сегодня","≈ {0} kcal · bugüne yazıldı","≈ {0} kcal · añadido a hoy","≈ {0} kcal · zu heute addiert","≈ {0} kcal · ajouté à aujourd’hui","≈ {0} 千卡 · 已记入今天","≈ {0} kcal · 今日に記録","≈ {0} kcal · 오늘에 기록"],"fd.sweetFit":["Şirniyyat: 1 paxlava (≈180) hələ limitə sığır.","Sweets: one pastry (≈180) still fits.","Сладкое: одна пахлава (≈180) ещё помещается.","Tatlı: 1 baklava (≈180) hâlâ sığar.","Dulce: un pastelito (≈180) aún cabe.","Süßes: ein Gebäck (≈180) passt noch.","Sucré : une pâtisserie (≈180) passe encore.","甜点:一块点心(≈180)还放得下。","甘いもの:お菓子1個(≈180)はまだ入ります。","디저트: 과자 1개(≈180) 아직 괜찮습니다."],"fd.sweetLight":["Şirniyyat: yüngül bir şey, 1 konfet (≈55).","Sweets: something light, one candy (≈55).","Сладкое: что-то лёгкое, 1 конфета (≈55).","Tatlı: hafif bir şey, 1 şeker (≈55).","Dulce: algo ligero, un caramelo (≈55).","Süßes: etwas Leichtes, ein Bonbon (≈55).","Sucré : léger, un bonbon (≈55).","甜点:来点轻的,一颗糖(≈55)。","甘いもの:軽めに、あめ1個(≈55)。","디저트: 가볍게 사탕 1개(≈55)."],"fd.sweetNone":["Şirniyyat: bu gün yer qalmayıb.","Sweets: no room left today.","Сладкое: сегодня места нет.","Tatlı: bugün yer kalmadı.","Dulce: hoy ya no cabe.","Süßes: heute kein Platz mehr.","Sucré : plus de place aujourd’hui.","甜点:今天没余量了。","甘いもの:今日は余裕なし。","디저트: 오늘은 여유 없음."],"st.req":["bu gün {0} / {1} sorğu","{0} / {1} requests today","запросов сегодня: {0} / {1}","bugün {0} / {1} istek","{0} / {1} solicitudes hoy","heute {0} / {1} Anfragen","{0} / {1} requêtes aujourd’hui","今天 {0} / {1} 次请求","今日 {0} / {1} リクエスト","오늘 {0} / {1} 요청"],"st.again":["Yenidən soruş · 1 sorğu","Ask again · 1 request","Спросить снова · 1 запрос","Yeniden sor · 1 istek","Preguntar otra vez · 1 solicitud","Erneut fragen · 1 Anfrage","Redemander · 1 requête","再问一次 · 1 次请求","もう一度聞く · 1 リクエスト","다시 묻기 · 요청 1회"],"st.cached":["yaddaşdan, sorğu getmədi","from cache, no request","из памяти, без запроса","bellekten, istek gitmedi","de la caché, sin solicitud","aus dem Speicher, keine Anfrage","depuis le cache, sans requête","来自缓存,未发请求","キャッシュから、リクエストなし","캐시에서, 요청 없음"],"st.local":["lokal","local","локально","yerel","local","lokal","local","本地","ローカル","로컬"],"st.hint":["Düyməyə basanda həmin dövrün lokal məlumatı tək sorğu ilə Gemini-yə gedir. Nəticə saxlanılır — ikinci dəfə basanda yeni sorğu getmir.","Tapping a button sends that period’s local data to Gemini in one request. The result is cached — a second tap sends nothing.","При нажатии локальные данные за период уходят в Gemini одним запросом. Результат сохраняется — второе нажатие запрос не шлёт.","Düğmeye bastığında o dönemin yerel verisi tek istekle Gemini’ye gider. Sonuç saklanır — ikinci baskıda yeni istek gitmez.","Al pulsar, los datos locales del periodo van a Gemini en una sola solicitud. El resultado se guarda; la segunda vez no se envía nada.","Ein Tipp schickt die lokalen Daten des Zeitraums in einer Anfrage an Gemini. Das Ergebnis wird gespeichert — beim zweiten Mal nichts.","Un appui envoie les données locales de la période à Gemini en une requête. Le résultat est gardé — au second appui, rien n’est envoyé.","点击后,该时段的本地数据会用一次请求发给 Gemini。结果会缓存,再次点击不再请求。","ボタンを押すと、その期間のローカルデータが1リクエストで Gemini に送られます。結果は保存され、2回目は送信しません。","버튼을 누르면 해당 기간의 로컬 데이터가 한 번의 요청으로 Gemini에 갑니다. 결과는 저장되어 두 번째에는 요청하지 않습니다."],"st.keyNote":["Açar olmasa proqram yenə işləyir: analitika lokal xülasə verir, şəkil düyməsi isə işləmir.","Without a key the app still works: insights fall back to a local summary and the photo button does nothing.","Без ключа приложение работает: аналитика даёт локальную сводку, кнопка фото не работает.","Anahtar olmadan da çalışır: analiz yerel özet verir, fotoğraf düğmesi çalışmaz.","Sin clave la app funciona: el análisis da un resumen local y la foto no funciona.","Ohne Schlüssel läuft die App: Auswertung als lokale Zusammenfassung, Foto-Taste ohne Funktion.","Sans clé l’appli fonctionne : analyse en résumé local, le bouton photo est inactif.","没有密钥也能用:分析给出本地摘要,拍照按钮不可用。","キーがなくても動きます:分析はローカル要約、写真ボタンは無効です。","키가 없어도 작동합니다: 분석은 로컬 요약, 사진 버튼은 작동하지 않습니다."],"st.keySaved":["Yalnız bu cihazda saxlanılır. Şəkil tanıma və analitika mətni bu açarla işləyir.","Stored on this device only. Photo recognition and insight text use this key.","Хранится только на этом устройстве. Распознавание фото и аналитика работают с этим ключом.","Yalnızca bu cihazda saklanır. Fotoğraf tanıma ve analiz metni bu anahtarla çalışır.","Se guarda solo en este dispositivo. El reconocimiento de fotos y el análisis usan esta clave.","Nur auf diesem Gerät gespeichert. Fotoerkennung und Auswertung nutzen diesen Schlüssel.","Conservée sur cet appareil seulement. La reconnaissance photo et l’analyse l’utilisent.","仅保存在本设备。图片识别和分析文字使用此密钥。","この端末にのみ保存されます。写真認識と分析テキストがこのキーを使います。","이 기기에만 저장됩니다. 사진 인식과 분석 텍스트가 이 키를 사용합니다."],"idea.hint":["Mikrofona toxunub danış, ya da klaviaturadakı mikrofonla diktə et. Fikir \"Fikirlər\" lövhəsinə düşür.","Tap the mic and speak, or dictate with the keyboard mic. The idea lands on the \"Ideas\" board.","Нажмите микрофон и говорите или диктуйте через микрофон клавиатуры. Идея попадёт на доску «Идеи».","Mikrofona dokunup konuş ya da klavyedeki mikrofonla dikte et. Fikir \"Fikirler\" panosuna düşer.","Toca el micro y habla, o dicta con el micro del teclado. La idea va al tablero «Ideas».","Mikro antippen und sprechen oder per Tastatur-Mikro diktieren. Die Idee landet im Board „Ideen“.","Touche le micro et parle, ou dicte avec le micro du clavier. L’idée va au tableau « Idées ».","点麦克风说话,或用键盘麦克风口述。点子会进入“点子”看板。","マイクを押して話すか、キーボードのマイクで口述します。アイデアは「アイデア」ボードに入ります。","마이크를 눌러 말하거나 키보드 마이크로 받아쓰세요. 아이디어는 \"아이디어\" 보드로 갑니다."],"idea.hintNoMic":["Yazmaq əvəzinə klaviaturadakı mikrofon düyməsi ilə diktə edə bilərsən. Fikir \"Fikirlər\" lövhəsinə düşür.","Instead of typing you can dictate with the keyboard mic. The idea lands on the \"Ideas\" board.","Вместо набора можно диктовать микрофоном клавиатуры. Идея попадёт на доску «Идеи».","Yazmak yerine klavyedeki mikrofonla dikte edebilirsin. Fikir \"Fikirler\" panosuna düşer.","En vez de escribir puedes dictar con el micro del teclado. La idea va al tablero «Ideas».","Statt zu tippen kannst du per Tastatur-Mikro diktieren. Die Idee landet im Board „Ideen“.","Au lieu d’écrire, dicte avec le micro du clavier. L’idée va au tableau « Idées ».","不想打字可以用键盘麦克风口述。点子会进入“点子”看板。","入力の代わりにキーボードのマイクで口述できます。アイデアは「アイデア」ボードに入ります。","타이핑 대신 키보드 마이크로 받아쓸 수 있습니다. 아이디어는 \"아이디어\" 보드로 갑니다."],"idea.rec":["Danış… bitirəndə mikrofona yenidən toxun.","Speak… tap the mic again when done.","Говорите… нажмите микрофон ещё раз, когда закончите.","Konuş… bitince mikrofona tekrar dokun.","Habla… toca el micro otra vez al terminar.","Sprich… zum Beenden das Mikro erneut antippen.","Parle… retouche le micro pour terminer.","请说…说完再点一次麦克风。","話してください…終わったらもう一度マイクを押します。","말하세요… 끝나면 마이크를 다시 누르세요."],"xp.streak":["Ardıcıllıq: {0} gün. Gündə ən azı 2 hədəf tutsan, seriya davam edir.","Streak: {0} days. Hit at least 2 goals a day to keep it.","Серия: {0} дн. Закрывайте хотя бы 2 цели в день, чтобы её сохранить.","Seri: {0} gün. Günde en az 2 hedef tutarsan devam eder.","Racha: {0} días. Cumple al menos 2 metas al día para mantenerla.","Serie: {0} Tage. Mindestens 2 Ziele pro Tag halten sie am Leben.","Série : {0} jours. Au moins 2 objectifs par jour pour la garder.","连续 {0} 天。每天至少完成 2 个目标即可延续。","連続 {0} 日。1日2つ以上の目標達成で継続します。","연속 {0}일. 하루 2개 이상 목표를 달성하면 이어집니다."],"err.nokey":["Gemini açarı yoxdur. Ayarlardan AI Studio açarını əlavə et.","No Gemini key. Add your AI Studio key in Settings.","Нет ключа Gemini. Добавьте ключ AI Studio в настройках.","Gemini anahtarı yok. Ayarlardan AI Studio anahtarını ekle.","No hay clave de Gemini. Añádela en Ajustes.","Kein Gemini-Schlüssel. In den Einstellungen hinzufügen.","Pas de clé Gemini. Ajoute-la dans les réglages.","没有 Gemini 密钥。请在设置中添加。","Gemini キーがありません。設定で追加してください。","Gemini 키가 없습니다. 설정에서 추가하세요."],"err.limit":["Bu gün üçün qoyduğun sorğu həddi dolub ({0}).","You have hit today’s request limit ({0}).","Дневной лимит запросов исчерпан ({0}).","Bugünkü istek sınırına ulaştın ({0}).","Has alcanzado el límite diario ({0}).","Tageslimit erreicht ({0}).","Limite du jour atteinte ({0}).","今天的请求上限已满({0})。","本日のリクエスト上限に達しました({0})。","오늘의 요청 한도에 도달했습니다({0})."],"err.net":["Şəbəkə bağlantısı alınmadı. Bu səhifədə xarici sorğular bağlıdırsa, proqramı öz cihazında aç.","Network request failed. If this page blocks outside requests, open the app on your own device.","Сетевой запрос не прошёл. Если страница блокирует внешние запросы, откройте приложение на своём устройстве.","Ağ bağlantısı olmadı. Bu sayfa dış istekleri engelliyorsa uygulamayı kendi cihazında aç.","Falló la conexión. Si esta página bloquea solicitudes externas, abre la app en tu dispositivo.","Netzwerkfehler. Blockiert die Seite externe Anfragen, öffne die App auf deinem Gerät.","Échec réseau. Si la page bloque les requêtes externes, ouvre l’appli sur ton appareil.","网络请求失败。若此页面屏蔽外部请求,请在自己的设备上打开。","ネットワークに接続できません。このページが外部リクエストを遮断している場合は自分の端末で開いてください。","네트워크 요청 실패. 이 페이지가 외부 요청을 막는다면 본인 기기에서 열어보세요."],"err.http":["Gemini xətası {0}","Gemini error {0}","Ошибка Gemini {0}","Gemini hatası {0}","Error de Gemini {0}","Gemini-Fehler {0}","Erreur Gemini {0}","Gemini 错误 {0}","Gemini エラー {0}","Gemini 오류 {0}"],"err.empty":["Model boş cavab verdi.","The model returned nothing.","Модель вернула пустой ответ.","Model boş cevap verdi.","El modelo no devolvió nada.","Das Modell lieferte nichts.","Le modèle n’a rien renvoyé.","模型返回了空结果。","モデルが空の応答を返しました。","모델이 빈 응답을 반환했습니다."],"ls.day":["Bu gün {0} siqaret ({1}), {2} xərc, {3} kkal.","Today: {0} cigarettes ({1}), {2} spent, {3} kcal.","Сегодня: {0} сигарет ({1}), расходы {2}, {3} ккал.","Bugün {0} sigara ({1}), {2} harcama, {3} kcal.","Hoy: {0} cigarrillos ({1}), {2} de gasto, {3} kcal.","Heute: {0} Zigaretten ({1}), {2} Ausgaben, {3} kcal.","Aujourd’hui : {0} cigarettes ({1}), {2} dépensés, {3} kcal.","今天:{0} 支烟({1}),开支 {2},{3} 千卡。","今日:たばこ {0} 本({1})、支出 {2}、{3} kcal。","오늘: 담배 {0}개비({1}), 지출 {2}, {3} kcal."],"ls.period":["{0} gündə {1} siqaret (gündə {2}), {3} xərc, gündə orta {4} kkal.","Over {0} days: {1} cigarettes ({2}/day), {3} spent, {4} kcal/day on average.","За {0} дн.: {1} сигарет ({2} в день), расходы {3}, в среднем {4} ккал в день.","{0} günde {1} sigara (günde {2}), {3} harcama, günde ortalama {4} kcal.","En {0} días: {1} cigarrillos ({2}/día), {3} de gasto, media de {4} kcal.","In {0} Tagen: {1} Zigaretten ({2}/Tag), {3} Ausgaben, Ø {4} kcal.","Sur {0} jours : {1} cigarettes ({2}/j), {3} dépensés, {4} kcal/j en moyenne.","{0} 天内:{1} 支烟(每天 {2}),开支 {3},日均 {4} 千卡。","{0} 日間:たばこ {1} 本(1日 {2})、支出 {3}、1日平均 {4} kcal。","{0}일간: 담배 {1}개비(하루 {2}), 지출 {3}, 하루 평균 {4} kcal."],"ls.smokeOver":["Siqaret hədəfdən yuxarıdır: gündə {0} hədəfinə qarşı {1}.","Smoking is above target: {1} a day against a goal of {0}.","Курение выше цели: {1} в день при цели {0}.","Sigara hedefin üstünde: günde {0} hedefine karşı {1}.","Fumas por encima de la meta: {1} al día frente a {0}.","Rauchen über dem Ziel: {1} pro Tag statt {0}.","Tabac au-dessus de l’objectif : {1} par jour contre {0}.","吸烟超过目标:每天 {1} 支,目标 {0} 支。","喫煙が目標超過:1日 {1} 本(目標 {0} 本)。","흡연이 목표 초과: 하루 {1}개비, 목표 {0}개비."],"ls.smokeOk":["Siqaret hədəfin içindədir.","Smoking is within target.","Курение в пределах цели.","Sigara hedefin içinde.","Fumas dentro de la meta.","Rauchen im Zielbereich.","Tabac dans l’objectif.","吸烟在目标之内。","喫煙は目標内です。","흡연은 목표 안입니다."],"ls.kcalOver":["Kalori limiti {0} gün aşılıb.","The calorie limit was exceeded on {0} days.","Лимит калорий превышен в течение {0} дн.","Kalori sınırı {0} gün aşıldı.","Superaste el límite de calorías {0} días.","Das Kalorienlimit wurde an {0} Tagen überschritten.","Limite de calories dépassée {0} jours.","卡路里上限有 {0} 天被超过。","カロリー上限を {0} 日超過しました。","칼로리 한도를 {0}일 초과했습니다."],"ls.kcalOk":["Kalori limiti aşılmayıb.","The calorie limit held.","Лимит калорий не превышен.","Kalori sınırı aşılmadı.","No superaste el límite de calorías.","Das Kalorienlimit wurde gehalten.","Limite de calories respectée.","卡路里上限未被超过。","カロリー上限は守られました。","칼로리 한도를 지켰습니다."],"ls.budOver":["Xərc günlük büdcədən yuxarıdır ({0} / {1}).","Spending is above the daily budget ({0} / {1}).","Траты выше дневного бюджета ({0} / {1}).","Harcama günlük bütçenin üstünde ({0} / {1}).","El gasto supera el presupuesto diario ({0} / {1}).","Ausgaben über dem Tagesbudget ({0} / {1}).","Dépenses au-dessus du budget du jour ({0} / {1}).","开支超过日预算({0} / {1})。","支出が1日の予算を超過({0} / {1})。","지출이 하루 예산을 초과({0} / {1})."],"ls.budOk":["Xərc günlük büdcəyə sığır.","Spending fits the daily budget.","Траты укладываются в дневной бюджет.","Harcama günlük bütçeye sığıyor.","El gasto cabe en el presupuesto diario.","Ausgaben passen ins Tagesbudget.","Dépenses dans le budget du jour.","开支在日预算之内。","支出は1日の予算内です。","지출이 하루 예산 안입니다."],"ls.sport":["İdman: {0} təkrar.","Workout: {0} reps.","Спорт: {0} повторов.","Spor: {0} tekrar.","Deporte: {0} reps.","Sport: {0} Wdh.","Sport : {0} reps.","运动:{0} 次。","運動:{0} 回。","운동: {0}회."],"ls.book":["Kitab: {0} səhifə ({1} {2}/{3}).","Book: {0} pages ({1} {2}/{3}).","Книга: {0} стр. ({1} {2}/{3}).","Kitap: {0} sayfa ({1} {2}/{3}).","Libro: {0} páginas ({1} {2}/{3}).","Buch: {0} Seiten ({1} {2}/{3}).","Livre : {0} pages ({1} {2}/{3}).","阅读:{0} 页({1} {2}/{3})。","読書:{0} ページ({1} {2}/{3})。","독서: {0}쪽 ({1} {2}/{3})."],"ls.tasks":["Açıq tapşırıq: {0}, bitən: {1}.","Open tasks: {0}, finished: {1}.","Открытых задач: {0}, завершено: {1}.","Açık görev: {0}, biten: {1}.","Tareas abiertas: {0}, terminadas: {1}.","Offene Aufgaben: {0}, erledigt: {1}.","Tâches ouvertes : {0}, terminées : {1}.","未完成任务 {0} 个,已完成 {1} 个。","未完了タスク {0} 件、完了 {1} 件。","진행 중 작업 {0}개, 완료 {1}개."],"ls.note":["(Lokal xülasə — Gemini açarı qoşulmayıb, sorğu getmədi.)","(Local summary — no Gemini key, no request sent.)","(Локальная сводка — ключ Gemini не задан, запрос не отправлен.)","(Yerel özet — Gemini anahtarı yok, istek gitmedi.)","(Resumen local: sin clave de Gemini, no se envió nada.)","(Lokale Zusammenfassung — kein Gemini-Schlüssel, keine Anfrage.)","(Résumé local — pas de clé Gemini, aucune requête.)","(本地摘要 — 未设置 Gemini 密钥,未发送请求。)","(ローカル要約 — Gemini キーなし、リクエストなし。)","(로컬 요약 — Gemini 키 없음, 요청 없음.)"],"ai.prompt":["Sən şəxsi məhsuldarlıq köməkçisisən. Məlumat bir nəfərin {0} aiddir. {1} dilində, 60 sözdən çox olmayan konkret cavab yaz: əvvəl 2–3 cümlə vəziyyət, sonra 2 konkret tövsiyə. Maddə işarəsi və başlıq işlətmə. Rəqəmləri olduğu kimi götür.","You are a personal productivity assistant. The data below covers one person’s {0}. Answer in {1}, at most 60 words: first 2–3 sentences on the situation, then 2 concrete suggestions. No bullets, no headings. Use the numbers as given.","Вы — личный помощник по продуктивности. Данные относятся к {0} одного человека. Ответьте на языке {1}, не более 60 слов: 2–3 предложения о ситуации, затем 2 конкретных совета. Без списков и заголовков. Числа берите как есть.","Kişisel verimlilik asistanısın. Veriler bir kişinin {0} ait. {1} dilinde, en fazla 60 kelime: önce 2–3 cümle durum, sonra 2 somut öneri. Madde işareti ve başlık kullanma. Sayıları olduğu gibi al.","Eres un asistente de productividad. Los datos son del {0} de una persona. Responde en {1}, máximo 60 palabras: 2–3 frases de situación y 2 recomendaciones concretas. Sin viñetas ni títulos. Usa los números tal cual.","Du bist ein persönlicher Produktivitätsassistent. Die Daten betreffen den {0} einer Person. Antworte auf {1}, höchstens 60 Wörter: 2–3 Sätze zur Lage, dann 2 konkrete Vorschläge. Keine Aufzählungen, keine Überschriften. Zahlen unverändert übernehmen.","Tu es un assistant de productivité. Les données concernent le {0} d’une personne. Réponds en {1}, 60 mots maximum : 2–3 phrases de constat puis 2 conseils concrets. Pas de puces ni de titres. Reprends les chiffres tels quels.","你是个人效率助手。以下数据属于某人的{0}。请用{1}回答,不超过60字:先2–3句说明情况,再给2条具体建议。不要列表和标题。数字照用。","あなたは個人の生産性アシスタントです。データはある人の{0}のものです。{1}で60語以内:まず2〜3文で状況、次に具体的な提案を2つ。箇条書きや見出しは使わず、数値はそのまま使ってください。","당신은 개인 생산성 도우미입니다. 아래 데이터는 한 사람의 {0}입니다. {1}로 60단어 이내로 답하세요: 먼저 2~3문장으로 상황, 다음 구체적 제안 2가지. 글머리표와 제목은 쓰지 마세요. 숫자는 그대로 사용하세요."],"ago.hm":["{0} saat {1} dəq əvvəl","{0} h {1} min ago","{0} ч {1} мин назад","{0} saat {1} dk önce","hace {0} h {1} min","vor {0} Std. {1} Min.","il y a {0} h {1} min","{0} 小时 {1} 分钟前","{0}時間{1}分前","{0}시간 {1}분 전"],"set.langNote":["Bütün mətnlər seçilən dildə görünür.","All text appears in the chosen language.","Весь текст отображается на выбранном языке.","Tüm metinler seçilen dilde görünür.","Todo el texto aparece en el idioma elegido.","Alle Texte erscheinen in der gewählten Sprache.","Tout le texte apparaît dans la langue choisie.","所有文字都会使用所选语言显示。","すべてのテキストが選んだ言語で表示されます。","모든 텍스트가 선택한 언어로 표시됩니다."],"set.resetNote":["Bütün qeydlər silinir və nümunə məlumat qayıdır.","Deletes every entry and restores the sample data.","Удаляет все записи и возвращает примерные данные.","Tüm kayıtlar silinir ve örnek veri geri gelir.","Borra todos los registros y restaura los datos de ejemplo.","Löscht alle Einträge und stellt die Beispieldaten her.","Supprime toutes les entrées et remet les données d’exemple.","删除所有记录并恢复示例数据。","すべての記録を削除し、サンプルデータに戻します。","모든 기록을 삭제하고 예시 데이터로 되돌립니다."]};
+const DICT={"Siqaret":["Smoking","Сигареты","Sigara","Tabaco","Rauchen","Tabac","吸烟","喫煙","흡연"],"Xərclər":["Expenses","Расходы","Harcamalar","Gastos","Ausgaben","Dépenses","开支","支出","지출"],"Kitab":["Book","Книга","Kitap","Libro","Buch","Livre","阅读","読書","독서"],"Yemək":["Food","Еда","Yemek","Comida","Essen","Repas","饮食","食事","식사"],"İdman":["Workout","Спорт","Spor","Deporte","Sport","Sport","运动","運動","운동"],"Analitika":["Insights","Аналитика","Analiz","Análisis","Auswertung","Analyse","分析","分析","분석"],"Ayarlar":["Settings","Настройки","Ayarlar","Ajustes","Einstellungen","Réglages","设置","設定","설정"],"Kalori":["Calories","Калории","Kalori","Calorías","Kalorien","Calories","卡路里","カロリー","칼로리"],"Life bölmələri":["Life sections","Разделы Life","Life bölümleri","Secciones de Life","Life-Bereiche","Sections Life","Life 分区","Life セクション","Life 섹션"],"Əlavə et":["Add","Добавить","Ekle","Añadir","Hinzufügen","Ajouter","添加","追加","추가"],"Əl ilə əlavə et":["Add manually","Добавить вручную","Elle ekle","Añadir a mano","Manuell hinzufügen","Ajouter à la main","手动添加","手動で追加","직접 추가"],"Sil":["Delete","Удалить","Sil","Eliminar","Löschen","Supprimer","删除","削除","삭제"],"Bağla":["Close","Закрыть","Kapat","Cerrar","Schließen","Fermer","关闭","閉じる","닫기"],"Bitdi":["Done","Готово","Bitti","Listo","Fertig","Terminé","完成","完了","완료"],"Yadda saxla":["Save","Сохранить","Kaydet","Guardar","Speichern","Enregistrer","保存","保存","저장"],"Dəyişmək üçün toxun":["Tap to change","Нажмите, чтобы изменить","Değiştirmek için dokun","Toca para cambiar","Zum Ändern tippen","Toucher pour modifier","点击修改","タップして変更","눌러서 변경"],"ədəd":["cigarettes","штук","adet","unidades","Stück","unités","支","本","개비"],"səhifə":["pages","стр.","sayfa","páginas","Seiten","pages","页","ページ","쪽"],"səhifə bu gün":["pages today","страниц сегодня","sayfa bugün","páginas hoy","Seiten heute","pages aujourd’hui","今天页数","今日のページ","오늘 쪽수"],"təkrar":["reps","повторов","tekrar","reps","Wdh.","reps","次","回","회"],"qram":["grams","граммы","gram","gramos","Gramm","grammes","克","グラム","그램"],"₼ bu gün":["₼ today","₼ сегодня","₼ bugün","₼ hoy","₼ heute","₼ aujourd’hui","₼ 今天","₼ 今日","₼ 오늘"],"bu ay":["this month","в этом месяце","bu ay","este mes","diesen Monat","ce mois","本月","今月","이번 달"],"Lv":["Lv","Ур","Sv","Nv","Lv","Niv","等级","Lv","레벨"],"Çəkdim":["Smoked one","Выкурил","İçtim","Fumé uno","Geraucht","Fumée","抽了一支","吸った","피웠음"],"hədəf: gündə":["goal: per day","цель в день","hedef: günde","meta: al día","Ziel pro Tag","objectif par jour","每日目标","1日の目標","하루 목표"],"Paket":["Pack","Пачка","Paket","Paquete","Packung","Paquet","每包","1箱","한 갑"],"ədəd · 1 siqaret ≈":["cigarettes · 1 cigarette ≈","шт. · 1 сигарета ≈","adet · 1 sigara ≈","unidades · 1 cigarrillo ≈","Stück · 1 Zigarette ≈","unités · 1 cigarette ≈","支 · 1 支 ≈","本 · 1 本 ≈","개비 · 1개비 ≈"],"Bölmələr":["Categories","Категории","Bölümler","Categorías","Kategorien","Catégories","分类","カテゴリ","분류"],"Bölmənin adı":["Category name","Название категории","Bölüm adı","Nombre de la categoría","Name der Kategorie","Nom de la catégorie","分类名称","カテゴリ名","분류 이름"],"Yeni bölmə":["New category","Новая категория","Yeni bölüm","Nueva categoría","Neue Kategorie","Nouvelle catégorie","新分类","新しいカテゴリ","새 분류"],"Yeni bölmənin adı":["New category name","Название новой категории","Yeni bölümün adı","Nombre de la nueva categoría","Name der neuen Kategorie","Nom de la nouvelle catégorie","新分类名称","新しいカテゴリ名","새 분류 이름"],"Bölmələri dəyiş":["Edit categories","Изменить категории","Bölümleri düzenle","Editar categorías","Kategorien ändern","Modifier les catégories","编辑分类","カテゴリを編集","분류 편집"],"Məbləği yaz, + düyməsinə bas":["Type the amount, press +","Введите сумму и нажмите +","Tutarı yaz, + bas","Escribe el importe y pulsa +","Betrag eingeben, + drücken","Saisis le montant, appuie sur +","输入金额并按 +","金額を入力して + を押す","금액을 입력하고 + 누르기"],"Adı dəyiş və ya sil":["Rename or delete","Переименовать или удалить","Adını değiştir ya da sil","Renombrar o eliminar","Umbenennen oder löschen","Renommer ou supprimer","重命名或删除","名前の変更か削除","이름 변경 또는 삭제"],"Aylıq büdcə":["Monthly budget","Бюджет на месяц","Aylık bütçe","Presupuesto mensual","Monatsbudget","Budget mensuel","月度预算","月の予算","월 예산"],"qalıb":["left","осталось","kaldı","restante","übrig","restant","剩余","残り","남음"],"aşıb":["over","превышено","aşıldı","excedido","überschritten","dépassé","超出","超過","초과"],"Gündəlik bayırdakı xərclər":["Daily out-and-about","Повседневные траты вне дома","Günlük dışarı harcamaları","Gastos diarios fuera","Tägliche Ausgaben unterwegs","Dépenses quotidiennes dehors","日常外出开支","日々の外出費","일상 외출 지출"],"Ev üçün xərclər":["Household","Дом","Ev harcamaları","Hogar","Haushalt","Maison","家庭开支","家の費用","집 지출"],"Ailə":["Family","Семья","Aile","Familia","Familie","Famille","家人","家族","가족"],"Taksi xərcləri":["Taxi","Такси","Taksi","Taxi","Taxi","Taxi","打车","タクシー","택시"],"Dostlarla xərclər":["With friends","С друзьями","Arkadaşlarla","Con amigos","Mit Freunden","Avec des amis","朋友聚会","友人との出費","친구와 지출"],"Kirayə ödənişi":["Rent","Аренда","Kira","Alquiler","Miete","Loyer","房租","家賃","월세"],"Kommunal və internet":["Utilities and internet","Коммуналка и интернет","Faturalar ve internet","Servicios e internet","Nebenkosten und Internet","Charges et internet","水电网费","光熱費・通信費","공과금·인터넷"],"Kredit ödənişi":["Loan payment","Платёж по кредиту","Kredi ödemesi","Pago del préstamo","Kreditrate","Remboursement de prêt","贷款还款","ローン返済","대출 상환"],"Kitabın adı":["Book title","Название книги","Kitabın adı","Título del libro","Buchtitel","Titre du livre","书名","本のタイトル","책 제목"],"Cəmi səhifə":["Total pages","Всего страниц","Toplam sayfa","Páginas totales","Seiten gesamt","Pages au total","总页数","総ページ","전체 쪽수"],"Oxunan səhifə":["Pages read","Прочитано страниц","Okunan sayfa","Páginas leídas","Gelesene Seiten","Pages lues","已读页数","読んだページ","읽은 쪽수"],"Səhifə sayını əl ilə yaz":["Type the page count","Введите число страниц","Sayfa sayısını yaz","Escribe el número de páginas","Seitenzahl eingeben","Saisis le nombre de pages","输入页数","ページ数を入力","쪽수 입력"],"Kitabı dəyiş":["Change book","Сменить книгу","Kitabı değiştir","Cambiar de libro","Buch wechseln","Changer de livre","更换书籍","本を変更","책 변경"],"Son 7 gün, səhifə":["Last 7 days, pages","Последние 7 дней, страницы","Son 7 gün, sayfa","Últimos 7 días, páginas","Letzte 7 Tage, Seiten","7 derniers jours, pages","最近 7 天页数","直近7日のページ","최근 7일 쪽수"],"Son 7 gün":["Last 7 days","Последние 7 дней","Son 7 gün","Últimos 7 días","Letzte 7 Tage","7 derniers jours","最近 7 天","直近7日","최근 7일"],"bitdi":["finished","прочитана","bitti","terminado","fertig","terminé","已读完","読了","완독"],"Nə yedim":["What I ate","Что я съел","Ne yedim","Qué comí","Was ich gegessen habe","Ce que j’ai mangé","我吃了什么","食べたもの","먹은 것"],"Nə yedim? 2 paxlava, 200 q plov…":["What did you eat? 2 pastries, 200 g rice…","Что вы съели? 2 пахлавы, 200 г плова…","Ne yedin? 2 baklava, 200 g pilav…","¿Qué comiste? 2 dulces, 200 g de arroz…","Was hast du gegessen? 2 Stück Gebäck, 200 g Reis…","Qu’as-tu mangé ? 2 pâtisseries, 200 g de riz…","吃了什么?2 块点心、200 克米饭…","何を食べた?お菓子2個、ご飯200g…","무엇을 먹었나요? 과자 2개, 밥 200g…"],"Yeməyin adı":["Food name","Название блюда","Yemeğin adı","Nombre del plato","Name des Gerichts","Nom du plat","食物名称","料理名","음식 이름"],"yeməyin adı":["food name","название блюда","yemeğin adı","nombre del plato","Name des Gerichts","nom du plat","食物名称","料理名","음식 이름"],"Qramaj":["Grams","Граммы","Gramaj","Gramos","Gramm","Grammes","克数","グラム数","그램"],"Yeməyin şəklini çək":["Take a photo of the food","Сфотографируйте еду","Yemeğin fotoğrafını çek","Haz una foto de la comida","Foto vom Essen machen","Photographie le plat","给食物拍照","料理を撮影","음식 사진 찍기"],"Şəkil çək və ya yüklə":["Take or upload a photo","Снимок или загрузка","Fotoğraf çek ya da yükle","Hacer o subir una foto","Foto aufnehmen oder hochladen","Prendre ou charger une photo","拍照或上传","撮影またはアップロード","촬영 또는 업로드"],"Şəkil oxunur…":["Reading the photo…","Распознаю фото…","Fotoğraf okunuyor…","Leyendo la foto…","Foto wird gelesen…","Lecture de la photo…","正在识别图片…","写真を読み取り中…","사진 분석 중…"],"Gemini · 1 sorğu":["Gemini · 1 request","Gemini · 1 запрос","Gemini · 1 istek","Gemini · 1 solicitud","Gemini · 1 Anfrage","Gemini · 1 requête","Gemini · 1 次请求","Gemini · 1 リクエスト","Gemini · 요청 1회"],"Günün menyusu":["Today’s menu","Меню дня","Günün menüsü","Menú del día","Menü des Tages","Menu du jour","今日菜单","今日のメニュー","오늘의 식단"],"Menyunu kalorilərə yaz":["Log this menu","Записать меню в калории","Menüyü kaloriye yaz","Registrar el menú","Menü eintragen","Ajouter le menu","记入卡路里","メニューを記録","식단 기록"],"Səhər":["Morning","Утро","Sabah","Mañana","Morgens","Matin","早餐","朝","아침"],"Günorta":["Midday","День","Öğle","Mediodía","Mittags","Midi","午餐","昼","점심"],"Axşam":["Evening","Вечер","Akşam","Noche","Abends","Soir","晚餐","夜","저녁"],"Təkrar sayını əl ilə yaz":["Type the number of reps","Введите число повторов","Tekrar sayısını yaz","Escribe el número de reps","Anzahl Wiederholungen eingeben","Saisis le nombre de reps","输入次数","回数を入力","횟수 입력"],"Evdə":["At home","Дома","Evde","En casa","Zu Hause","À la maison","居家","自宅","집에서"],"Zalda":["At the gym","В зале","Salonda","En el gimnasio","Im Studio","En salle","健身房","ジム","헬스장"],"saniyə":["seconds","секунд","saniye","segundos","Sekunden","secondes","秒","秒","초"],"dəqiqə":["minutes","минут","dakika","minutos","Minuten","minutes","分钟","分","분"],"Günün yekunu":["Day summary","Итог дня","Günün özeti","Resumen del día","Tagesbilanz","Bilan du jour","今日总结","今日のまとめ","오늘 요약"],"Həftəlik analiz":["Weekly analysis","Анализ недели","Haftalık analiz","Análisis semanal","Wochenanalyse","Analyse hebdo","每周分析","週間分析","주간 분석"],"Aylıq hesabat":["Monthly report","Отчёт за месяц","Aylık rapor","Informe mensual","Monatsbericht","Rapport mensuel","月度报告","月次レポート","월간 리포트"],"məlumat dəyişib":["data changed","данные изменились","veri değişti","los datos cambiaron","Daten geändert","données modifiées","数据已变","データが変わりました","데이터 변경됨"],"Gemini açarı":["Gemini key","Ключ Gemini","Gemini anahtarı","Clave de Gemini","Gemini-Schlüssel","Clé Gemini","Gemini 密钥","Gemini キー","Gemini 키"],"Gemini açarı qoşulub":["Gemini key connected","Ключ Gemini добавлен","Gemini anahtarı bağlı","Clave de Gemini conectada","Gemini-Schlüssel verbunden","Clé Gemini connectée","Gemini 密钥已连接","Gemini キー設定済み","Gemini 키 연결됨"],"AI Studio açarı":["AI Studio key","Ключ AI Studio","AI Studio anahtarı","Clave de AI Studio","AI-Studio-Schlüssel","Clé AI Studio","AI Studio 密钥","AI Studio キー","AI Studio 키"],"Ağlına gələn fikir…":["An idea that came to mind…","Пришедшая в голову идея…","Aklına gelen fikir…","Una idea que se te ocurrió…","Eine Idee, die dir kam…","Une idée qui te vient…","想到的点子…","思いついたこと…","떠오른 아이디어…"],"Yeni fikir":["New idea","Новая идея","Yeni fikir","Nueva idea","Neue Idee","Nouvelle idée","新点子","新しいアイデア","새 아이디어"],"Fikri saxla":["Save the idea","Сохранить идею","Fikri kaydet","Guardar la idea","Idee speichern","Enregistrer l’idée","保存点子","アイデアを保存","아이디어 저장"],"Səslə yaz":["Speak it","Записать голосом","Sesle yaz","Dictar","Diktieren","Dicter","语音输入","音声で入力","음성으로 입력"],"Dayandır":["Stop","Остановить","Durdur","Detener","Stopp","Arrêter","停止","停止","중지"],"Fikirlər":["Ideas","Идеи","Fikirler","Ideas","Ideen","Idées","点子","アイデア","아이디어"],"Ediləcək":["To do","Сделать","Yapılacak","Por hacer","Zu erledigen","À faire","待办","やること","할 일"],"Davam edir":["In progress","В работе","Devam ediyor","En curso","In Arbeit","En cours","进行中","進行中","진행 중"],"Yoxlanılır":["In review","На проверке","İnceleniyor","En revisión","In Prüfung","En revue","审核中","確認中","검토 중"],"Hazır":["Done","Готово","Hazır","Hecho","Erledigt","Terminé","已完成","完了","완료"],"Növbəti mərhələ":["Next stage","Следующий этап","Sonraki aşama","Siguiente etapa","Nächste Stufe","Étape suivante","下一阶段","次の段階","다음 단계"],"prototip":["prototype","прототип","prototip","prototipo","Prototyp","prototype","原型","プロトタイプ","프로토타입"],"masaüstü proqram":["desktop app","программа для ПК","masaüstü program","app de escritorio","Desktop-App","appli bureau","桌面程序","デスクトップ版","데스크톱 앱"],"Telefon":["Phone","Телефон","Telefon","Teléfono","Handy","Téléphone","手机","スマホ","휴대폰"],"Yan-yana":["Side by side","Рядом","Yan yana","Lado a lado","Nebeneinander","Côte à côte","并排","並べて","나란히"],"Tam ekran (PWA) sınağı":["Full-screen (PWA) test","Полный экран (PWA)","Tam ekran (PWA) denemesi","Pantalla completa (PWA)","Vollbild (PWA) testen","Plein écran (PWA)","全屏 (PWA) 测试","全画面 (PWA) テスト","전체 화면 (PWA) 테스트"],"Məlumatı sıfırla":["Reset data","Сбросить данные","Verileri sıfırla","Restablecer datos","Daten zurücksetzen","Réinitialiser","重置数据","データをリセット","데이터 초기화"],"Hər iki ekran eyni məlumatı göstərir":["Both screens show the same data","Оба экрана показывают одни данные","Her iki ekran aynı veriyi gösterir","Ambas pantallas muestran los mismos datos","Beide Bildschirme zeigen dieselben Daten","Les deux écrans montrent les mêmes données","两个屏幕显示同一份数据","両方の画面が同じデータを表示","두 화면이 같은 데이터를 보여줍니다"],"Bu günün hədəfləri":["Today’s goals","Цели на сегодня","Bugünün hedefleri","Metas de hoy","Ziele für heute","Objectifs du jour","今日目标","今日の目標","오늘의 목표"],"Bitən tapşırıq":["Task finished","Завершённая задача","Biten görev","Tarea terminada","Erledigte Aufgabe","Tâche terminée","完成任务","完了タスク","완료한 작업"],"Günlük büdcəyə sığ":["Stay in the daily budget","Уложиться в дневной бюджет","Günlük bütçede kal","Respetar el presupuesto diario","Tagesbudget einhalten","Tenir le budget du jour","不超当日预算","1日の予算内に収める","하루 예산 지키기"],"Kalori limitinə sığ":["Stay under the calorie limit","Уложиться в лимит калорий","Kalori sınırında kal","No pasar el límite de calorías","Kalorienlimit einhalten","Rester sous la limite de calories","不超卡路里上限","カロリー上限を守る","칼로리 한도 지키기"],"Siqareti azalt":["Smoke less","Курить меньше","Sigarayı azalt","Fumar menos","Weniger rauchen","Fumer moins","少抽烟","喫煙を減らす","덜 피우기"],"Görünüş":["Appearance","Оформление","Görünüm","Apariencia","Darstellung","Apparence","外观","外観","화면"],"Tünd":["Dark","Тёмная","Koyu","Oscuro","Dunkel","Sombre","深色","ダーク","어두움"],"Açıq":["Light","Светлая","Açık","Claro","Hell","Clair","浅色","ライト","밝음"],"Boz qradient":["Gray gradient","Серый градиент","Gri gradyan","Degradado gris","Grauer Verlauf","Dégradé gris","灰色渐变","グレーのグラデーション","회색 그라데이션"],"Dil":["Language","Язык","Dil","Idioma","Sprache","Langue","语言","言語","언어"],"Məlumat":["Data","Данные","Veri","Datos","Daten","Données","数据","データ","데이터"],"Gündəlik sorğu həddi":["Daily request limit","Лимит запросов в день","Günlük istek sınırı","Límite diario de solicitudes","Tageslimit für Anfragen","Limite de requêtes par jour","每日请求上限","1日のリクエスト上限","하루 요청 한도"],"Paketin qiyməti":["Pack price","Цена пачки","Paket fiyatı","Precio del paquete","Packungspreis","Prix du paquet","每包价格","1箱の値段","한 갑 가격"],"Paketdə siqaret":["Cigarettes per pack","Сигарет в пачке","Pakette sigara","Cigarrillos por paquete","Zigaretten pro Packung","Cigarettes par paquet","每包支数","1箱の本数","갑당 개비"],"Siqaret hədəfi":["Smoking goal","Цель по сигаретам","Sigara hedefi","Meta de cigarrillos","Rauch-Ziel","Objectif cigarettes","吸烟目标","喫煙の目標","흡연 목표"],"Gündəlik kalori":["Daily calories","Калории в день","Günlük kalori","Calorías diarias","Kalorien pro Tag","Calories par jour","每日卡路里","1日のカロリー","하루 칼로리"],"Hamısını sıfırla":["Reset everything","Сбросить всё","Hepsini sıfırla","Restablecer todo","Alles zurücksetzen","Tout réinitialiser","全部重置","すべてリセット","전체 초기화"],"Yenidən hesabla":["Recalculate","Пересчитать","Yeniden hesapla","Recalcular","Neu berechnen","Recalculer","重新计算","再計算","다시 계산"],"Hesabla":["Calculate","Посчитать","Hesapla","Calcular","Berechnen","Calculer","计算","計算","계산"],"Dövrü seç — hesablama bu cihazda aparılır, internet lazım deyil.":["Pick a period — everything is computed on this device, no internet needed.","Выберите период — всё считается на устройстве, интернет не нужен.","Dönemi seç — her şey bu cihazda hesaplanır, internet gerekmez.","Elige un periodo: todo se calcula en este dispositivo, sin internet.","Zeitraum wählen — alles wird auf diesem Gerät berechnet, kein Internet nötig.","Choisis une période — tout est calculé sur cet appareil, sans internet.","选择时间段 — 全部在本机计算,无需联网。","期間を選ぶ — 計算はこの端末で行われ、通信は不要です。","기간을 선택하세요 — 모든 계산은 이 기기에서 이루어지며 인터넷이 필요 없습니다."],"Bu cihazdakı nüsxələr":["Backups on this device","Копии на этом устройстве","Bu cihazdaki yedekler","Copias en este dispositivo","Sicherungen auf diesem Gerät","Sauvegardes sur cet appareil","本机备份","この端末のバックアップ","이 기기의 백업"],"Hələ nüsxə yoxdur.":["No backups yet.","Копий пока нет.","Henüz yedek yok.","Aún no hay copias.","Noch keine Sicherungen.","Pas encore de sauvegarde.","还没有备份。","まだバックアップがありません。","아직 백업이 없습니다."],"İndi nüsxə götür":["Back up now","Сделать копию","Şimdi yedek al","Hacer copia ahora","Jetzt sichern","Sauvegarder maintenant","立即备份","今すぐバックアップ","지금 백업"],"Qaytar":["Restore","Восстановить","Geri yükle","Restaurar","Wiederherstellen","Restaurer","恢复","復元","복원"],"Proqram açılanda gündə bir dəfə özü nüsxə götürür, son 8-i saxlanılır. Hamısı bu cihazın öz yaddaşındadır — internet lazım deyil.":["The app backs up once a day when it opens and keeps the last 8. All of it stays in this device’s own storage — no internet needed.","Приложение само делает копию раз в день при запуске и хранит последние 8. Всё лежит в памяти этого устройства — интернет не нужен.","Uygulama açılırken günde bir kez kendi yedeğini alır, son 8 tanesi saklanır. Hepsi bu cihazın kendi belleğinde — internet gerekmez.","La app hace una copia al día al abrirse y guarda las 8 últimas. Todo queda en el almacenamiento de este dispositivo: sin internet.","Die App sichert beim Öffnen einmal täglich und behält die letzten 8. Alles bleibt im Speicher dieses Geräts — kein Internet nötig.","L’app sauvegarde une fois par jour à l’ouverture et garde les 8 dernières. Tout reste dans la mémoire de cet appareil — sans internet.","程序每天打开时自动备份一次,保留最近 8 份。全部存在本机存储中 — 无需联网。","アプリは起動時に1日1回バックアップし、直近8件を保持します。すべてこの端末の保存領域内で、通信は不要です。","앱은 열릴 때 하루 한 번 백업하고 최근 8개를 보관합니다. 모두 이 기기 저장소에 남으며 인터넷이 필요 없습니다."],"Fayl nüsxəsi":["Backup file","Файл копии","Yedek dosyası","Archivo de copia","Sicherungsdatei","Fichier de sauvegarde","备份文件","バックアップファイル","백업 파일"],"Bütün qeydlər bir JSON faylına yığılır. Cihaz dəyişəndə və ya telefonla kompüter arasında məlumatı bu fayl ilə köçür.":["Every record goes into one JSON file. Use it to move your data to a new device, or between phone and computer.","Все записи складываются в один JSON-файл. Через него переносите данные на новое устройство или между телефоном и компьютером.","Tüm kayıtlar tek bir JSON dosyasına yazılır. Yeni cihaza ya da telefonla bilgisayar arasında veriyi bu dosyayla taşı.","Todos los registros van a un archivo JSON. Úsalo para pasar los datos a otro dispositivo o entre el móvil y el ordenador.","Alle Einträge landen in einer JSON-Datei. Damit überträgst du die Daten auf ein neues Gerät oder zwischen Handy und Computer.","Tous les enregistrements vont dans un fichier JSON. Sers-t’en pour passer les données sur un autre appareil ou entre téléphone et ordinateur.","所有记录写入一个 JSON 文件。换设备或在手机与电脑之间迁移数据时用它。","すべての記録を1つの JSON ファイルにまとめます。機種変更時や、スマホとパソコンの間でデータを移すのに使います。","모든 기록이 하나의 JSON 파일로 모입니다. 기기를 바꿀 때나 휴대폰과 컴퓨터 사이에 데이터를 옮길 때 사용하세요."],"Nüsxə yüklə":["Download backup","Скачать копию","Yedeği indir","Descargar copia","Sicherung herunterladen","Télécharger la sauvegarde","下载备份","バックアップを保存","백업 내려받기"],"Nüsxədən bərpa et":["Restore from file","Восстановить из файла","Dosyadan geri yükle","Restaurar desde archivo","Aus Datei wiederherstellen","Restaurer depuis un fichier","从文件恢复","ファイルから復元","파일에서 복원"],"Nüsxə götürüldü.":["Backup taken.","Копия создана.","Yedek alındı.","Copia creada.","Sicherung erstellt.","Sauvegarde effectuée.","已备份。","バックアップしました。","백업했습니다."],"Yaddaşda yer çatmadı.":["Not enough storage.","Не хватило места.","Yeterli yer yok.","No hay espacio suficiente.","Nicht genug Speicher.","Espace insuffisant.","存储空间不足。","保存容量が足りません。","저장 공간이 부족합니다."],"Bu hala qaytarılsın? Hazırkı vəziyyət də nüsxələnəcək.":["Restore this state? The current one will be backed up too.","Восстановить это состояние? Текущее тоже будет сохранено.","Bu duruma dönülsün mü? Mevcut hâl de yedeklenecek.","¿Restaurar este estado? El actual también se guardará.","Diesen Stand wiederherstellen? Der aktuelle wird ebenfalls gesichert.","Restaurer cet état ? L’état actuel sera aussi sauvegardé.","恢复到这个状态?当前状态也会先备份。","この状態に戻しますか?現在の状態もバックアップされます。","이 상태로 되돌릴까요? 현재 상태도 백업됩니다."],"Qaytarıldı.":["Restored.","Восстановлено.","Geri yüklendi.","Restaurado.","Wiederhergestellt.","Restauré.","已恢复。","復元しました。","복원했습니다."],"Nüsxə oxunmadı.":["Could not read the backup.","Не удалось прочитать копию.","Yedek okunamadı.","No se pudo leer la copia.","Sicherung konnte nicht gelesen werden.","Sauvegarde illisible.","无法读取备份。","バックアップを読み取れません。","백업을 읽을 수 없습니다."],"Versiya":["Version","Версия","Sürüm","Versión","Version","Version","版本","バージョン","버전"],"Proqram":["App","Программа","Uygulama","App","App","Application","程序","アプリ","앱"]};
+const TPL={"sm.cost":["Bu gün {0} siqaretə gedib.","{0} went on cigarettes today.","Сегодня на сигареты ушло {0}.","Bugün sigaraya {0} gitti.","Hoy se fueron {0} en tabaco.","Heute gingen {0} für Zigaretten drauf.","{0} sont partis en cigarettes aujourd’hui.","今天烟钱花了 {0}。","今日はたばこに {0} 使いました。","오늘 담배에 {0} 썼습니다."],"sm.less":["Dünən bu vaxta qədər {0} idi — {1} az çəkmisən.","By this time yesterday it was {0} — {1} fewer.","Вчера к этому времени было {0} — на {1} меньше.","Dün bu saatte {0} idi — {1} az içtin.","Ayer a esta hora eran {0} — {1} menos.","Gestern um diese Zeit waren es {0} — {1} weniger.","Hier à cette heure : {0} — {1} de moins.","昨天此时是 {0} 支,少了 {1} 支。","昨日の今頃は {0} 本、{1} 本少ない。","어제 이 시간엔 {0}개비, {1}개비 적습니다."],"sm.more":["Dünən bu vaxta qədər {0} idi — {1} çox çəkmisən.","By this time yesterday it was {0} — {1} more.","Вчера к этому времени было {0} — на {1} больше.","Dün bu saatte {0} idi — {1} fazla içtin.","Ayer a esta hora eran {0} — {1} más.","Gestern um diese Zeit waren es {0} — {1} mehr.","Hier à cette heure : {0} — {1} de plus.","昨天此时是 {0} 支,多了 {1} 支。","昨日の今頃は {0} 本、{1} 本多い。","어제 이 시간엔 {0}개비, {1}개비 많습니다."],"sm.same":["Dünən bu vaxta qədər də {0} idi.","By this time yesterday it was {0} too.","Вчера к этому времени тоже было {0}.","Dün bu saatte de {0} idi.","Ayer a esta hora también eran {0}.","Gestern um diese Zeit waren es auch {0}.","Hier à cette heure aussi : {0}.","昨天此时也是 {0} 支。","昨日の今頃も {0} 本でした。","어제 이 시간에도 {0}개비였습니다."],"sm.none":["Bu gün hələ çəkməmisən.","You haven’t smoked today.","Сегодня вы ещё не курили.","Bugün henüz içmedin.","Hoy aún no has fumado.","Heute noch nicht geraucht.","Tu n’as pas encore fumé aujourd’hui.","今天还没抽。","今日はまだ吸っていません。","오늘은 아직 안 피웠습니다."],"sm.last":["Sonuncu {0} · {1} xərclərə yazıldı","Last one {0} · {1} logged to expenses","Последняя {0} · {1} записано в расходы","Sonuncusu {0} · {1} harcamalara yazıldı","La última {0} · {1} anotado en gastos","Letzte {0} · {1} in Ausgaben gebucht","La dernière {0} · {1} ajouté aux dépenses","最后一支 {0} · {1} 已记入开支","最後は{0} · {1} を支出に記録","마지막 {0} · {1} 지출에 기록"],"sm.nth":["{0} siqaret","cigarette no. {0}","сигарета № {0}","{0}. sigara","cigarrillo n.º {0}","Zigarette Nr. {0}","cigarette n° {0}","第 {0} 支","{0} 本目","{0}번째"],"ago.now":["indicə","just now","только что","az önce","ahora mismo","gerade eben","à l’instant","刚刚","たった今","방금"],"ago.min":["{0} dəq əvvəl","{0} min ago","{0} мин назад","{0} dk önce","hace {0} min","vor {0} Min.","il y a {0} min","{0} 分钟前","{0}分前","{0}분 전"],"ago.hour":["{0} saat əvvəl","{0} h ago","{0} ч назад","{0} saat önce","hace {0} h","vor {0} Std.","il y a {0} h","{0} 小时前","{0}時間前","{0}시간 전"],"ago.day":["{0} gün əvvəl","{0} d ago","{0} дн назад","{0} gün önce","hace {0} d","vor {0} T.","il y a {0} j","{0} 天前","{0}日前","{0}일 전"],"cnt.entries":["bu gün cəmi {0} qeyd","{0} entries today","всего записей сегодня: {0}","bugün toplam {0} kayıt","{0} registros hoy","heute {0} Einträge","{0} entrées aujourd’hui","今天共 {0} 条","今日は合計 {0} 件","오늘 총 {0}건"],"mn.day":["Bu gün {0}","{0} today","Сегодня {0}","Bugün {0}","Hoy {0}","Heute {0}","{0} aujourd’hui","今天 {0}","今日 {0}","오늘 {0}"],"mn.dayMonth":["Bu gün {0}, bu ay {1}","{0} today, {1} this month","Сегодня {0}, за месяц {1}","Bugün {0}, bu ay {1}","Hoy {0}, este mes {1}","Heute {0}, diesen Monat {1}","{0} aujourd’hui, {1} ce mois","今天 {0},本月 {1}","今日 {0}、今月 {1}","오늘 {0}, 이번 달 {1}"],"mn.noneMonth":["Bu gün yoxdur, bu ay {0}","None today, {0} this month","Сегодня нет, за месяц {0}","Bugün yok, bu ay {0}","Hoy nada, este mes {0}","Heute nichts, diesen Monat {0}","Rien aujourd’hui, {0} ce mois","今天无,本月 {0}","今日なし、今月 {0}","오늘 없음, 이번 달 {0}"],"mn.none":["Bu gün yoxdur","None today","Сегодня нет","Bugün yok","Hoy nada","Heute nichts","Rien aujourd’hui","今天无","今日なし","오늘 없음"],"bk.of":["{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0}: {1} / {2} · {3}%","{0} : {1} / {2} · {3}%","{0}:{1} / {2} · {3}%","{0}:{1} / {2} · {3}%","{0}: {1} / {2} · {3}%"],"bk.left":["{0} səhifə qalıb","{0} pages left","осталось {0} стр.","{0} sayfa kaldı","quedan {0} páginas","noch {0} Seiten","{0} pages restantes","还剩 {0} 页","残り {0} ページ","{0}쪽 남음"],"sp.total":["bu gün cəmi {0} təkrar","{0} reps today","всего сегодня {0} повторов","bugün toplam {0} tekrar","{0} reps hoy","heute {0} Wdh.","{0} reps aujourd’hui","今天共 {0} 次","今日は合計 {0} 回","오늘 총 {0}회"],"sp.yest":["Dünən {0} təkrar idi.","Yesterday it was {0} reps.","Вчера было {0} повторов.","Dün {0} tekrardı.","Ayer fueron {0} reps.","Gestern waren es {0} Wdh.","Hier : {0} reps.","昨天是 {0} 次。","昨日は {0} 回でした。","어제는 {0}회였습니다."],"sp.noyest":["Dünən bu məşq yoxdur.","No session of this yesterday.","Вчера этого упражнения не было.","Dün bu hareket yok.","Ayer no hiciste este ejercicio.","Gestern keine Einheit davon.","Pas cet exercice hier.","昨天没有这个动作。","昨日はこの種目なし。","어제는 이 운동이 없습니다."],"fd.left":["{0} kkal qalıb","{0} kcal left","осталось {0} ккал","{0} kcal kaldı","quedan {0} kcal","noch {0} kcal","{0} kcal restantes","还剩 {0} 千卡","残り {0} kcal","{0} kcal 남음"],"fd.over":["{0} kkal aşıb","{0} kcal over","превышено на {0} ккал","{0} kcal aşıldı","{0} kcal de más","{0} kcal darüber","{0} kcal en trop","超出 {0} 千卡","{0} kcal 超過","{0} kcal 초과"],"fd.guess":["≈ {0} kkal · {1}","≈ {0} kcal · {1}","≈ {0} ккал · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}","≈ {0} 千卡 · {1}","≈ {0} kcal · {1}","≈ {0} kcal · {1}"],"fd.manual":["≈ {0} kkal · {1} · 100 q = {2} kkal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} ккал · {1} · 100 г = {2} ккал","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} kcal · {1} · 100 g = {2} kcal","≈ {0} 千卡 · {1} · 100 克 = {2} 千卡","≈ {0} kcal · {1} · 100g = {2} kcal","≈ {0} kcal · {1} · 100g = {2} kcal"],"fd.approx":["təxmini","approx.","примерно","tahmini","aprox.","ungefähr","approx.","估算","概算","대략"],"fd.added":["≈ {0} kkal · günə yazıldı","≈ {0} kcal · added to today","≈ {0} ккал · записано на сегодня","≈ {0} kcal · bugüne yazıldı","≈ {0} kcal · añadido a hoy","≈ {0} kcal · zu heute addiert","≈ {0} kcal · ajouté à aujourd’hui","≈ {0} 千卡 · 已记入今天","≈ {0} kcal · 今日に記録","≈ {0} kcal · 오늘에 기록"],"fd.sweetFit":["Şirniyyat: 1 paxlava (≈180) hələ limitə sığır.","Sweets: one pastry (≈180) still fits.","Сладкое: одна пахлава (≈180) ещё помещается.","Tatlı: 1 baklava (≈180) hâlâ sığar.","Dulce: un pastelito (≈180) aún cabe.","Süßes: ein Gebäck (≈180) passt noch.","Sucré : une pâtisserie (≈180) passe encore.","甜点:一块点心(≈180)还放得下。","甘いもの:お菓子1個(≈180)はまだ入ります。","디저트: 과자 1개(≈180) 아직 괜찮습니다."],"fd.sweetLight":["Şirniyyat: yüngül bir şey, 1 konfet (≈55).","Sweets: something light, one candy (≈55).","Сладкое: что-то лёгкое, 1 конфета (≈55).","Tatlı: hafif bir şey, 1 şeker (≈55).","Dulce: algo ligero, un caramelo (≈55).","Süßes: etwas Leichtes, ein Bonbon (≈55).","Sucré : léger, un bonbon (≈55).","甜点:来点轻的,一颗糖(≈55)。","甘いもの:軽めに、あめ1個(≈55)。","디저트: 가볍게 사탕 1개(≈55)."],"fd.sweetNone":["Şirniyyat: bu gün yer qalmayıb.","Sweets: no room left today.","Сладкое: сегодня места нет.","Tatlı: bugün yer kalmadı.","Dulce: hoy ya no cabe.","Süßes: heute kein Platz mehr.","Sucré : plus de place aujourd’hui.","甜点:今天没余量了。","甘いもの:今日は余裕なし。","디저트: 오늘은 여유 없음."],"st.req":["bu gün {0} / {1} sorğu","{0} / {1} requests today","запросов сегодня: {0} / {1}","bugün {0} / {1} istek","{0} / {1} solicitudes hoy","heute {0} / {1} Anfragen","{0} / {1} requêtes aujourd’hui","今天 {0} / {1} 次请求","今日 {0} / {1} リクエスト","오늘 {0} / {1} 요청"],"st.again":["Yenidən soruş · 1 sorğu","Ask again · 1 request","Спросить снова · 1 запрос","Yeniden sor · 1 istek","Preguntar otra vez · 1 solicitud","Erneut fragen · 1 Anfrage","Redemander · 1 requête","再问一次 · 1 次请求","もう一度聞く · 1 リクエスト","다시 묻기 · 요청 1회"],"st.cached":["yaddaşdan, sorğu getmədi","from cache, no request","из памяти, без запроса","bellekten, istek gitmedi","de la caché, sin solicitud","aus dem Speicher, keine Anfrage","depuis le cache, sans requête","来自缓存,未发请求","キャッシュから、リクエストなし","캐시에서, 요청 없음"],"st.local":["lokal","local","локально","yerel","local","lokal","local","本地","ローカル","로컬"],"st.hint":["Düyməyə basanda həmin dövrün lokal məlumatı tək sorğu ilə Gemini-yə gedir. Nəticə saxlanılır — ikinci dəfə basanda yeni sorğu getmir.","Tapping a button sends that period’s local data to Gemini in one request. The result is cached — a second tap sends nothing.","При нажатии локальные данные за период уходят в Gemini одним запросом. Результат сохраняется — второе нажатие запрос не шлёт.","Düğmeye bastığında o dönemin yerel verisi tek istekle Gemini’ye gider. Sonuç saklanır — ikinci baskıda yeni istek gitmez.","Al pulsar, los datos locales del periodo van a Gemini en una sola solicitud. El resultado se guarda; la segunda vez no se envía nada.","Ein Tipp schickt die lokalen Daten des Zeitraums in einer Anfrage an Gemini. Das Ergebnis wird gespeichert — beim zweiten Mal nichts.","Un appui envoie les données locales de la période à Gemini en une requête. Le résultat est gardé — au second appui, rien n’est envoyé.","点击后,该时段的本地数据会用一次请求发给 Gemini。结果会缓存,再次点击不再请求。","ボタンを押すと、その期間のローカルデータが1リクエストで Gemini に送られます。結果は保存され、2回目は送信しません。","버튼을 누르면 해당 기간의 로컬 데이터가 한 번의 요청으로 Gemini에 갑니다. 결과는 저장되어 두 번째에는 요청하지 않습니다."],"st.keyNote":["Açar olmasa proqram yenə işləyir: analitika lokal xülasə verir, şəkil düyməsi isə işləmir.","Without a key the app still works: insights fall back to a local summary and the photo button does nothing.","Без ключа приложение работает: аналитика даёт локальную сводку, кнопка фото не работает.","Anahtar olmadan da çalışır: analiz yerel özet verir, fotoğraf düğmesi çalışmaz.","Sin clave la app funciona: el análisis da un resumen local y la foto no funciona.","Ohne Schlüssel läuft die App: Auswertung als lokale Zusammenfassung, Foto-Taste ohne Funktion.","Sans clé l’appli fonctionne : analyse en résumé local, le bouton photo est inactif.","没有密钥也能用:分析给出本地摘要,拍照按钮不可用。","キーがなくても動きます:分析はローカル要約、写真ボタンは無効です。","키가 없어도 작동합니다: 분석은 로컬 요약, 사진 버튼은 작동하지 않습니다."],"st.keySaved":["Yalnız bu cihazda saxlanılır. Şəkil tanıma və analitika mətni bu açarla işləyir.","Stored on this device only. Photo recognition and insight text use this key.","Хранится только на этом устройстве. Распознавание фото и аналитика работают с этим ключом.","Yalnızca bu cihazda saklanır. Fotoğraf tanıma ve analiz metni bu anahtarla çalışır.","Se guarda solo en este dispositivo. El reconocimiento de fotos y el análisis usan esta clave.","Nur auf diesem Gerät gespeichert. Fotoerkennung und Auswertung nutzen diesen Schlüssel.","Conservée sur cet appareil seulement. La reconnaissance photo et l’analyse l’utilisent.","仅保存在本设备。图片识别和分析文字使用此密钥。","この端末にのみ保存されます。写真認識と分析テキストがこのキーを使います。","이 기기에만 저장됩니다. 사진 인식과 분석 텍스트가 이 키를 사용합니다."],"idea.hint":["Mikrofona toxunub danış, ya da klaviaturadakı mikrofonla diktə et. Fikir \"Fikirlər\" lövhəsinə düşür.","Tap the mic and speak, or dictate with the keyboard mic. The idea lands on the \"Ideas\" board.","Нажмите микрофон и говорите или диктуйте через микрофон клавиатуры. Идея попадёт на доску «Идеи».","Mikrofona dokunup konuş ya da klavyedeki mikrofonla dikte et. Fikir \"Fikirler\" panosuna düşer.","Toca el micro y habla, o dicta con el micro del teclado. La idea va al tablero «Ideas».","Mikro antippen und sprechen oder per Tastatur-Mikro diktieren. Die Idee landet im Board „Ideen“.","Touche le micro et parle, ou dicte avec le micro du clavier. L’idée va au tableau « Idées ».","点麦克风说话,或用键盘麦克风口述。点子会进入“点子”看板。","マイクを押して話すか、キーボードのマイクで口述します。アイデアは「アイデア」ボードに入ります。","마이크를 눌러 말하거나 키보드 마이크로 받아쓰세요. 아이디어는 \"아이디어\" 보드로 갑니다."],"idea.hintNoMic":["Yazmaq əvəzinə klaviaturadakı mikrofon düyməsi ilə diktə edə bilərsən. Fikir \"Fikirlər\" lövhəsinə düşür.","Instead of typing you can dictate with the keyboard mic. The idea lands on the \"Ideas\" board.","Вместо набора можно диктовать микрофоном клавиатуры. Идея попадёт на доску «Идеи».","Yazmak yerine klavyedeki mikrofonla dikte edebilirsin. Fikir \"Fikirler\" panosuna düşer.","En vez de escribir puedes dictar con el micro del teclado. La idea va al tablero «Ideas».","Statt zu tippen kannst du per Tastatur-Mikro diktieren. Die Idee landet im Board „Ideen“.","Au lieu d’écrire, dicte avec le micro du clavier. L’idée va au tableau « Idées ».","不想打字可以用键盘麦克风口述。点子会进入“点子”看板。","入力の代わりにキーボードのマイクで口述できます。アイデアは「アイデア」ボードに入ります。","타이핑 대신 키보드 마이크로 받아쓸 수 있습니다. 아이디어는 \"아이디어\" 보드로 갑니다."],"idea.rec":["Danış… bitirəndə mikrofona yenidən toxun.","Speak… tap the mic again when done.","Говорите… нажмите микрофон ещё раз, когда закончите.","Konuş… bitince mikrofona tekrar dokun.","Habla… toca el micro otra vez al terminar.","Sprich… zum Beenden das Mikro erneut antippen.","Parle… retouche le micro pour terminer.","请说…说完再点一次麦克风。","話してください…終わったらもう一度マイクを押します。","말하세요… 끝나면 마이크를 다시 누르세요."],"xp.streak":["Ardıcıllıq: {0} gün. Gündə ən azı 2 hədəf tutsan, seriya davam edir.","Streak: {0} days. Hit at least 2 goals a day to keep it.","Серия: {0} дн. Закрывайте хотя бы 2 цели в день, чтобы её сохранить.","Seri: {0} gün. Günde en az 2 hedef tutarsan devam eder.","Racha: {0} días. Cumple al menos 2 metas al día para mantenerla.","Serie: {0} Tage. Mindestens 2 Ziele pro Tag halten sie am Leben.","Série : {0} jours. Au moins 2 objectifs par jour pour la garder.","连续 {0} 天。每天至少完成 2 个目标即可延续。","連続 {0} 日。1日2つ以上の目標達成で継続します。","연속 {0}일. 하루 2개 이상 목표를 달성하면 이어집니다."],"err.nokey":["Gemini açarı yoxdur. Ayarlardan AI Studio açarını əlavə et.","No Gemini key. Add your AI Studio key in Settings.","Нет ключа Gemini. Добавьте ключ AI Studio в настройках.","Gemini anahtarı yok. Ayarlardan AI Studio anahtarını ekle.","No hay clave de Gemini. Añádela en Ajustes.","Kein Gemini-Schlüssel. In den Einstellungen hinzufügen.","Pas de clé Gemini. Ajoute-la dans les réglages.","没有 Gemini 密钥。请在设置中添加。","Gemini キーがありません。設定で追加してください。","Gemini 키가 없습니다. 설정에서 추가하세요."],"err.limit":["Bu gün üçün qoyduğun sorğu həddi dolub ({0}).","You have hit today’s request limit ({0}).","Дневной лимит запросов исчерпан ({0}).","Bugünkü istek sınırına ulaştın ({0}).","Has alcanzado el límite diario ({0}).","Tageslimit erreicht ({0}).","Limite du jour atteinte ({0}).","今天的请求上限已满({0})。","本日のリクエスト上限に達しました({0})。","오늘의 요청 한도에 도달했습니다({0})."],"err.net":["Şəbəkə bağlantısı alınmadı. Bu səhifədə xarici sorğular bağlıdırsa, proqramı öz cihazında aç.","Network request failed. If this page blocks outside requests, open the app on your own device.","Сетевой запрос не прошёл. Если страница блокирует внешние запросы, откройте приложение на своём устройстве.","Ağ bağlantısı olmadı. Bu sayfa dış istekleri engelliyorsa uygulamayı kendi cihazında aç.","Falló la conexión. Si esta página bloquea solicitudes externas, abre la app en tu dispositivo.","Netzwerkfehler. Blockiert die Seite externe Anfragen, öffne die App auf deinem Gerät.","Échec réseau. Si la page bloque les requêtes externes, ouvre l’appli sur ton appareil.","网络请求失败。若此页面屏蔽外部请求,请在自己的设备上打开。","ネットワークに接続できません。このページが外部リクエストを遮断している場合は自分の端末で開いてください。","네트워크 요청 실패. 이 페이지가 외부 요청을 막는다면 본인 기기에서 열어보세요."],"err.http":["Gemini xətası {0}","Gemini error {0}","Ошибка Gemini {0}","Gemini hatası {0}","Error de Gemini {0}","Gemini-Fehler {0}","Erreur Gemini {0}","Gemini 错误 {0}","Gemini エラー {0}","Gemini 오류 {0}"],"err.empty":["Model boş cavab verdi.","The model returned nothing.","Модель вернула пустой ответ.","Model boş cevap verdi.","El modelo no devolvió nada.","Das Modell lieferte nichts.","Le modèle n’a rien renvoyé.","模型返回了空结果。","モデルが空の応答を返しました。","모델이 빈 응답을 반환했습니다."],"ls.day":["Bu gün {0} siqaret ({1}), {2} xərc, {3} kkal.","Today: {0} cigarettes ({1}), {2} spent, {3} kcal.","Сегодня: {0} сигарет ({1}), расходы {2}, {3} ккал.","Bugün {0} sigara ({1}), {2} harcama, {3} kcal.","Hoy: {0} cigarrillos ({1}), {2} de gasto, {3} kcal.","Heute: {0} Zigaretten ({1}), {2} Ausgaben, {3} kcal.","Aujourd’hui : {0} cigarettes ({1}), {2} dépensés, {3} kcal.","今天:{0} 支烟({1}),开支 {2},{3} 千卡。","今日:たばこ {0} 本({1})、支出 {2}、{3} kcal。","오늘: 담배 {0}개비({1}), 지출 {2}, {3} kcal."],"ls.period":["{0} gündə {1} siqaret (gündə {2}), {3} xərc, gündə orta {4} kkal.","Over {0} days: {1} cigarettes ({2}/day), {3} spent, {4} kcal/day on average.","За {0} дн.: {1} сигарет ({2} в день), расходы {3}, в среднем {4} ккал в день.","{0} günde {1} sigara (günde {2}), {3} harcama, günde ortalama {4} kcal.","En {0} días: {1} cigarrillos ({2}/día), {3} de gasto, media de {4} kcal.","In {0} Tagen: {1} Zigaretten ({2}/Tag), {3} Ausgaben, Ø {4} kcal.","Sur {0} jours : {1} cigarettes ({2}/j), {3} dépensés, {4} kcal/j en moyenne.","{0} 天内:{1} 支烟(每天 {2}),开支 {3},日均 {4} 千卡。","{0} 日間:たばこ {1} 本(1日 {2})、支出 {3}、1日平均 {4} kcal。","{0}일간: 담배 {1}개비(하루 {2}), 지출 {3}, 하루 평균 {4} kcal."],"ls.smokeOver":["Siqaret hədəfdən yuxarıdır: gündə {0} hədəfinə qarşı {1}.","Smoking is above target: {1} a day against a goal of {0}.","Курение выше цели: {1} в день при цели {0}.","Sigara hedefin üstünde: günde {0} hedefine karşı {1}.","Fumas por encima de la meta: {1} al día frente a {0}.","Rauchen über dem Ziel: {1} pro Tag statt {0}.","Tabac au-dessus de l’objectif : {1} par jour contre {0}.","吸烟超过目标:每天 {1} 支,目标 {0} 支。","喫煙が目標超過:1日 {1} 本(目標 {0} 本)。","흡연이 목표 초과: 하루 {1}개비, 목표 {0}개비."],"ls.smokeOk":["Siqaret hədəfin içindədir.","Smoking is within target.","Курение в пределах цели.","Sigara hedefin içinde.","Fumas dentro de la meta.","Rauchen im Zielbereich.","Tabac dans l’objectif.","吸烟在目标之内。","喫煙は目標内です。","흡연은 목표 안입니다."],"ls.kcalOver":["Kalori limiti {0} gün aşılıb.","The calorie limit was exceeded on {0} days.","Лимит калорий превышен в течение {0} дн.","Kalori sınırı {0} gün aşıldı.","Superaste el límite de calorías {0} días.","Das Kalorienlimit wurde an {0} Tagen überschritten.","Limite de calories dépassée {0} jours.","卡路里上限有 {0} 天被超过。","カロリー上限を {0} 日超過しました。","칼로리 한도를 {0}일 초과했습니다."],"ls.kcalOk":["Kalori limiti aşılmayıb.","The calorie limit held.","Лимит калорий не превышен.","Kalori sınırı aşılmadı.","No superaste el límite de calorías.","Das Kalorienlimit wurde gehalten.","Limite de calories respectée.","卡路里上限未被超过。","カロリー上限は守られました。","칼로리 한도를 지켰습니다."],"ls.budOver":["Xərc günlük büdcədən yuxarıdır ({0} / {1}).","Spending is above the daily budget ({0} / {1}).","Траты выше дневного бюджета ({0} / {1}).","Harcama günlük bütçenin üstünde ({0} / {1}).","El gasto supera el presupuesto diario ({0} / {1}).","Ausgaben über dem Tagesbudget ({0} / {1}).","Dépenses au-dessus du budget du jour ({0} / {1}).","开支超过日预算({0} / {1})。","支出が1日の予算を超過({0} / {1})。","지출이 하루 예산을 초과({0} / {1})."],"ls.budOk":["Xərc günlük büdcəyə sığır.","Spending fits the daily budget.","Траты укладываются в дневной бюджет.","Harcama günlük bütçeye sığıyor.","El gasto cabe en el presupuesto diario.","Ausgaben passen ins Tagesbudget.","Dépenses dans le budget du jour.","开支在日预算之内。","支出は1日の予算内です。","지출이 하루 예산 안입니다."],"ls.sport":["İdman: {0} təkrar.","Workout: {0} reps.","Спорт: {0} повторов.","Spor: {0} tekrar.","Deporte: {0} reps.","Sport: {0} Wdh.","Sport : {0} reps.","运动:{0} 次。","運動:{0} 回。","운동: {0}회."],"ls.book":["Kitab: {0} səhifə ({1} {2}/{3}).","Book: {0} pages ({1} {2}/{3}).","Книга: {0} стр. ({1} {2}/{3}).","Kitap: {0} sayfa ({1} {2}/{3}).","Libro: {0} páginas ({1} {2}/{3}).","Buch: {0} Seiten ({1} {2}/{3}).","Livre : {0} pages ({1} {2}/{3}).","阅读:{0} 页({1} {2}/{3})。","読書:{0} ページ({1} {2}/{3})。","독서: {0}쪽 ({1} {2}/{3})."],"ls.tasks":["Açıq tapşırıq: {0}, bitən: {1}.","Open tasks: {0}, finished: {1}.","Открытых задач: {0}, завершено: {1}.","Açık görev: {0}, biten: {1}.","Tareas abiertas: {0}, terminadas: {1}.","Offene Aufgaben: {0}, erledigt: {1}.","Tâches ouvertes : {0}, terminées : {1}.","未完成任务 {0} 个,已完成 {1} 个。","未完了タスク {0} 件、完了 {1} 件。","진행 중 작업 {0}개, 완료 {1}개."],"ls.note":["(Hesablama bu cihazda aparılıb — internetə sorğu getmir.)","(Computed on this device — nothing is sent anywhere.)","(Посчитано на этом устройстве — никуда ничего не отправляется.)","(Bu cihazda hesaplandı — hiçbir yere istek gitmiyor.)","(Calculado en este dispositivo: no se envía nada.)","(Auf diesem Gerät berechnet — es wird nichts gesendet.)","(Calculé sur cet appareil — rien n’est envoyé.)","(在本机计算 — 不向外发送任何数据。)","(この端末で計算 — どこにも送信しません。)","(이 기기에서 계산 — 아무것도 전송하지 않습니다.)"],"ai.prompt":["Sən şəxsi məhsuldarlıq köməkçisisən. Məlumat bir nəfərin {0} aiddir. {1} dilində, 60 sözdən çox olmayan konkret cavab yaz: əvvəl 2–3 cümlə vəziyyət, sonra 2 konkret tövsiyə. Maddə işarəsi və başlıq işlətmə. Rəqəmləri olduğu kimi götür.","You are a personal productivity assistant. The data below covers one person’s {0}. Answer in {1}, at most 60 words: first 2–3 sentences on the situation, then 2 concrete suggestions. No bullets, no headings. Use the numbers as given.","Вы — личный помощник по продуктивности. Данные относятся к {0} одного человека. Ответьте на языке {1}, не более 60 слов: 2–3 предложения о ситуации, затем 2 конкретных совета. Без списков и заголовков. Числа берите как есть.","Kişisel verimlilik asistanısın. Veriler bir kişinin {0} ait. {1} dilinde, en fazla 60 kelime: önce 2–3 cümle durum, sonra 2 somut öneri. Madde işareti ve başlık kullanma. Sayıları olduğu gibi al.","Eres un asistente de productividad. Los datos son del {0} de una persona. Responde en {1}, máximo 60 palabras: 2–3 frases de situación y 2 recomendaciones concretas. Sin viñetas ni títulos. Usa los números tal cual.","Du bist ein persönlicher Produktivitätsassistent. Die Daten betreffen den {0} einer Person. Antworte auf {1}, höchstens 60 Wörter: 2–3 Sätze zur Lage, dann 2 konkrete Vorschläge. Keine Aufzählungen, keine Überschriften. Zahlen unverändert übernehmen.","Tu es un assistant de productivité. Les données concernent le {0} d’une personne. Réponds en {1}, 60 mots maximum : 2–3 phrases de constat puis 2 conseils concrets. Pas de puces ni de titres. Reprends les chiffres tels quels.","你是个人效率助手。以下数据属于某人的{0}。请用{1}回答,不超过60字:先2–3句说明情况,再给2条具体建议。不要列表和标题。数字照用。","あなたは個人の生産性アシスタントです。データはある人の{0}のものです。{1}で60語以内:まず2〜3文で状況、次に具体的な提案を2つ。箇条書きや見出しは使わず、数値はそのまま使ってください。","당신은 개인 생산성 도우미입니다. 아래 데이터는 한 사람의 {0}입니다. {1}로 60단어 이내로 답하세요: 먼저 2~3문장으로 상황, 다음 구체적 제안 2가지. 글머리표와 제목은 쓰지 마세요. 숫자는 그대로 사용하세요."],"ago.hm":["{0} saat {1} dəq əvvəl","{0} h {1} min ago","{0} ч {1} мин назад","{0} saat {1} dk önce","hace {0} h {1} min","vor {0} Std. {1} Min.","il y a {0} h {1} min","{0} 小时 {1} 分钟前","{0}時間{1}分前","{0}시간 {1}분 전"],"set.langNote":["Bütün mətnlər seçilən dildə görünür.","All text appears in the chosen language.","Весь текст отображается на выбранном языке.","Tüm metinler seçilen dilde görünür.","Todo el texto aparece en el idioma elegido.","Alle Texte erscheinen in der gewählten Sprache.","Tout le texte apparaît dans la langue choisie.","所有文字都会使用所选语言显示。","すべてのテキストが選んだ言語で表示されます。","모든 텍스트가 선택한 언어로 표시됩니다."],"set.resetNote":["Bütün qeydlər silinir və 17 noyabr – 5 dekabr əsas məlumatı qayıdır.","Everything is cleared and the 17 Nov – 5 Dec base data comes back.","Все записи удаляются, возвращаются базовые данные 17 ноя – 5 дек.","Tüm kayıtlar silinir, 17 Kas – 5 Ara temel verisi geri gelir.","Se borra todo y vuelven los datos base del 17 nov – 5 dic.","Alles wird gelöscht, die Basisdaten vom 17. Nov – 5. Dez kommen zurück.","Tout est effacé et les données de base du 17 nov – 5 déc reviennent.","清除全部记录,恢复 11月17日–12月5日 的基础数据。","すべて削除し、11/17〜12/5 の基本データに戻します。","모든 기록을 지우고 11월 17일–12월 5일 기본 데이터로 돌아갑니다."]};
 Object.assign(DICT,{"Bu gün":["Today","Сегодня","Bugün","Hoy","Heute","Aujourd’hui","今天","今日","오늘"],"Dünən":["Yesterday","Вчера","Dün","Ayer","Gestern","Hier","昨天","昨日","어제"],"Təqvim":["Calendar","Календарь","Takvim","Calendario","Kalender","Calendrier","日历","カレンダー","달력"],"Əvvəlki gün":["Previous day","Предыдущий день","Önceki gün","Día anterior","Vorheriger Tag","Jour précédent","前一天","前日","이전 날"],"Növbəti gün":["Next day","Следующий день","Sonraki gün","Día siguiente","Nächster Tag","Jour suivant","后一天","翌日","다음 날"],"Əvvəlki ay":["Previous month","Предыдущий месяц","Önceki ay","Mes anterior","Vorheriger Monat","Mois précédent","上个月","前月","이전 달"],"Növbəti ay":["Next month","Следующий месяц","Sonraki ay","Mes siguiente","Nächster Monat","Mois suivant","下个月","翌月","다음 달"],"Ay cəmi":["Month total","Итог за месяц","Ay toplamı","Total del mes","Monatssumme","Total du mois","本月合计","月の合計","이번 달 합계"],"Qeyd yoxdur":["No entries","Записей нет","Kayıt yok","Sin registros","Keine Einträge","Aucune entrée","没有记录","記録なし","기록 없음"],"Keçmiş günə yazmaq olmur — yalnız baxış.":["Past days are read-only.","Прошлые дни — только просмотр.","Geçmiş günler salt okunur.","Los días pasados son solo lectura.","Vergangene Tage sind nur lesbar.","Les jours passés sont en lecture seule.","过去的日期仅供查看。","過去の日は閲覧のみです。","지난 날짜는 보기 전용입니다."]});
 Object.assign(TPL,{"sm.prev":["Bir gün əvvəl {0} idi.","The day before it was {0}.","Днём ранее было {0}.","Bir gün önce {0} idi.","El día antes fueron {0}.","Am Tag davor waren es {0}.","La veille : {0}.","前一天是 {0} 支。","前日は {0} 本でした。","하루 전엔 {0}개비였습니다."],"sm.prevNone":["Bir gün əvvəl qeyd yoxdur.","No entry the day before.","Днём ранее записей нет.","Bir gün önce kayıt yok.","Sin registro el día antes.","Am Tag davor kein Eintrag.","Aucune entrée la veille.","前一天没有记录。","前日は記録なし。","하루 전엔 기록이 없습니다."]});
 Object.assign(DICT,{"Tarix aralığı":["Date range","Период","Tarih aralığı","Rango de fechas","Zeitraum","Plage de dates","日期范围","期間","기간"],"Hamısı":["All","Всё","Tümü","Todo","Alles","Tout","全部","すべて","전체"],"Bu ay":["This month","Этот месяц","Bu ay","Este mes","Dieser Monat","Ce mois","本月","今月","이번 달"],"Keçən ay":["Last month","Прошлый месяц","Geçen ay","Mes pasado","Letzter Monat","Mois dernier","上个月","先月","지난달"],"Analiz et":["Analyze","Анализ","Analiz et","Analizar","Auswerten","Analyser","分析","分析する","분석"],"Seçilmiş dövr":["Selected range","Выбранный период","Seçilen dönem","Rango elegido","Gewählter Zeitraum","Période choisie","所选期间","選択期間","선택 기간"],"Başlanğıc tarix":["Start date","Начальная дата","Başlangıç tarihi","Fecha inicial","Startdatum","Date de début","开始日期","開始日","시작일"],"Son tarix":["End date","Конечная дата","Bitiş tarihi","Fecha final","Enddatum","Date de fin","结束日期","終了日","종료일"],"Proqramdakı ilk gündən bu günə":["From the first day to today","С первого дня по сегодня","İlk günden bugüne","Del primer día a hoy","Vom ersten Tag bis heute","Du premier jour à aujourd’hui","从第一天到今天","最初の日から今日まで","첫날부터 오늘까지"]});
@@ -852,25 +854,6 @@ const PLANS=[
 ];
 const planOf=key=>PLANS[(new Date(key+'T12:00').getDate())%PLANS.length];
 
-/* ---------- iş lövhələri (mövcud plan) ---------- */
-const LISTS=[['todo','Ediləcək','#7AA2E3'],['doing','Davam edir','#E0B15A'],['review','Yoxlanılır','#A996E0'],['done','Hazır','#7DBB8E']];
-const BOARDS=[['fikir','Fikirlər'],['lc','Layer Control'],['dz','Dizayn, Portfel və Tədqiqat'],['rb','Rabitəbank Saytı Dizaynı'],['bl','3D Blender Öyrənmə və Tətbiq']];
-const TASKS=[
- ['lc','Layer Control: Windows testləri və bug fix','2026-12-06','21:00',4,1,120],
- ['lc','Layer Control: macOS (Intel & Apple Silicon) testləri','2026-12-10','21:00',4,0,120],
- ['lc','Layer Control: Promo video və GIF nümunələri','2026-12-16','21:00',4,0,180],
- ['lc','Layer Control: Gumroad satış səhifəsi və paketləmə','2026-12-21','18:00',4,0,120],
- ['lc','Layer Control: aescripts + aeplugins təqdimat paketi','2026-12-24','21:00',4,0,60],
- ['dz','Figma & Behance: Sayt və mobil app referansları','2026-12-08','18:30',3,0,90],
- ['dz','3D Moodboard: Sayt üçün 3D vizual və stil seçimi','2026-12-13','22:00',3,0,60],
- ['dz','Zenith Səhifəsi və Behance təqdimat dizaynı','2026-12-27','22:00',4,0,240],
- ['rb','Rabitəbank: Sayt strukturu və UI Kit hazırlığı','2027-01-03','22:00',3,0,90],
- ['rb','Rabitəbank Ana Səhifə: Header, Hero və əsas bloklar','2027-01-14','18:30',3,0,150],
- ['rb','Rabitəbank: Kalkulyator, xidmətlər və mobil adaptasiya','2027-01-26','18:30',3,0,180],
- ['bl','3D Blender: İnterfeys və sadə modelləşdirmə tutorialları','2027-02-07','18:30',3,0,180],
- ['bl','3D Blender: Shader, işıqlandırma və final render','2027-02-21','22:00',3,0,210]
-];
-
 /* ---------- vəziyyət ---------- */
 const DEFCATS=[
  ['siqaret','Siqaret','#FF4F8B'],
@@ -883,10 +866,10 @@ const DEFCATS=[
  ['kommunal','Kommunal və internet','#FF6B6B'],
  ['kredit','Kredit ödənişi','#9BD15B']];
 const KEY='lwos-proto-1';
-/* Məlumat: Teymurun '17 noyabr – 2 dekabr tam hesabat' faylından. Başqa heç nə yoxdur. */
-const DV='2026-12-02-txt2';
-const BUILD='06 dekabr 00:10';
-const IMPORT={"last":"2026-12-02","smoke":[1794888000000,1794890700000,1794893400000,1794896100000,1794898800000,1794901500000,1794904200000,1794906900000,1794909600000,1794912300000,1794915000000,1794917700000,1794920400000,1794923100000,1794925800000,1794928500000,1794931200000,1794933900000,1794936600000,1794939300000,1794942000000,1794974400000,1794977100000,1794979800000,1794982500000,1794985200000,1794987900000,1794990600000,1794993300000,1794996000000,1794998700000,1795001400000,1795004100000,1795006800000,1795009500000,1795012200000,1795014900000,1795017600000,1795020300000,1795023000000,1795025700000,1795028400000,1795060800000,1795063320000,1795065900000,1795068480000,1795071060000,1795073640000,1795076220000,1795078800000,1795081320000,1795083900000,1795086480000,1795089060000,1795091640000,1795094220000,1795096800000,1795099320000,1795101900000,1795104480000,1795107060000,1795109640000,1795112220000,1795114800000,1795147200000,1795150800000,1795154400000,1795158000000,1795161600000,1795165200000,1795168800000,1795172400000,1795176000000,1795179600000,1795183200000,1795186800000,1795190400000,1795194000000,1795197600000,1795201200000,1795233600000,1795235820000,1795238100000,1795240320000,1795242600000,1795244820000,1795247100000,1795249320000,1795251600000,1795253820000,1795256100000,1795258320000,1795260600000,1795262820000,1795265100000,1795267320000,1795269600000,1795271820000,1795274100000,1795276320000,1795278600000,1795280820000,1795283100000,1795285320000,1795287600000,1795320000000,1795324860000,1795329780000,1795334700000,1795339620000,1795344540000,1795349400000,1795354320000,1795359240000,1795364160000,1795369080000,1795374000000,1795406400000,1795409760000,1795413120000,1795416480000,1795419900000,1795423260000,1795426620000,1795429980000,1795433400000,1795436760000,1795440120000,1795443480000,1795446900000,1795450260000,1795453620000,1795456980000,1795460400000,1795492800000,1795496640000,1795500480000,1795504320000,1795508220000,1795512060000,1795515900000,1795519800000,1795523640000,1795527480000,1795531320000,1795535220000,1795539060000,1795542900000,1795546800000,1795579200000,1795584600000,1795590000000,1795595400000,1795600800000,1795606200000,1795611600000,1795617000000,1795622400000,1795627800000,1795633200000,1795665600000,1795669200000,1795672800000,1795676400000,1795680000000,1795683600000,1795687200000,1795690800000,1795694400000,1795698000000,1795701600000,1795705200000,1795708800000,1795712400000,1795716000000,1795719600000,1795752000000,1795755000000,1795758000000,1795761000000,1795764000000,1795767000000,1795770000000,1795773000000,1795776000000,1795779000000,1795782000000,1795785000000,1795788000000,1795791000000,1795794000000,1795797000000,1795800000000,1795803000000,1795806000000,1795838400000,1795840920000,1795843500000,1795846080000,1795848660000,1795851240000,1795853820000,1795856400000,1795858920000,1795861500000,1795864080000,1795866660000,1795869240000,1795871820000,1795874400000,1795876920000,1795879500000,1795882080000,1795884660000,1795887240000,1795889820000,1795892400000,1795924800000,1795928160000,1795931520000,1795934880000,1795938300000,1795941660000,1795945020000,1795948380000,1795951800000,1795955160000,1795958520000,1795961880000,1795965300000,1795968660000,1795972020000,1795975380000,1795978800000,1796011200000,1796013720000,1796016300000,1796018880000,1796021460000,1796024040000,1796026620000,1796029200000,1796031720000,1796034300000,1796036880000,1796039460000,1796042040000,1796044620000,1796047200000,1796049720000,1796052300000,1796054880000,1796057460000,1796060040000,1796062620000,1796065200000,1796097600000,1796100600000,1796103600000,1796106600000,1796109600000,1796112600000,1796115600000,1796118600000,1796121600000,1796124600000,1796127600000,1796130600000,1796133600000,1796136600000,1796139600000,1796142600000,1796145600000,1796148600000,1796151600000,1796184000000,1796187600000,1796191200000,1796194800000,1796198400000,1796202000000,1796205600000,1796209200000,1796212800000,1796216400000,1796220000000,1796223600000,1796227200000,1796230800000,1796234400000,1796238000000],"money":[{"id":"e202611170","day":"2026-11-17","cat":"metro","amt":1.2,"auto":false,"at":1794891600000},{"id":"e202611171","day":"2026-11-17","cat":"ev","amt":2.15,"auto":false,"at":1794900240000},{"id":"e202611172","day":"2026-11-17","cat":"siqaret","amt":4.6,"auto":false,"at":1794908880000},{"id":"e202611173","day":"2026-11-17","cat":"aile","amt":20.0,"auto":false,"at":1794917520000},{"id":"e202611174","day":"2026-11-17","cat":"siqaret","amt":5.4,"auto":false,"at":1794926160000},{"id":"e202611175","day":"2026-11-17","cat":"bayir","amt":1.79,"auto":false,"at":1794934800000},{"id":"e202611180","day":"2026-11-18","cat":"metro","amt":1.2,"auto":false,"at":1794978000000},{"id":"e202611181","day":"2026-11-18","cat":"dost","amt":19.25,"auto":false,"at":1794986640000},{"id":"e202611182","day":"2026-11-18","cat":"digrxrclr","amt":5.0,"auto":false,"at":1794995280000},{"id":"e202611183","day":"2026-11-18","cat":"ev","amt":12.0,"auto":false,"at":1795003920000},{"id":"e202611184","day":"2026-11-18","cat":"ev","amt":11.16,"auto":false,"at":1795012560000},{"id":"e202611185","day":"2026-11-18","cat":"aile","amt":30.0,"auto":false,"at":1795021200000},{"id":"e202611190","day":"2026-11-19","cat":"siqaret","amt":5.4,"auto":false,"at":1795064400000},{"id":"e202611191","day":"2026-11-19","cat":"bayir","amt":1.0,"auto":false,"at":1795069800000},{"id":"e202611192","day":"2026-11-19","cat":"metro","amt":1.2,"auto":false,"at":1795075200000},{"id":"e202611193","day":"2026-11-19","cat":"siqaret","amt":4.6,"auto":false,"at":1795080600000},{"id":"e202611194","day":"2026-11-19","cat":"aile","amt":15.0,"auto":false,"at":1795086000000},{"id":"e202611195","day":"2026-11-19","cat":"ev","amt":12.0,"auto":false,"at":1795091400000},{"id":"e202611196","day":"2026-11-19","cat":"taksi","amt":28.0,"auto":false,"at":1795096800000},{"id":"e202611197","day":"2026-11-19","cat":"yenipc","amt":1950.0,"auto":false,"at":1795102200000},{"id":"e202611198","day":"2026-11-19","cat":"yenipc","amt":20.0,"auto":false,"at":1795107600000},{"id":"e202611200","day":"2026-11-20","cat":"digrxrclr","amt":11.0,"auto":false,"at":1795150800000},{"id":"e202611201","day":"2026-11-20","cat":"metro","amt":1.8,"auto":false,"at":1795165200000},{"id":"e202611202","day":"2026-11-20","cat":"siqaret","amt":10.0,"auto":false,"at":1795179600000},{"id":"e202611203","day":"2026-11-20","cat":"aile","amt":15.0,"auto":false,"at":1795194000000},{"id":"e202611210","day":"2026-11-21","cat":"kommunal","amt":3.0,"auto":false,"at":1795237200000},{"id":"e202611211","day":"2026-11-21","cat":"bayir","amt":9.34,"auto":false,"at":1795245840000},{"id":"e202611212","day":"2026-11-21","cat":"aile","amt":15.0,"auto":false,"at":1795254480000},{"id":"e202611213","day":"2026-11-21","cat":"monitor","amt":150.0,"auto":false,"at":1795263120000},{"id":"e202611214","day":"2026-11-21","cat":"ev","amt":2.89,"auto":false,"at":1795271760000},{"id":"e202611215","day":"2026-11-21","cat":"kontur","amt":17.0,"auto":false,"at":1795280400000},{"id":"e202611220","day":"2026-11-22","cat":"siqaret","amt":4.7,"auto":false,"at":1795323600000},{"id":"e202611221","day":"2026-11-22","cat":"bayir","amt":36.0,"auto":false,"at":1795330800000},{"id":"e202611222","day":"2026-11-22","cat":"aile","amt":100.0,"auto":false,"at":1795338000000},{"id":"e202611223","day":"2026-11-22","cat":"taksi","amt":4.7,"auto":false,"at":1795345200000},{"id":"e202611224","day":"2026-11-22","cat":"taksi","amt":5.0,"auto":false,"at":1795352400000},{"id":"e202611225","day":"2026-11-22","cat":"metro","amt":1.2,"auto":false,"at":1795359600000},{"id":"e202611226","day":"2026-11-22","cat":"taksi","amt":5.9,"auto":false,"at":1795366800000},{"id":"e202611230","day":"2026-11-23","cat":"ev","amt":14.5,"auto":false,"at":1795431600000},{"id":"e202611240","day":"2026-11-24","cat":"xestexana","amt":28.0,"auto":false,"at":1795496400000},{"id":"e202611241","day":"2026-11-24","cat":"taksi","amt":22.0,"auto":false,"at":1795510800000},{"id":"e202611242","day":"2026-11-24","cat":"ev","amt":9.55,"auto":false,"at":1795525200000},{"id":"e202611243","day":"2026-11-24","cat":"aile","amt":10.0,"auto":false,"at":1795539600000},{"id":"e202611250","day":"2026-11-25","cat":"siqaret","amt":10.0,"auto":false,"at":1795582800000},{"id":"e202611251","day":"2026-11-25","cat":"ev","amt":4.34,"auto":false,"at":1795604400000},{"id":"e202611252","day":"2026-11-25","cat":"kommunal","amt":25.0,"auto":false,"at":1795626000000},{"id":"e202611260","day":"2026-11-26","cat":"siqaret","amt":5.0,"auto":false,"at":1795669200000},{"id":"e202611261","day":"2026-11-26","cat":"ev","amt":20.0,"auto":false,"at":1795680000000},{"id":"e202611262","day":"2026-11-26","cat":"metro","amt":1.2,"auto":false,"at":1795690800000},{"id":"e202611263","day":"2026-11-26","cat":"kontur","amt":2.0,"auto":false,"at":1795701600000},{"id":"e202611264","day":"2026-11-26","cat":"kontur","amt":0.86,"auto":false,"at":1795712400000},{"id":"e202611270","day":"2026-11-27","cat":"siqaret","amt":17.0,"auto":false,"at":1795755600000},{"id":"e202611271","day":"2026-11-27","cat":"taksi","amt":7.0,"auto":false,"at":1795770000000},{"id":"e202611272","day":"2026-11-27","cat":"bayir","amt":15.0,"auto":false,"at":1795784400000},{"id":"e202611273","day":"2026-11-27","cat":"metro","amt":0.6,"auto":false,"at":1795798800000},{"id":"e202611280","day":"2026-11-28","cat":"ev","amt":4.0,"auto":false,"at":1795842000000},{"id":"e202611281","day":"2026-11-28","cat":"aile","amt":25.0,"auto":false,"at":1795848120000},{"id":"e202611282","day":"2026-11-28","cat":"taksi","amt":5.0,"auto":false,"at":1795854300000},{"id":"e202611283","day":"2026-11-28","cat":"bayir","amt":15.0,"auto":false,"at":1795860480000},{"id":"e202611284","day":"2026-11-28","cat":"ev","amt":4.9,"auto":false,"at":1795866660000},{"id":"e202611285","day":"2026-11-28","cat":"siqaret","amt":11.0,"auto":false,"at":1795872840000},{"id":"e202611286","day":"2026-11-28","cat":"bayir","amt":18.0,"auto":false,"at":1795879020000},{"id":"e202611287","day":"2026-11-28","cat":"taksi","amt":5.7,"auto":false,"at":1795885200000},{"id":"e202611290","day":"2026-11-29","cat":"bayir","amt":4.6,"auto":false,"at":1795928400000},{"id":"e202611291","day":"2026-11-29","cat":"ev","amt":7.6,"auto":false,"at":1795971600000},{"id":"e202611300","day":"2026-11-30","cat":"metro","amt":0.6,"auto":false,"at":1796014800000},{"id":"e202611301","day":"2026-11-30","cat":"siqaret","amt":4.6,"auto":false,"at":1796022000000},{"id":"e202611302","day":"2026-11-30","cat":"bayir","amt":2.2,"auto":false,"at":1796029200000},{"id":"e202611303","day":"2026-11-30","cat":"bayir","amt":6.0,"auto":false,"at":1796036400000},{"id":"e202611304","day":"2026-11-30","cat":"siqaret","amt":10.0,"auto":false,"at":1796043600000},{"id":"e202611305","day":"2026-11-30","cat":"ev","amt":6.55,"auto":false,"at":1796050800000},{"id":"e202611306","day":"2026-11-30","cat":"aile","amt":100.0,"auto":false,"at":1796058000000},{"id":"e202612010","day":"2026-12-01","cat":"ev","amt":2.0,"auto":false,"at":1796101200000},{"id":"e202612011","day":"2026-12-01","cat":"metro","amt":1.2,"auto":false,"at":1796115600000},{"id":"e202612012","day":"2026-12-01","cat":"ev","amt":14.8,"auto":false,"at":1796130000000},{"id":"e202612013","day":"2026-12-01","cat":"aile","amt":5.0,"auto":false,"at":1796144400000},{"id":"e202612020","day":"2026-12-02","cat":"bayir","amt":6.85,"auto":false,"at":1796187600000},{"id":"e202612021","day":"2026-12-02","cat":"siqaret","amt":4.6,"auto":false,"at":1796209200000},{"id":"e202612022","day":"2026-12-02","cat":"aile","amt":7.0,"auto":false,"at":1796230800000}],"cats":[{"id":"siqaret","name":"Siqaret","color":"#FF4F8B"},{"id":"bayir","name":"Gündəlik bayırdakı xərclər","color":"#FFB36B"},{"id":"ev","name":"Ev üçün xərclər","color":"#5BD98A"},{"id":"aile","name":"Ailə","color":"#7AA2E3"},{"id":"taksi","name":"Taksi xərcləri","color":"#E0C45A"},{"id":"dost","name":"Dostlarla xərclər","color":"#A996E0"},{"id":"kiraye","name":"Kirayə ödənişi","color":"#6FD8D8"},{"id":"kommunal","name":"Kommunal və internet","color":"#FF6B6B"},{"id":"kredit","name":"Kredit ödənişi","color":"#9BD15B"},{"id":"metro","name":"Metro","color":"#FF8A4C"},{"id":"digrxrclr","name":"Digər xərclər","color":"#3FD5E6"},{"id":"yenipc","name":"Yeni pc","color":"#C8A2FF"},{"id":"monitor","name":"Monitor","color":"#7CE0B0"},{"id":"kontur","name":"Kontur","color":"#FFD166"},{"id":"xestexana","name":"Xestexana","color":"#EF8FA8"}],"sport":{"2026-11-17":{"pushup":20},"2026-11-18":{"pushup":25}},"book":{"2026-11-17":10,"2026-11-23":10,"2026-11-29":10,"2026-11-30":15,"2026-12-01":10},"btitle":"Quran","btotal":565,"bread":55,"bookEv":[{"id":"b20261117","day":"2026-11-17","n":10,"at":1794936600000},{"id":"b20261123","day":"2026-11-23","n":10,"at":1795455000000},{"id":"b20261129","day":"2026-11-29","n":10,"at":1795973400000},{"id":"b20261130","day":"2026-11-30","n":15,"at":1796059800000},{"id":"b20261201","day":"2026-12-01","n":10,"at":1796146200000}],"sportEv":[{"id":"s20261117pushup","day":"2026-11-17","ex":"pushup","n":20,"at":1794924000000},{"id":"s20261118pushup","day":"2026-11-18","ex":"pushup","n":25,"at":1795010400000}]};
+/* Məlumat: '17 noyabr – 2 dekabr tam hesabat' faylı + 3/4/5 dekabr (Teymurun verdiyi rəqəmlər). */
+const DV='2026-12-05-rec1';
+const BUILD='06 dekabr 01:05';
+const IMPORT={"last":"2026-12-05","smoke":[1794888000000,1794890700000,1794893400000,1794896100000,1794898800000,1794901500000,1794904200000,1794906900000,1794909600000,1794912300000,1794915000000,1794917700000,1794920400000,1794923100000,1794925800000,1794928500000,1794931200000,1794933900000,1794936600000,1794939300000,1794942000000,1794974400000,1794977100000,1794979800000,1794982500000,1794985200000,1794987900000,1794990600000,1794993300000,1794996000000,1794998700000,1795001400000,1795004100000,1795006800000,1795009500000,1795012200000,1795014900000,1795017600000,1795020300000,1795023000000,1795025700000,1795028400000,1795060800000,1795063320000,1795065900000,1795068480000,1795071060000,1795073640000,1795076220000,1795078800000,1795081320000,1795083900000,1795086480000,1795089060000,1795091640000,1795094220000,1795096800000,1795099320000,1795101900000,1795104480000,1795107060000,1795109640000,1795112220000,1795114800000,1795147200000,1795150800000,1795154400000,1795158000000,1795161600000,1795165200000,1795168800000,1795172400000,1795176000000,1795179600000,1795183200000,1795186800000,1795190400000,1795194000000,1795197600000,1795201200000,1795233600000,1795235820000,1795238100000,1795240320000,1795242600000,1795244820000,1795247100000,1795249320000,1795251600000,1795253820000,1795256100000,1795258320000,1795260600000,1795262820000,1795265100000,1795267320000,1795269600000,1795271820000,1795274100000,1795276320000,1795278600000,1795280820000,1795283100000,1795285320000,1795287600000,1795320000000,1795324860000,1795329780000,1795334700000,1795339620000,1795344540000,1795349400000,1795354320000,1795359240000,1795364160000,1795369080000,1795374000000,1795406400000,1795409760000,1795413120000,1795416480000,1795419900000,1795423260000,1795426620000,1795429980000,1795433400000,1795436760000,1795440120000,1795443480000,1795446900000,1795450260000,1795453620000,1795456980000,1795460400000,1795492800000,1795496640000,1795500480000,1795504320000,1795508220000,1795512060000,1795515900000,1795519800000,1795523640000,1795527480000,1795531320000,1795535220000,1795539060000,1795542900000,1795546800000,1795579200000,1795584600000,1795590000000,1795595400000,1795600800000,1795606200000,1795611600000,1795617000000,1795622400000,1795627800000,1795633200000,1795665600000,1795669200000,1795672800000,1795676400000,1795680000000,1795683600000,1795687200000,1795690800000,1795694400000,1795698000000,1795701600000,1795705200000,1795708800000,1795712400000,1795716000000,1795719600000,1795752000000,1795755000000,1795758000000,1795761000000,1795764000000,1795767000000,1795770000000,1795773000000,1795776000000,1795779000000,1795782000000,1795785000000,1795788000000,1795791000000,1795794000000,1795797000000,1795800000000,1795803000000,1795806000000,1795838400000,1795840920000,1795843500000,1795846080000,1795848660000,1795851240000,1795853820000,1795856400000,1795858920000,1795861500000,1795864080000,1795866660000,1795869240000,1795871820000,1795874400000,1795876920000,1795879500000,1795882080000,1795884660000,1795887240000,1795889820000,1795892400000,1795924800000,1795928160000,1795931520000,1795934880000,1795938300000,1795941660000,1795945020000,1795948380000,1795951800000,1795955160000,1795958520000,1795961880000,1795965300000,1795968660000,1795972020000,1795975380000,1795978800000,1796011200000,1796013720000,1796016300000,1796018880000,1796021460000,1796024040000,1796026620000,1796029200000,1796031720000,1796034300000,1796036880000,1796039460000,1796042040000,1796044620000,1796047200000,1796049720000,1796052300000,1796054880000,1796057460000,1796060040000,1796062620000,1796065200000,1796097600000,1796100600000,1796103600000,1796106600000,1796109600000,1796112600000,1796115600000,1796118600000,1796121600000,1796124600000,1796127600000,1796130600000,1796133600000,1796136600000,1796139600000,1796142600000,1796145600000,1796148600000,1796151600000,1796184000000,1796187600000,1796191200000,1796194800000,1796198400000,1796198400000,1796198400000,1796198400000,1796198400000,1796198400000,1796202000000,1796205600000,1796209200000,1796212800000,1796216400000,1796220000000,1796223600000,1796227200000,1796230800000,1796234400000,1796238000000,1796243040000,1796243580000,1796270400000,1796273400000,1796276400000,1796279400000,1796282400000,1796285400000,1796288400000,1796291400000,1796294400000,1796297400000,1796300400000,1796303400000,1796306400000,1796309400000,1796312400000,1796315400000,1796318400000,1796321400000,1796324400000,1796356800000,1796359500000,1796362200000,1796364900000,1796367600000,1796370300000,1796373000000,1796375700000,1796378400000,1796381100000,1796383800000,1796386500000,1796389200000,1796391900000,1796394600000,1796397300000,1796400000000,1796402700000,1796405400000,1796408100000,1796410800000,1796443200000,1796445900000,1796448600000,1796451300000,1796454000000,1796456700000,1796459400000,1796462100000,1796464800000,1796467500000,1796470200000,1796472900000,1796475600000,1796478300000,1796481000000,1796483700000,1796486400000,1796489100000,1796491800000,1796494500000,1796497200000],"money":[{"id":"e202611170","day":"2026-11-17","cat":"metro","amt":1.2,"auto":false,"at":1794891600000},{"id":"e202611171","day":"2026-11-17","cat":"ev","amt":2.15,"auto":false,"at":1794900240000},{"id":"e202611172","day":"2026-11-17","cat":"siqaret","amt":4.6,"auto":false,"at":1794908880000},{"id":"e202611173","day":"2026-11-17","cat":"aile","amt":20.0,"auto":false,"at":1794917520000},{"id":"e202611174","day":"2026-11-17","cat":"siqaret","amt":5.4,"auto":false,"at":1794926160000},{"id":"e202611175","day":"2026-11-17","cat":"bayir","amt":1.79,"auto":false,"at":1794934800000},{"id":"e202611180","day":"2026-11-18","cat":"metro","amt":1.2,"auto":false,"at":1794978000000},{"id":"e202611181","day":"2026-11-18","cat":"dost","amt":19.25,"auto":false,"at":1794986640000},{"id":"e202611182","day":"2026-11-18","cat":"digrxrclr","amt":5.0,"auto":false,"at":1794995280000},{"id":"e202611183","day":"2026-11-18","cat":"ev","amt":12.0,"auto":false,"at":1795003920000},{"id":"e202611184","day":"2026-11-18","cat":"ev","amt":11.16,"auto":false,"at":1795012560000},{"id":"e202611185","day":"2026-11-18","cat":"aile","amt":30.0,"auto":false,"at":1795021200000},{"id":"e202611190","day":"2026-11-19","cat":"siqaret","amt":5.4,"auto":false,"at":1795064400000},{"id":"e202611191","day":"2026-11-19","cat":"bayir","amt":1.0,"auto":false,"at":1795069800000},{"id":"e202611192","day":"2026-11-19","cat":"metro","amt":1.2,"auto":false,"at":1795075200000},{"id":"e202611193","day":"2026-11-19","cat":"siqaret","amt":4.6,"auto":false,"at":1795080600000},{"id":"e202611194","day":"2026-11-19","cat":"aile","amt":15.0,"auto":false,"at":1795086000000},{"id":"e202611195","day":"2026-11-19","cat":"ev","amt":12.0,"auto":false,"at":1795091400000},{"id":"e202611196","day":"2026-11-19","cat":"taksi","amt":28.0,"auto":false,"at":1795096800000},{"id":"e202611197","day":"2026-11-19","cat":"yenipc","amt":1950.0,"auto":false,"at":1795102200000},{"id":"e202611198","day":"2026-11-19","cat":"yenipc","amt":20.0,"auto":false,"at":1795107600000},{"id":"e202611200","day":"2026-11-20","cat":"digrxrclr","amt":11.0,"auto":false,"at":1795150800000},{"id":"e202611201","day":"2026-11-20","cat":"metro","amt":1.8,"auto":false,"at":1795165200000},{"id":"e202611202","day":"2026-11-20","cat":"siqaret","amt":10.0,"auto":false,"at":1795179600000},{"id":"e202611203","day":"2026-11-20","cat":"aile","amt":15.0,"auto":false,"at":1795194000000},{"id":"e202611210","day":"2026-11-21","cat":"kommunal","amt":3.0,"auto":false,"at":1795237200000},{"id":"e202611211","day":"2026-11-21","cat":"bayir","amt":9.34,"auto":false,"at":1795245840000},{"id":"e202611212","day":"2026-11-21","cat":"aile","amt":15.0,"auto":false,"at":1795254480000},{"id":"e202611213","day":"2026-11-21","cat":"monitor","amt":150.0,"auto":false,"at":1795263120000},{"id":"e202611214","day":"2026-11-21","cat":"ev","amt":2.89,"auto":false,"at":1795271760000},{"id":"e202611215","day":"2026-11-21","cat":"kontur","amt":17.0,"auto":false,"at":1795280400000},{"id":"e202611220","day":"2026-11-22","cat":"siqaret","amt":4.7,"auto":false,"at":1795323600000},{"id":"e202611221","day":"2026-11-22","cat":"bayir","amt":36.0,"auto":false,"at":1795330800000},{"id":"e202611222","day":"2026-11-22","cat":"aile","amt":100.0,"auto":false,"at":1795338000000},{"id":"e202611223","day":"2026-11-22","cat":"taksi","amt":4.7,"auto":false,"at":1795345200000},{"id":"e202611224","day":"2026-11-22","cat":"taksi","amt":5.0,"auto":false,"at":1795352400000},{"id":"e202611225","day":"2026-11-22","cat":"metro","amt":1.2,"auto":false,"at":1795359600000},{"id":"e202611226","day":"2026-11-22","cat":"taksi","amt":5.9,"auto":false,"at":1795366800000},{"id":"e202611230","day":"2026-11-23","cat":"ev","amt":14.5,"auto":false,"at":1795431600000},{"id":"e202611240","day":"2026-11-24","cat":"xestexana","amt":28.0,"auto":false,"at":1795496400000},{"id":"e202611241","day":"2026-11-24","cat":"taksi","amt":22.0,"auto":false,"at":1795510800000},{"id":"e202611242","day":"2026-11-24","cat":"ev","amt":9.55,"auto":false,"at":1795525200000},{"id":"e202611243","day":"2026-11-24","cat":"aile","amt":10.0,"auto":false,"at":1795539600000},{"id":"e202611250","day":"2026-11-25","cat":"siqaret","amt":10.0,"auto":false,"at":1795582800000},{"id":"e202611251","day":"2026-11-25","cat":"ev","amt":4.34,"auto":false,"at":1795604400000},{"id":"e202611252","day":"2026-11-25","cat":"kommunal","amt":25.0,"auto":false,"at":1795626000000},{"id":"e202611260","day":"2026-11-26","cat":"siqaret","amt":5.0,"auto":false,"at":1795669200000},{"id":"e202611261","day":"2026-11-26","cat":"ev","amt":20.0,"auto":false,"at":1795680000000},{"id":"e202611262","day":"2026-11-26","cat":"metro","amt":1.2,"auto":false,"at":1795690800000},{"id":"e202611263","day":"2026-11-26","cat":"kontur","amt":2.0,"auto":false,"at":1795701600000},{"id":"e202611264","day":"2026-11-26","cat":"kontur","amt":0.86,"auto":false,"at":1795712400000},{"id":"e202611270","day":"2026-11-27","cat":"siqaret","amt":17.0,"auto":false,"at":1795755600000},{"id":"e202611271","day":"2026-11-27","cat":"taksi","amt":7.0,"auto":false,"at":1795770000000},{"id":"e202611272","day":"2026-11-27","cat":"bayir","amt":15.0,"auto":false,"at":1795784400000},{"id":"e202611273","day":"2026-11-27","cat":"metro","amt":0.6,"auto":false,"at":1795798800000},{"id":"e202611280","day":"2026-11-28","cat":"ev","amt":4.0,"auto":false,"at":1795842000000},{"id":"e202611281","day":"2026-11-28","cat":"aile","amt":25.0,"auto":false,"at":1795848120000},{"id":"e202611282","day":"2026-11-28","cat":"taksi","amt":5.0,"auto":false,"at":1795854300000},{"id":"e202611283","day":"2026-11-28","cat":"bayir","amt":15.0,"auto":false,"at":1795860480000},{"id":"e202611284","day":"2026-11-28","cat":"ev","amt":4.9,"auto":false,"at":1795866660000},{"id":"e202611285","day":"2026-11-28","cat":"siqaret","amt":11.0,"auto":false,"at":1795872840000},{"id":"e202611286","day":"2026-11-28","cat":"bayir","amt":18.0,"auto":false,"at":1795879020000},{"id":"e202611287","day":"2026-11-28","cat":"taksi","amt":5.7,"auto":false,"at":1795885200000},{"id":"e202611290","day":"2026-11-29","cat":"bayir","amt":4.6,"auto":false,"at":1795928400000},{"id":"e202611291","day":"2026-11-29","cat":"ev","amt":7.6,"auto":false,"at":1795971600000},{"id":"e202611300","day":"2026-11-30","cat":"metro","amt":0.6,"auto":false,"at":1796014800000},{"id":"e202611301","day":"2026-11-30","cat":"siqaret","amt":4.6,"auto":false,"at":1796022000000},{"id":"e202611302","day":"2026-11-30","cat":"bayir","amt":2.2,"auto":false,"at":1796029200000},{"id":"e202611303","day":"2026-11-30","cat":"bayir","amt":6.0,"auto":false,"at":1796036400000},{"id":"e202611304","day":"2026-11-30","cat":"siqaret","amt":10.0,"auto":false,"at":1796043600000},{"id":"e202611305","day":"2026-11-30","cat":"ev","amt":6.55,"auto":false,"at":1796050800000},{"id":"e202611306","day":"2026-11-30","cat":"aile","amt":100.0,"auto":false,"at":1796058000000},{"id":"e202612010","day":"2026-12-01","cat":"ev","amt":2.0,"auto":false,"at":1796101200000},{"id":"e202612011","day":"2026-12-01","cat":"metro","amt":1.2,"auto":false,"at":1796115600000},{"id":"e202612012","day":"2026-12-01","cat":"ev","amt":14.8,"auto":false,"at":1796130000000},{"id":"e202612013","day":"2026-12-01","cat":"aile","amt":5.0,"auto":false,"at":1796144400000},{"id":"e202612020","day":"2026-12-02","cat":"bayir","amt":6.85,"auto":false,"at":1796187600000},{"id":"e202612021","day":"2026-12-02","cat":"siqaret","amt":4.6,"auto":false,"at":1796209200000},{"id":"e202612022","day":"2026-12-02","cat":"aile","amt":7.0,"auto":false,"at":1796230800000},{"id":"e202612030","day":"2026-12-03","cat":"siqaret","amt":4.6,"auto":false,"at":1796281200000},{"id":"e202612031","day":"2026-12-03","cat":"bayir","amt":7.0,"auto":false,"at":1796292000000},{"id":"e202612032","day":"2026-12-03","cat":"ev","amt":38.0,"auto":false,"at":1796310000000},{"id":"e202612040","day":"2026-12-04","cat":"siqaret","amt":4.6,"auto":false,"at":1796367600000},{"id":"e202612041","day":"2026-12-04","cat":"aile","amt":40.0,"auto":false,"at":1796392800000},{"id":"e202612050","day":"2026-12-05","cat":"siqaret","amt":4.6,"auto":false,"at":1796454000000},{"id":"e202612051","day":"2026-12-05","cat":"ev","amt":59.0,"auto":false,"at":1796482800000},{"id":"e202612052","day":"2026-12-05","cat":"kommunal","amt":3.0,"auto":false,"at":1796486400000}],"cats":[{"id":"siqaret","name":"Siqaret","color":"#FF4F8B"},{"id":"bayir","name":"Gündəlik bayırdakı xərclər","color":"#FFB36B"},{"id":"ev","name":"Ev üçün xərclər","color":"#5BD98A"},{"id":"aile","name":"Ailə","color":"#7AA2E3"},{"id":"taksi","name":"Taksi xərcləri","color":"#E0C45A"},{"id":"dost","name":"Dostlarla xərclər","color":"#A996E0"},{"id":"kiraye","name":"Kirayə ödənişi","color":"#6FD8D8"},{"id":"kommunal","name":"Kommunal və internet","color":"#FF6B6B"},{"id":"kredit","name":"Kredit ödənişi","color":"#9BD15B"},{"id":"metro","name":"Metro","color":"#FF8A4C"},{"id":"digrxrclr","name":"Digər xərclər","color":"#3FD5E6"},{"id":"yenipc","name":"Yeni pc","color":"#C8A2FF"},{"id":"monitor","name":"Monitor","color":"#7CE0B0"},{"id":"kontur","name":"Kontur","color":"#FFD166"},{"id":"xestexana","name":"Xestexana","color":"#EF8FA8"}],"sport":{"2026-11-17":{"pushup":20},"2026-11-18":{"pushup":25}},"book":{"2026-11-17":10,"2026-11-23":10,"2026-11-29":10,"2026-11-30":15,"2026-12-01":10},"btitle":"Quran","btotal":565,"bread":55,"bookEv":[{"id":"b20261117","day":"2026-11-17","n":10,"at":1794936600000},{"id":"b20261123","day":"2026-11-23","n":10,"at":1795455000000},{"id":"b20261129","day":"2026-11-29","n":10,"at":1795973400000},{"id":"b20261130","day":"2026-11-30","n":15,"at":1796059800000},{"id":"b20261201","day":"2026-12-01","n":10,"at":1796146200000}],"sportEv":[{"id":"s20261117pushup","day":"2026-11-17","ex":"pushup","n":20,"at":1794924000000},{"id":"s20261118pushup","day":"2026-11-18","ex":"pushup","n":25,"at":1795010400000}]};
 function seed(){
   const td=today();
   return{
@@ -897,16 +880,11 @@ function seed(){
     cats:IMPORT.cats.map(c=>({id:c.id,name:c.name,color:c.color})),
     money:IMPORT.money.map(m=>({id:m.id,day:m.day,cat:m.cat,amt:m.amt,auto:false,at:m.at})),
     food:[],
-    work:TASKS.map((t,i)=>({id:'t'+i,board:t[0],title:t[1],due:t[2],time:t[3],steps:t[4],sdone:t[5],est:t[6],
-      list:i===0?'doing':'todo',done:false})),
     game:{xp:0,streak:0,day:td,got:{}},
     sport:{ex:'pushup',log:JSON.parse(JSON.stringify(IMPORT.sport)),ev:IMPORT.sportEv.map(x=>Object.assign({},x))},
     book:{title:IMPORT.btitle,total:IMPORT.btotal,read:IMPORT.bread,log:Object.assign({},IMPORT.book),
       ev:IMPORT.bookEv.map(x=>Object.assign({},x))},
-    ai:{key:'',model:'gemini-3.5-flash-lite',limit:12,log:{},cache:{}},
-    tomb:{},
-    autoFrom:addDays(IMPORT.last,1),
-    board:'fikir'
+    autoFrom:addDays(IMPORT.last,1)
   };
 }
 let S;
@@ -916,12 +894,10 @@ if(!Array.isArray(S.cats)||!S.cats.length)S.cats=DEFCATS.map(c=>({id:c[0],name:c
 
 S.set=S.set||{};if(!S.set.theme)S.set.theme='dark';if(!S.set.lang)S.set.lang='az';
 if(S.autoFrom===undefined)S.autoFrom=addDays(IMPORT.last,1);
-S.ai=S.ai||{};if(!S.ai.model)S.ai.model='gemini-3.5-flash-lite';
+
 /* siqaret pulunun avtomatik xərc sətirləri tamam götürüldü */
 if(S.money.some(m=>m.auto)){S.money=S.money.filter(m=>!m.auto);}
 delete S.autoFrom;
-/* Google köhnə modelləri yeni istifadəçilərə bağlayıb */
-if(/^gemini-2\.5-flash$/.test(S.ai.model))S.ai.model='gemini-3.5-flash-lite';
 (S.money||[]).forEach(m=>{if(!m.cat)m.cat=m.auto?'siqaret':'bayir';});
 if(!S.sport)S.sport={ex:'pushup',log:{}};
 S.sport.ev=S.sport.ev||[];S.book.ev=S.book.ev||[];
@@ -934,20 +910,35 @@ S.sport.log=S.sport.log||{};
    S.sport.log[d]=nn;}}
 if(!S.book)S.book={title:'Kitab',total:300,read:0,log:{}};
 S.book.log=S.book.log||{};
-if(!S.ai)S.ai={key:'',model:'gemini-2.5-flash',limit:12,log:{},cache:{}};
-S.ai.log=S.ai.log||{};S.ai.cache=S.ai.cache||{};S.ai.limit=S.ai.limit||12;
-S.tomb=S.tomb||{};
-/* Silinən qeydin izi: başqa cihaza da keçsin deyə saxlanır (120 gün). */
-function tombAdd(k){S.tomb=S.tomb||{};S.tomb[k]=Date.now();}
-const BKEY=KEY+'-bak';
-function bak(){try{const r=localStorage.getItem(KEY);if(r)localStorage.setItem(BKEY,r);}catch(e){}}
-function hasBak(){try{return !!localStorage.getItem(BKEY);}catch(e){return false;}}
-function restoreBak(){try{const r=localStorage.getItem(BKEY);if(!r)return false;
-  const d=JSON.parse(r);if(!d||!Array.isArray(d.smoke))return false;
-  const keep=S.sync;S=d;S.sync=keep;S.tomb=S.tomb||{};save();draw();return true;}catch(e){return false;}}
-function save(){S.at=Date.now();
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
-  schedulePush();}
+delete S.ai;delete S.work;delete S.board;
+delete S.tomb;delete S.sync;
+/* =======================================================================
+   Cihazdakı nüsxələr. Heç bir server yoxdur — hər şey telefonun/kompüterin
+   öz yaddaşındadır. Proqram açılanda özü nüsxə götürür, son 8-i qalır.
+   ======================================================================= */
+const SKEY=KEY+'-snaps';
+function snaps(){try{const a=JSON.parse(localStorage.getItem(SKEY)||'[]');
+  return Array.isArray(a)?a:[];}catch(e){return[];}}
+function snapN(o){return{sig:(o.smoke||[]).length,xrc:(o.money||[]).length,
+  shf:(o.book&&o.book.read)||0,yem:(o.food||[]).length};}
+function snapPut(tag){
+  try{
+    const raw=localStorage.getItem(KEY);if(!raw)return false;
+    const a=snaps();a.unshift({at:Date.now(),tag:tag||'',n:snapN(S),d:raw});
+    while(a.length>8)a.pop();
+    localStorage.setItem(SKEY,JSON.stringify(a));return true;
+  }catch(e){
+    try{const a=snaps();a.splice(Math.max(1,a.length-3));localStorage.setItem(SKEY,JSON.stringify(a));}catch(_){}
+    return false;}}
+function snapRestore(i){
+  const a=snaps(),x=a[i];if(!x)return false;
+  try{const d=JSON.parse(x.d);if(!d||!Array.isArray(d.smoke))return false;
+    snapPut('bərpadan əvvəl');
+    S=d;delete S.sync;delete S.tomb;save();draw();return true;}catch(e){return false;}}
+function snapAuto(){const a=snaps();
+  if(!a.length||Date.now()-(+a[0].at||0)>12*3600e3)snapPut('avtomatik');}
+function save(){S.at=Date.now();save0();}
+function save0(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 /* ---------- hesablamalar ---------- */
 const TD=()=>today();
@@ -987,8 +978,6 @@ const catMonth=(id,mk)=>{const p=mk||TD().slice(0,7);return S.money.filter(m=>m.
 function goals(){
   const k=TD(),n=smokeToday(),y=smokeYdayTill();
   return[
-   {id:'task',t:'Bitən tapşırıq',xp:10,done:S.work.some(t=>t.done),
-    v:S.work.filter(t=>t.done).length+' bitib'},
    {id:'kcal',t:'Kalori limitinə sığ',xp:15,done:dayKcal(k)<=S.set.kcal,
     v:dayKcal(k)+' / '+S.set.kcal},
    {id:'smoke',t:'Siqareti azalt',xp:20,done:y!=null&&n<y,
@@ -996,66 +985,6 @@ function goals(){
   ];}
 function xpNow(){return S.game.xp+goals().filter(g=>g.done).reduce((a,b)=>a+b.xp,0);}
 
-/* =======================================================================
-   Gemini — yalnız iki yerdə: (A) yemək şəkli, (B) düyməyə basılan analitika.
-   Task, xərc, siqaret, kalori yazısı: tamamilə lokal, 0 sorğu.
-   ======================================================================= */
-const GEM='https://generativelanguage.googleapis.com/v1beta/models/';
-const askedToday=()=>S.ai.log[TD()]||0;
-function bumpAsk(){const k=TD();S.ai.log[k]=(S.ai.log[k]||0)+1;
-  for(const d in S.ai.log)if(d<addDays(k,-30))delete S.ai.log[d];save();}
-async function gemini(parts,schema,maxOut){
-  const key=(S.ai.key||'').trim();
-  if(!key)throw{code:'nokey'};
-  if(askedToday()>=S.ai.limit)throw{code:'limit'};
-  const model=S.ai.model||'gemini-3.5-flash-lite';
-  /* thinkingBudget yalnız 2.5 nəslində var; 3.x onu qəbul etmir (400) */
-  const gc={temperature:.2,maxOutputTokens:maxOut||600};
-  if(/2\.5/.test(model))gc.thinkingConfig={thinkingBudget:0};
-  if(schema){gc.responseMimeType='application/json';gc.responseSchema=schema;}
-  /* açarı həm ünvanda, həm başlıqda göndəririk — yeni "AQ." formatı başlıq gözləyir */
-  const url=GEM+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key);
-  const send=async cfg=>{
-    bumpAsk();
-    try{return await fetch(url,{method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:cfg})});}
-    catch(e){throw{code:'net'};}};
-  let r=await send(gc);
-  /* 400 "invalid argument": model hansısa parametri bəyənmir — sadə konfiqurasiya ilə bir dəfə təkrar */
-  if(r.status===400){
-    const plain={maxOutputTokens:maxOut||600};
-    if(schema)plain.responseMimeType='application/json';
-    r=await send(plain);}
-  if(!r.ok){let m='';try{const j=await r.json();m=j.error&&j.error.message||'';}catch(e){}
-    throw{code:'http',status:r.status,msg:m};}
-  const d=await r.json();
-  const c=d.candidates&&d.candidates[0];
-  const t=((c&&c.content&&c.content.parts)||[]).map(p=>p.text||'').join('').trim();
-  if(!t)throw{code:'empty',msg:(c&&c.finishReason)||''};
-  return t;}
-function gemErr(e){
-  if(!e)return'—';
-  if(e.code==='nokey')return tf('err.nokey');
-  if(e.code==='limit')return tf('err.limit',S.ai.limit);
-  if(e.code==='net')return tf('err.net');
-  if(e.code==='http')return tf('err.http',e.status)+(e.msg?': '+e.msg:'');
-  if(e.code==='empty')return tf('err.empty')+(e.msg?' ('+e.msg+')':'');
-  return String(e.message||e);}
-
-/* --- (A) yemək şəkli --- */
-function shrink(file,max,q){return new Promise((res,rej)=>{
-  const fr=new FileReader();
-  fr.onerror=()=>rej({code:'net'});
-  fr.onload=()=>{const im=new Image();
-    im.onerror=()=>rej({code:'net'});
-    im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));
-      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
-      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-      res(c.toDataURL('image/jpeg',q));};
-    im.src=fr.result;};
-  fr.readAsDataURL(file);});}
-const FOODSCHEMA={type:'OBJECT',properties:{food:{type:'STRING'},calories:{type:'NUMBER'}},required:['food','calories']};
 const ORD={1:'ci',2:'ci',3:'cü',4:'cü',5:'ci',6:'cı',7:'ci',8:'ci',9:'cu',0:'cu'};
 const ORD10={10:'cu',20:'ci',30:'cu',40:'cı',50:'ci',60:'cı',70:'ci',80:'ci',90:'cı'};
 function ord(n){const t=n%100,d=n%10;
@@ -1121,24 +1050,6 @@ function numEdit(key,val,show,on,step){
     return i;}
   return el('button',{class:'inl2',title:'Dəyişmək üçün toxun',onclick:e=>{e.stopPropagation();editing=key;draw();}},show(val));}
 
-let shotBusy=false,shotView=null;
-async function analysePhoto(file){
-  if(!file||shotBusy)return;
-  shotBusy=true;shotView={st:'load'};draw();
-  try{
-    const big=await shrink(file,768,.72),thumb=await shrink(file,96,.6);
-    const t=await gemini([
-      {text:'Identify the food or sweet in the photo and estimate the portion as shown. Return JSON only: {"food":"name in '+((LANGS.find(x=>x[0]===lang())||['az','Azerbaijani'])[1])+'","calories":number}.'},
-      {inline_data:{mime_type:'image/jpeg',data:big.split(',')[1]}}
-    ],FOODSCHEMA,200);
-    let d;try{d=JSON.parse(t);}catch(e){const m=/\{[\s\S]*\}/.exec(t);d=m?JSON.parse(m[0]):null;}
-    const kc=Math.max(0,Math.round(Number(d&&d.calories)||0)),nm=String(d&&d.food||'').trim()||'yemək';
-    if(!kc)throw{code:'empty'};
-    shotBusy=false;shotView={st:'ok',name:nm,kcal:kc,thumb};
-    S.food.push({id:uid(),day:TD(),t:nm,kcal:kc,at:Date.now(),pic:thumb,ai:true});
-    save();draw();
-    setTimeout(()=>{if(shotView&&shotView.st==='ok'){shotView=null;draw();}},9000);
-  }catch(e){shotBusy=false;shotView={st:'err',msg:gemErr(e)};draw();}}
 
 /* --- (B) analitika: günün yekunu / həftəlik / aylıq --- */
 const RNG={day:'Günün yekunu',week:'Həftəlik analiz',month:'Aylıq hesabat',custom:'Seçilmiş dövr'};
@@ -1163,7 +1074,6 @@ function stats(kind){
   const keys=rangeKeys(kind),td=TD();
   const per=keys.map(k=>({d:k,sig:smokeOn(k),pul:Math.round(dayMoney(k)*100)/100,kkal:dayKcal(k)}));
   const sum=f=>per.reduce((a,b)=>a+b[f],0);
-  const open=S.work.filter(t=>!t.done);
   return{
     dövr:kind==='day'?td:keys[0]+' – '+keys[keys.length-1],
     gün:keys.length,
@@ -1174,14 +1084,12 @@ function stats(kind){
     idman:{məşq:exName(S.sport.ex),dövrdəTəkrar:keys.reduce((a,k)=>a+EXS.reduce((x,e)=>x+repsOn(k,e),0),0)},
     kitab:{ad:S.book.title,oxunan:S.book.read,cəmi:S.book.total,
       dövrdəSəhifə:keys.reduce((a,k)=>a+pagesOn(k),0)},
-    tapşırıq:{bitən:S.work.filter(t=>t.done).length,açıq:open.length,
-      yaxınSonTarix:open.slice().sort((a,b)=>a.due<b.due?-1:1).slice(0,3).map(t=>t.due+' · '+t.title)},
     günlər:(kind==='day'||keys.length>31)?undefined:per
   };}
 const fp=o=>{const s=JSON.stringify(o);let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h);};
 function localSummary(kind,st){
   const L=[];
-  const sg=st.siqaret,xc=st.xərc,kl=st.kalori,tp=st.tapşırıq;
+  const sg=st.siqaret,xc=st.xərc,kl=st.kalori;
   L.push(kind==='day'?tf('ls.day2',sg.cəmi,money(xc.cəmi),kl.cəmi)
     :tf('ls.period',st.gün,sg.cəmi,sg.gündəOrta,money(xc.cəmi),kl.gündəOrta));
   L.push(sg.gündəOrta>sg.hədəf?tf('ls.smokeOver',sg.hədəf,sg.gündəOrta):tf('ls.smokeOk'));
@@ -1189,23 +1097,15 @@ function localSummary(kind,st){
   L.push(tf('ls.spend',money(xc.gündəOrta)));
   L.push(tf('ls.sport',st.idman.dövrdəTəkrar));
   L.push(tf('ls.book',st.kitab.dövrdəSəhifə,st.kitab.ad,st.kitab.oxunan,st.kitab.cəmi));
-  L.push(tf('ls.tasks',tp.açıq,tp.bitən));
   return L.join(' ')+'\n\n'+tf('ls.note');}
-let aiBusy='',shownKind='';
-async function runStats(kind,force){
-  if(aiBusy)return;
-  const st=stats(kind),key=kind+':'+st.dövr,f=fp(st),old=S.ai.cache[key];
+/* Analitika tamamilə cihazda hesablanır — internet və açar lazım deyil.
+   Yalnız son basılan düymənin nəticəsi ekranda qalır. */
+let shownKind='',statOut=null;
+function runStats(kind){
+  const st=stats(kind);
   shownKind=kind;
-  if(old&&!force){old.stale=old.fp!==f;S.ai.cache[key]=old;save();aiBusy='';draw();return;}
-  if(!(S.ai.key||'').trim()){
-    S.ai.cache[key]={text:localSummary(kind,st),at:Date.now(),fp:f,local:true};save();draw();return;}
-  aiBusy=kind;draw();
-  try{
-    const LN=(LANGS.find(x=>x[0]===lang())||['az','Azərbaycan'])[1];
-    const t=await gemini([{text:tf('ai.prompt',RANGES[kind].toLowerCase(),LN)+'\n\n'+JSON.stringify(st)}],null,400);
-    S.ai.cache[key]={text:t,at:Date.now(),fp:f};
-  }catch(e){S.ai.cache[key]={text:gemErr(e),at:Date.now(),fp:f,err:true};}
-  aiBusy='';save();draw();}
+  statOut={kind:kind,dövr:st.dövr,text:localSummary(kind,st),at:Date.now()};
+  draw();}
 
 /* ---------- əməliyyatlar ---------- */
 function barInView(){const b=document.querySelectorAll('.lbar');
@@ -1217,17 +1117,16 @@ function act(fn){fn();syncSmokeMoney();save();draw();}
 const uid=()=>Math.random().toString(36).slice(2,9);
 const addSmoke=()=>act(()=>{S.smoke.push(Date.now());});
 const addSmokeAt=(day,hm)=>act(()=>{S.smoke.push(atTime(day,hm));S.smoke.sort((a,b)=>a-b);});
-const undoSmoke=()=>act(()=>{for(let i=S.smoke.length-1;i>=0;i--)if(ds(new Date(S.smoke[i]))===TD()){tombAdd('sm:'+S.smoke[i]);S.smoke.splice(i,1);break;}});
-const delSmoke=ts=>act(()=>{const i=S.smoke.indexOf(ts);if(i>=0){tombAdd('sm:'+ts);S.smoke.splice(i,1);}});
+const undoSmoke=()=>act(()=>{for(let i=S.smoke.length-1;i>=0;i--)if(ds(new Date(S.smoke[i]))===TD()){S.smoke.splice(i,1);break;}});
+const delSmoke=ts=>act(()=>{const i=S.smoke.indexOf(ts);if(i>=0)S.smoke.splice(i,1);});
 const addMoney=(amt,cat)=>act(()=>{S.money.push({id:uid(),day:TD(),cat:cat||'bayir',amt,auto:false,at:Date.now()});});
 const addCat=nm=>act(()=>{const C=['#FF4F8B','#FFB36B','#5BD98A','#7AA2E3','#E0C45A','#A996E0','#6FD8D8','#FF6B6B'];
   S.cats.push({id:uid(),name:nm,color:C[S.cats.length%C.length]});});
-const delCat=id=>act(()=>{tombAdd('ct:'+id);S.money.forEach(m=>{if(m.cat===id)tombAdd('mo:'+m.id);});
-  S.cats=S.cats.filter(c=>c.id!==id);S.money=S.money.filter(m=>m.cat!==id);});
+const delCat=id=>act(()=>{S.cats=S.cats.filter(c=>c.id!==id);S.money=S.money.filter(m=>m.cat!==id);});
 const renCat=(id,nm)=>act(()=>{const c=S.cats.find(x=>x.id===id);if(c&&nm)c.name=nm;});
-const delMoney=id=>act(()=>{tombAdd('mo:'+id);S.money=S.money.filter(m=>m.id!==id);});
+const delMoney=id=>act(()=>{S.money=S.money.filter(m=>m.id!==id);});
 const addFood=(t,kcal)=>act(()=>{S.food.push({id:uid(),day:TD(),t,kcal,at:Date.now()});});
-const delFood=id=>act(()=>{tombAdd('fd:'+id);S.food=S.food.filter(f=>f.id!==id);});
+const delFood=id=>act(()=>{S.food=S.food.filter(f=>f.id!==id);});
 const setOpt=(k,v)=>act(()=>{S.set[k]=v;});
 const EXL=[{"id":"pushup","g":"home","u":"rep","n":["Push-up","Push-ups","Отжимания","Şınav","Flexiones","Liegestütze","Pompes","俯卧撑","腕立て伏せ","팔굽혀펴기"]},{"id":"situp","g":"home","u":"rep","n":["Sit-up","Sit-ups","Скручивания","Mekik","Abdominales","Sit-ups","Abdos","仰卧起坐","腹筋","윗몸일으키기"]},{"id":"pullup","g":"home","u":"rep","n":["Dartılma","Pull-ups","Подтягивания","Barfiks","Dominadas","Klimmzüge","Tractions","引体向上","懸垂","턱걸이"]},{"id":"squat","g":"home","u":"rep","n":["Squat","Squats","Приседания","Squat","Sentadillas","Kniebeugen","Squats","深蹲","スクワット","스쿼트"]},{"id":"lunge","g":"home","u":"rep","n":["Addım (lunge)","Lunges","Выпады","Lunge","Zancadas","Ausfallschritte","Fentes","弓步","ランジ","런지"]},{"id":"burpee","g":"home","u":"rep","n":["Burpee","Burpees","Бёрпи","Burpee","Burpees","Burpees","Burpees","波比跳","バーピー","버피"]},{"id":"plank","g":"home","u":"sec","n":["Plank","Plank","Планка","Plank","Plancha","Unterarmstütz","Gainage","平板支撑","プランク","플랭크"]},{"id":"wallsit","g":"home","u":"sec","n":["Divar oturuşu","Wall sit","Стульчик у стены","Duvar oturuşu","Sentadilla en pared","Wandsitzen","Chaise au mur","靠墙静蹲","壁スクワット","벽 앉기"]},{"id":"legraise","g":"home","u":"rep","n":["Ayaq qaldırma","Leg raises","Подъёмы ног","Bacak kaldırma","Elevación de piernas","Beinheben","Relevés de jambes","抬腿","レッグレイズ","레그 레이즈"]},{"id":"bridge","g":"home","u":"rep","n":["Körpü","Glute bridge","Ягодичный мостик","Köprü","Puente de glúteos","Beckenheben","Pont fessier","臀桥","ヒップリフト","힙 브리지"]},{"id":"dip","g":"home","u":"rep","n":["Dips","Dips","Отжимания на брусьях","Dips","Fondos","Dips","Dips","双杠臂屈伸","ディップス","딥스"]},{"id":"jump","g":"home","u":"rep","n":["Tullanma","Jumping jacks","Прыжки «звёздочка»","Jumping jack","Saltos de tijera","Hampelmann","Jumping jacks","开合跳","ジャンピングジャック","점핑잭"]},{"id":"mountain","g":"home","u":"rep","n":["Dağa dırmanma","Mountain climbers","Скалолаз","Dağcı","Escaladores","Bergsteiger","Mountain climbers","登山跑","マウンテンクライマー","마운틴 클라이머"]},{"id":"calf","g":"home","u":"rep","n":["Baldır qaldırma","Calf raises","Подъёмы на носки","Baldır","Elevación de talones","Wadenheben","Mollets","提踵","カーフレイズ","카프 레이즈"]},{"id":"run","g":"home","u":"min","n":["Qaçış","Running","Бег","Koşu","Correr","Laufen","Course","跑步","ランニング","러닝"]},{"id":"bench","g":"gym","u":"rep","n":["Bench press","Bench press","Жим лёжа","Bench press","Press de banca","Bankdrücken","Développé couché","卧推","ベンチプレス","벤치프레스"]},{"id":"incline","g":"gym","u":"rep","n":["Maili press","Incline press","Жим под углом","Eğik press","Press inclinado","Schrägbankdrücken","Développé incliné","上斜推举","インクラインプレス","인클라인 프레스"]},{"id":"lat","g":"gym","u":"rep","n":["Lat pulldown","Lat pulldown","Тяга верхнего блока","Lat çekiş","Jalón al pecho","Latzug","Tirage vertical","高位下拉","ラットプルダウン","랫풀다운"]},{"id":"row","g":"gym","u":"rep","n":["Ştanq çəkişi","Barbell row","Тяга штанги","Barbell row","Remo con barra","Langhantelrudern","Rowing barre","杠铃划船","ベントオーバーロウ","바벨 로우"]},{"id":"deadlift","g":"gym","u":"rep","n":["Deadlift","Deadlift","Становая тяга","Deadlift","Peso muerto","Kreuzheben","Soulevé de terre","硬拉","デッドリフト","데드리프트"]},{"id":"bsquat","g":"gym","u":"rep","n":["Ştanqla squat","Barbell squat","Приседания со штангой","Barbell squat","Sentadilla con barra","Langhantel-Kniebeuge","Squat barre","杠铃深蹲","バーベルスクワット","바벨 스쿼트"]},{"id":"legpress","g":"gym","u":"rep","n":["Leg press","Leg press","Жим ногами","Leg press","Prensa de piernas","Beinpresse","Presse à cuisses","腿举","レッグプレス","레그 프레스"]},{"id":"legext","g":"gym","u":"rep","n":["Leg extension","Leg extension","Разгибания ног","Leg extension","Extensión de piernas","Beinstrecker","Leg extension","腿屈伸","レッグエクステンション","레그 익스텐션"]},{"id":"legcurl","g":"gym","u":"rep","n":["Leg curl","Leg curl","Сгибания ног","Leg curl","Curl femoral","Beinbeuger","Leg curl","腿弯举","レッグカール","레그 컬"]},{"id":"shoulder","g":"gym","u":"rep","n":["Çiyin press","Shoulder press","Жим над головой","Omuz press","Press militar","Schulterdrücken","Développé épaules","肩推","ショルダープレス","숄더 프레스"]},{"id":"lateral","g":"gym","u":"rep","n":["Yan qaldırma","Lateral raise","Разведение гантелей","Yan kaldırış","Elevación lateral","Seitheben","Élévations latérales","侧平举","サイドレイズ","사이드 레터럴"]},{"id":"curl","g":"gym","u":"rep","n":["Biseps curl","Biceps curl","Подъём на бицепс","Biceps curl","Curl de bíceps","Bizepscurl","Curl biceps","弯举","アームカール","바벨 컬"]},{"id":"triceps","g":"gym","u":"rep","n":["Triseps","Triceps pushdown","Разгибания на трицепс","Triceps","Extensión de tríceps","Trizepsdrücken","Extension triceps","三头下压","トライセプスプレスダウン","트라이셉스 푸시다운"]},{"id":"fly","g":"gym","u":"rep","n":["Fly","Cable fly","Сведение в кроссовере","Fly","Aperturas en polea","Kabelzug-Fly","Écartés poulie","飞鸟","ケーブルフライ","케이블 플라이"]},{"id":"hip","g":"gym","u":"rep","n":["Hip thrust","Hip thrust","Ягодичный мост со штангой","Hip thrust","Hip thrust","Hip Thrust","Hip thrust","臀推","ヒップスラスト","힙 쓰러스트"]},{"id":"tread","g":"gym","u":"min","n":["Dorojka","Treadmill","Беговая дорожка","Koşu bandı","Cinta","Laufband","Tapis de course","跑步机","トレッドミル","러닝머신"]},{"id":"bike","g":"gym","u":"min","n":["Velotrenajor","Exercise bike","Велотренажёр","Bisiklet","Bicicleta estática","Fahrradergometer","Vélo","动感单车","エアロバイク","실내 자전거"]},{"id":"rowm","g":"gym","u":"min","n":["Avar trenajoru","Rowing machine","Гребной тренажёр","Kürek","Remo","Rudergerät","Rameur","划船机","ローイングマシン","로잉 머신"]},{"id":"ellip","g":"gym","u":"min","n":["Elliptik","Elliptical","Эллипс","Eliptik","Elíptica","Crosstrainer","Elliptique","椭圆机","エリプティカル","일립티컬"]}];
 const EXM={};EXL.forEach(e=>{EXM[e.id]=e;});
@@ -1241,7 +1140,7 @@ const addReps=n=>act(()=>{const k=TD(),d=S.sport.log[k]=S.sport.log[k]||{};
   d[S.sport.ex]=(d[S.sport.ex]||0)+n;
   (S.sport.ev=S.sport.ev||[]).push({id:uid(),day:k,ex:S.sport.ex,n,at:Date.now()});});
 const delReps=id=>act(()=>{const e=(S.sport.ev||[]).find(x=>x.id===id);if(!e)return;
-  tombAdd('sp:'+id);S.sport.ev=S.sport.ev.filter(x=>x.id!==id);
+  S.sport.ev=S.sport.ev.filter(x=>x.id!==id);
   const d=S.sport.log[e.day];if(d){d[e.ex]=Math.max(0,(d[e.ex]||0)-e.n);
     if(!d[e.ex])delete d[e.ex];if(!Object.keys(d).length)delete S.sport.log[e.day];}});
 const setEx=e=>act(()=>{S.sport.ex=e;});
@@ -1250,18 +1149,14 @@ const addPages=n=>act(()=>{if(!(n>0))return;const k=TD();
   S.book.log[k]=pagesOn(k)+n;S.book.read=Math.min(S.book.total,S.book.read+n);
   (S.book.ev=S.book.ev||[]).push({id:uid(),day:k,n,at:Date.now()});});
 const delPages=id=>act(()=>{const e=(S.book.ev||[]).find(x=>x.id===id);if(!e)return;
-  tombAdd('bk:'+id);S.book.ev=S.book.ev.filter(x=>x.id!==id);
+  S.book.ev=S.book.ev.filter(x=>x.id!==id);
   S.book.log[e.day]=Math.max(0,(S.book.log[e.day]||0)-e.n);
   if(!S.book.log[e.day])delete S.book.log[e.day];
   S.book.read=Math.max(0,S.book.read-e.n);});
 const setBook=(t,total,read)=>act(()=>{S.book.title=t||S.book.title;
   S.book.total=Math.max(1,Math.round(total)||S.book.total);
   S.book.read=Math.max(0,Math.min(S.book.total,Math.round(read)));});
-const toggleTask=id=>act(()=>{const t=S.work.find(x=>x.id===id);if(!t)return;
-  t.done=!t.done;if(t.done){t.prev=t.list;t.list='done';t.sdone=t.steps;}else{t.list=t.prev||'todo';}});
-const nextList=id=>act(()=>{const t=S.work.find(x=>x.id===id);if(!t||t.done)return;
-  const i=LISTS.findIndex(l=>l[0]===t.list);if(i<0||i>=LISTS.length-1)return;
-  t.list=LISTS[i+1][0];if(t.list==='done'){t.done=true;t.sdone=t.steps;}});
+
 
 /* ---------- ekranlar ---------- */
 /* Default: real proqram — cihaz özü qərar verir (PC-də PC, telefonda telefon).
@@ -1274,7 +1169,6 @@ let barePick=/[?&]v=phone/.test(location.search)?'phone':(/[?&]v=pc/.test(locati
 document.body.classList.toggle('standalone',STANDALONE);
 const MODES=[['pc','PC'],['phone','Telefon'],['both','Yan-yana']];
 let mode=(innerWidth<900?'phone':'both');
-const tabOf={pc:'work',phone:'life'};   /* cihaza görə ilk açılan bölmə */
 let xpOpen=null;
 
 function drawChrome(){
@@ -1291,12 +1185,10 @@ function surface(kind){
   const phone=kind==='phone';
   const app=el('div',{class:'app'+(phone?' is-phone':'')});
   const tabs=el('div',{class:'tabs2',role:'tablist'},
-    ['life','work'].map(id=>el('button',{class:tabOf[kind]===id?'on':'',role:'tab','aria-selected':String(tabOf[kind]===id),
-      text:id==='life'?'Life':'Work',onclick:()=>{tabOf[kind]=id;xpOpen=null;draw();toTop();}})));
+    el('button',{class:'on',role:'tab','aria-selected':'true',text:'Life'}));
   app.append(el('div',{class:'top'},el('div',{class:'trow'},tabs,
-        phone&&tabOf[kind]==='life'&&statsBtn(kind),phone&&tabOf[kind]==='life'&&setBtn(kind),xpPill(kind)),
-      tabOf[kind]==='life'&&lifeBar(kind)),
-    el('div',{class:'page'},tabOf[kind]==='life'?lifePage(phone,kind):workPage(phone)));
+        phone&&statsBtn(kind),phone&&setBtn(kind),xpPill(kind)),lifeBar(kind)),
+    el('div',{class:'page'},lifePage(phone,kind)));
   if(!phone)return el('div',{class:'frame pc'},
     el('div',{class:'cap'},el('b',{text:'PC'}),'· ',el('span',{text:'masaüstü proqram'})),
     el('div',{class:'win'},el('div',{class:'bar'},el('i'),el('i'),el('i')),el('div',{class:'screen'},app)));
@@ -1468,7 +1360,7 @@ function cardSmoke(){
     stack(tapes,tod.length,tod.map((x,i)=>({id:'sm'+x.i,time:hhmm(x.t),
       label:tf('sm.nth',lang()==='az'?ord(i+1):(i+1)),del:()=>delSmoke(x.t),
       ed:{fields:[{k:'t',type:'time',value:hhmm(x.t),lab:'Saat'}],
-        save:w=>act(()=>{const ix=S.smoke.indexOf(x.t);if(ix>=0){tombAdd('sm:'+x.t);S.smoke[ix]=atTime(k,w.t);}
+        save:w=>act(()=>{const ix=S.smoke.indexOf(x.t);if(ix>=0)S.smoke[ix]=atTime(k,w.t);
           S.smoke.sort((a,b)=>a-b);})}}))),
     el('div',{class:'num'},String(n),el('small',{text:'ədəd'})),
     line&&el('div',{class:'meta'},line),
@@ -1534,9 +1426,6 @@ function cardKcal(){
     addFood(inp.value.trim(),r.reduce((a,b)=>a+b.kcal,0));};
   const go=el('button',{class:'go',text:'+',disabled:true,'aria-label':'Əlavə et',onclick:send});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-  /* iOS Safari-də birbaşa arxa kameranı açır */
-  const pick=el('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,
-    onchange:e=>{const fl=e.target.files&&e.target.files[0];e.target.value='';if(fl)analysePhoto(fl);}});
   /* əl ilə: yeməyin adı + qramaj */
   const mName=el('input',{class:'nm',type:'text',placeholder:'yeməyin adı','aria-label':'Yeməyin adı',oninput:()=>upd()});
   const mG=el('input',{class:'n',type:'number',inputmode:'numeric',min:'1',step:'10',placeholder:'qram','aria-label':'Qramaj',oninput:()=>upd()});
@@ -1550,8 +1439,6 @@ function cardKcal(){
     const r=byGram(nm,g);addFood(r.name+' · '+g+' q',r.kcal);};
   const mGo=el('button',{class:'go',text:'+',disabled:true,'aria-label':'Əl ilə əlavə et',onclick:mSend});
   [mName,mG].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')mSend();}));
-  const cam=el('button',{class:'cam'+(shotBusy?' busy':''),'aria-label':'Yeməyin şəklini çək',title:'Şəkil çək və ya yüklə',
-    disabled:shotBusy,onclick:()=>pick.click()},shotBusy?el('span',{class:'spin'}):ico('cam',20));
   const left=lim-c;
   const sweet=left>=180?tf('fd.sweetFit'):left>=60?tf('fd.sweetLight'):tf('fd.sweetNone');
   return el('section',{class:'card glow'},
@@ -1559,13 +1446,7 @@ function cardKcal(){
     dayNav('food'),calBox('food'),
     el('div',{class:'num'},String(c),el('small',{},'/ ',numEdit('kcal',lim,v=>String(v),v=>setOpt('kcal',Math.max(500,v)),'50'),' kkal')),
     el('div',{class:'prog'+(c>lim?' over':c<lim*.8?' good':'')},el('i',{style:{width:p+'%'}})),
-    ro?roNote():el('div',{class:'form'},inp,go,cam),!ro&&pick,!ro&&gs,
-    !ro&&shotView&&el('div',{class:'shot'},
-      shotView.thumb?el('img',{src:shotView.thumb,alt:''}):el('span',{class:'spin',style:{margin:'0 18px'}}),
-      shotView.st==='load'?el('span',{class:'t'},'Şəkil oxunur…',el('small',{text:'Gemini · 1 sorğu'}))
-      :shotView.st==='ok'?el('span',{class:'t'},shotView.name,el('small',{text:tf('fd.added',shotView.kcal)}))
-      :el('span',{class:'t',style:{fontWeight:'600',fontSize:'13px'},text:shotView.msg}),
-      el('button',{class:'del',text:'×','aria-label':'Bağla',onclick:()=>{shotView=null;draw();}})),
+    ro?roNote():el('div',{class:'form'},inp,go),!ro&&gs,
     !ro&&el('div',{class:'bedit'},mName,mG,mGo),!ro&&mOut,
     !ro&&el('div',{class:'chips'},['1 çay şəkərlə','1 şokolad','2 paxlava','1 alma','1 qutab'].map(t=>
       el('button',{text:t,onclick:()=>{const r=parseFood(t);addFood(t,r.reduce((a,b)=>a+b.kcal,0));}}))),
@@ -1619,238 +1500,17 @@ function cardSport(){
 
 /* ===== Ayarlar: görünüş, dil, hədlər, açar, sıfırlama ===== */
 
-/* =======================================================================
-   Google Drive sinxronu. Qovluq icazəsi yox — yalnız proqramın öz faylı
-   (drive.file). Dəyişiklik olanda göndərilir, fasilələrlə yoxlanılır.
-   ======================================================================= */
-const DFILE='life-os-data.json';
-let gisReady=false,tokClient=null,dTok='',dExp=0;
-let syncMsg='',syncBusy=false,pushTimer=null,pullTimer=null,lastPushed=0;
-const sy=()=>(S.sync=S.sync||{cid:'',fileId:'',on:false,last:0,pushedAt:0});
-const dirty=()=>(+S.at||0)>(+(sy().pushedAt||0));
-function loadGis(){
-  if(gisReady)return Promise.resolve();
-  if(window.google&&google.accounts&&google.accounts.oauth2){gisReady=true;return Promise.resolve();}
-  return new Promise((ok,no)=>{
-    const t=document.createElement('script');
-    t.src='https://accounts.google.com/gsi/client';t.async=true;t.defer=true;
-    t.onload=()=>{gisReady=true;ok();};
-    t.onerror=()=>no(new Error('Google skripti yüklənmədi'));
-    document.head.appendChild(t);});}
-function needTok(interactive){
-  return new Promise((ok,no)=>{
-    if(dTok&&Date.now()<dExp-60000)return ok(dTok);
-    const cid=(sy().cid||'').trim();
-    if(!cid)return no(new Error('Client ID yoxdur'));
-    if(!gisReady||!(window.google&&google.accounts&&google.accounts.oauth2))
-      return no(new Error('Google skripti hələ yüklənməyib — bir neçə saniyə sonra bir də bas.'));
-    let done=false;
-    const guard=setTimeout(()=>{if(!done){done=true;
-      no(new Error(interactive
-        ? 'Google pəncərəsi açılmadı. Safari-də Ayarlar → Safari → "Pop-up pəncərələri blokla" söndürülməlidir, sonra bir də bas.'
-        : 'Google cavab vermədi.'));}},45000);
-    try{
-      if(!tokClient||tokClient._cid!==cid){
-        tokClient=google.accounts.oauth2.initTokenClient({
-          client_id:cid,
-          scope:'https://www.googleapis.com/auth/drive.file',
-          callback:()=>{}});
-        tokClient._cid=cid;}
-      tokClient.callback=resp=>{
-        if(done)return;done=true;clearTimeout(guard);
-        if(resp&&resp.access_token){
-          dTok=resp.access_token;dExp=Date.now()+(+resp.expires_in||3600)*1000;ok(dTok);}
-        else no(new Error((resp&&resp.error_description)||(resp&&resp.error)||'İcazə alınmadı'));};
-      tokClient.error_callback=e=>{
-        if(done)return;done=true;clearTimeout(guard);
-        no(new Error((e&&e.type==='popup_closed')?'Google pəncərəsi bağlandı.'
-          :(e&&e.type==='popup_failed_to_open')?'Safari pop-up pəncərəsini bloklayıb. Ayarlar → Safari → "Pop-up pəncərələri blokla" söndür, sonra bir də bas.'
-          :((e&&e.message)||'İcazə alınmadı')));};
-      tokClient.requestAccessToken({prompt:interactive?'consent':''});
-    }catch(e){done=true;clearTimeout(guard);no(e);}});}
-async function dFetch(url,opt){
-  const o=opt||{};o.headers=Object.assign({},o.headers,{Authorization:'Bearer '+dTok});
-  let r=await fetch(url,o);
-  if(r.status===401){dTok='';await needTok(false);
-    o.headers.Authorization='Bearer '+dTok;r=await fetch(url,o);}
-  return r;}
-async function findFile(){
-  if(sy().fileId)return sy().fileId;
-  const q=encodeURIComponent("name='"+DFILE+"' and trashed=false");
-  const r=await dFetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,modifiedTime)&pageSize=5');
-  if(!r.ok)throw new Error('Drive '+r.status);
-  const d=await r.json();
-  if(d.files&&d.files.length){S.sync.fileId=d.files[0].id;save0();return S.sync.fileId;}
-  const c=await dFetch('https://www.googleapis.com/drive/v3/files',
-    {method:'POST',headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({name:DFILE,mimeType:'application/json'})});
-  if(!c.ok)throw new Error('Drive '+c.status);
-  const f=await c.json();S.sync.fileId=f.id;save0();return f.id;}
-function payload(){
-  const c=JSON.parse(JSON.stringify(S));
-  delete c.sync;   /* Client ID və fayl id-si cihaza aiddir; API açarı sinxronlaşır */
-  return c;}
-function save0(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-async function pushNow(manual){
-  if(!sy().on||syncBusy)return;
-  syncBusy=true;if(manual){syncMsg='Göndərilir…';draw();}
-  try{
-    await loadGis();await needTok(false);
-    const id=await findFile();
-    /* Əvvəl Drive-dakını oxu və birləşdir — orada olan qeyd silinmir. */
-    try{
-      const g=await dFetch('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media');
-      if(g.ok){const tx=await g.text();
-        if(tx&&tx.trim()){const dd=JSON.parse(tx);
-          if(dd&&typeof dd==='object'&&Array.isArray(dd.smoke)){
-            const bf=bodyStr();bak();mergeIn(dd);
-            if(bodyStr()!==bf)save0();}}}
-    }catch(e){}
-    const r=await dFetch('https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',
-      {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
-    if(!r.ok)throw new Error('Drive '+r.status);
-    lastPushed=S.at||Date.now();S.sync.pushedAt=lastPushed;S.sync.last=Date.now();save0();
-    syncMsg='Göndərildi · '+hhmm(S.sync.last);
-  }catch(e){syncMsg='Göndərilmədi: '+(e&&e.message||e);}
-  syncBusy=false;draw();}
-const weight=o=>((o&&o.smoke||[]).length)+((o&&o.money||[]).length)+((o&&o.food||[]).length)
-  +((o&&o.book&&o.book.ev||[]).length)+((o&&o.sport&&o.sport.ev||[]).length);
-function bodyStr(){const c=payload();delete c.at;return JSON.stringify(c);}
-/* ------------------------------------------------------------------
-   BİRLƏŞDİRMƏ. Drive-dakı məlumat bu cihazdakının üstündən yazılmır —
-   ikisi birləşir. Qeyd yalnız silindiyi üçün yox olur ('tomb'), köhnə
-   nüsxə yeni nüsxəni heç vaxt silə bilmir.
-   ------------------------------------------------------------------ */
-function mergeIn(d){
-  const TT=Object.assign({},d.tomb||{},S.tomb||{});
-  const cut=Date.now()-120*864e5;
-  for(const k in TT)if(TT[k]<cut)delete TT[k];
-  const newer=(+d.at||0)>(+S.at||0);
-  const A=newer?d:S,B=newer?S:d;            /* A — daha yeni nüsxə */
-  const sm={};
-  [].concat(S.smoke||[],d.smoke||[]).forEach(t=>{t=+t;if(t&&!TT['sm:'+t])sm[t]=1;});
-  const smoke=Object.keys(sm).map(Number).sort((a,b)=>a-b);
-  const uni=(p,x,y,byAt)=>{const m={},o1=[];
-    [].concat(y||[],x||[]).forEach(o=>{
-      if(!o||!o.id||TT[p+o.id])return;
-      const q=m[o.id];
-      if(!q){m[o.id]=o;o1.push(o.id);}
-      else if((+o.up||0)>=(+q.up||0))m[o.id]=o;});
-    const r=o1.map(k=>m[k]);
-    return byAt?r.sort((a,b)=>(+a.at||0)-(+b.at||0)):r;};
-  const oSL=Object.assign({},(B.sport||{}).log||{},(A.sport||{}).log||{});
-  const oBL=Object.assign({},(B.book||{}).log||{},(A.book||{}).log||{});
-  const out=Object.assign({},B,A);
-  out.smoke=smoke;
-  out.smokeOld=Object.assign({},B.smokeOld||{},A.smokeOld||{});
-  out.money=uni('mo:',A.money,B.money,1);
-  out.food=uni('fd:',A.food,B.food,1);
-  out.cats=uni('ct:',A.cats,B.cats,0);
-  out.work=uni('wk:',A.work,B.work,0);
-  out.sport=Object.assign({},B.sport||{},A.sport||{});
-  out.sport.ev=uni('sp:',(A.sport||{}).ev,(B.sport||{}).ev,1);
-  out.book=Object.assign({},B.book||{},A.book||{});
-  out.book.ev=uni('bk:',(A.book||{}).ev,(B.book||{}).ev,1);
-  out.ai=Object.assign({},B.ai||{},A.ai||{});
-  out.ai.key=((S.ai||{}).key||'')||((d.ai||{}).key||'');
-  out.ai.log={};
-  const L1=(B.ai||{}).log||{},L2=(A.ai||{}).log||{};
-  for(const k in L1)out.ai.log[k]=L1[k];
-  for(const k in L2)out.ai.log[k]=Math.max(out.ai.log[k]||0,L2[k]);
-  out.ai.cache=Object.assign({},(B.ai||{}).cache||{},(A.ai||{}).cache||{});
-  out.tomb=TT;
-  out.at=Math.max(+d.at||0,+S.at||0);
-  const keep=S.sync;
-  S=out;S.sync=keep;
-  /* gün cədvəlləri qeydlərdən yenidən qurulur */
-  S.sport.log={};S.book.log={};
-  const sd={};(S.sport.ev||[]).forEach(e=>{sd[e.day]=1;});
-  for(const k in sd)reSport(k);
-  const bd={};(S.book.ev||[]).forEach(e=>{bd[e.day]=1;});
-  for(const k in bd)reBook(k);
-  for(const k in oSL)if(!S.sport.log[k]&&!sd[k])S.sport.log[k]=oSL[k];
-  for(const k in oBL)if(!S.book.log[k]&&!bd[k])S.book.log[k]=oBL[k];
-}
-async function pullNow(manual,first){
-  if(!sy().on||syncBusy)return;
-  syncBusy=true;if(manual){syncMsg='Yoxlanılır…';draw();}
-  try{
-    await loadGis();await needTok(false);
-    const id=await findFile();
-    const r=await dFetch('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media');
-    if(r.status===404){S.sync.fileId='';save0();throw new Error('Fayl tapılmadı');}
-    if(!r.ok)throw new Error('Drive '+r.status);
-    const txt=await r.text();
-    if(txt&&txt.trim()){
-      const d=JSON.parse(txt);
-      /* Üstünə yazmaq yox — birləşdirmək. */
-      const ok1=d&&typeof d==='object'&&Array.isArray(d.smoke);
-      if(ok1){
-        const before=bodyStr(),rw=weight(d);
-        bak();
-        mergeIn(d);
-        const after=bodyStr();
-        if(after!==before){
-          syncMsg='Yeni məlumat birləşdirildi · '+hhmm(Date.now());
-          S.sync.last=Date.now();save();            /* nəticə geri də göndərilir */
-          syncBusy=false;draw();return;}
-        if(weight(S)>rw){                           /* Drive-da az qeyd var */
-          S.sync.last=Date.now();save0();syncBusy=false;draw();pushNow(false);return;}
-      }}
-    S.sync.last=Date.now();save0();
-    syncMsg=manual?'Dəyişiklik yoxdur · '+hhmm(S.sync.last):syncMsg;
-  }catch(e){syncMsg='Alınmadı: '+(e&&e.message||e);}
-  syncBusy=false;draw();}
-function schedulePush(){
-  if(!sy().on)return;
-  clearTimeout(pushTimer);
-  pushTimer=setTimeout(()=>{if(dirty())pushNow(false);},2500);}
-function syncLoop(){
-  clearInterval(pullTimer);
-  if(!sy().on)return;
-  /* hər 20 saniyə: göndərilməmiş dəyişiklik varsa göndər, yoxsa Drive-ı yoxla.
-     Beləcə internet kəsilib qayıdanda qeydlər özü gedir. */
-  pullTimer=setInterval(()=>{if(document.hidden)return;
-    if(dirty())pushNow(false);else pullNow(false);},20000);}
-async function connectDrive(){
-  const cid=(sy().cid||'').trim();
-  if(!cid){syncMsg='Əvvəlcə Client ID yaz.';draw();return;}
-  if(!gisReady){syncMsg='Google skripti yüklənir… bir neçə saniyədən sonra bir də bas.';loadGis().then(()=>{syncMsg='Hazırdır — "Drive-a qoş" bas.';draw();}).catch(e=>{syncMsg='Google skripti yüklənmədi: '+(e&&e.message||e);draw();});draw();return;}
-  /* popup birbaşa toxunuş anında açılmalıdır — əvvəlində await qoymuruq */
-  const p=needTok(true);
-  syncBusy=true;syncMsg='Google icazəsi gözlənilir…';draw();
-  try{
-    await p;
-    const first=!sy().last;
-    S.sync.on=true;save0();
-    syncBusy=false;
-    await pullNow(true,first);
-    if(first||dirty())await pushNow(true);
-    syncLoop();
-    syncMsg='Qoşuldu · '+hhmm(Date.now());
-  }catch(e){syncBusy=false;S.sync.on=false;save0();
-    syncMsg='Qoşulmadı: '+(e&&e.message||e);}
-  draw();}
-function disconnectDrive(){
-  S.sync.on=false;dTok='';dExp=0;clearInterval(pullTimer);clearTimeout(pushTimer);
-  save0();syncMsg='Ayrıldı. Drive-dakı fayl silinmir.';draw();}
-addEventListener('visibilitychange',()=>{if(document.hidden||!sy().on)return;
-  if(dirty())pushNow(false);else pullNow(false);});
-addEventListener('online',()=>{if(sy().on){if(dirty())pushNow(false);else pullNow(false);}});
 
-let mdlBusy=false,mdlList=[],mdlMsg='',bkMsg='';
+let bkMsg='';
 /* --- ehtiyat nüsxə: bütün məlumatı bir JSON faylına yığ / geri yüklə --- */
 function backupName(){return 'life-os-'+TD()+'.json';}
 function exportData(){
   try{
-    /* API açarı nüsxəyə düşməsin — fayl Drive-a gedə bilər */
-    const copy=JSON.parse(JSON.stringify(S));
-    if(copy.ai)copy.ai.key='';
-    const blob=new Blob([JSON.stringify(copy)],{type:'application/json'});
+    const blob=new Blob([JSON.stringify(S)],{type:'application/json'});
     const u=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=u;a.download=backupName();document.body.appendChild(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},1500);
-    bkMsg='Fayl endirildi: '+backupName()+' — onu Google Drive-a at.';draw();
+    bkMsg='Fayl endirildi: '+backupName();draw();
   }catch(e){bkMsg='Alınmadı: '+(e&&e.message||e);draw();}}
 function importData(file){
   if(!file)return;
@@ -1860,31 +1520,14 @@ function importData(file){
       const d=JSON.parse(String(r.result));
       if(!d||typeof d!=='object'||!Array.isArray(d.smoke)||!Array.isArray(d.money))
         throw new Error('Bu fayl proqramın nüsxəsinə oxşamır.');
-      const myKey=(S.ai&&S.ai.key)||'';
-      S=d;S.ai=S.ai||{};if(!S.ai.key)S.ai.key=myKey;   /* cihazdakı açar qalsın */
+      snapPut('fayldan bərpadan əvvəl');
+      S=d;delete S.sync;delete S.tomb;delete S.ai;delete S.work;delete S.board;
       save();
       bkMsg='Bərpa olundu: '+d.smoke.length+' siqaret, '+d.money.length+' xərc sətri.';
       location.reload();
     }catch(e){bkMsg='Alınmadı: '+(e&&e.message||e);draw();}};
   r.onerror=()=>{bkMsg='Fayl oxunmadı.';draw();};
   r.readAsText(file);}
-async function listModels(){
-  const key=(S.ai.key||'').trim();
-  if(!key){mdlMsg='Əvvəlcə açarı yapışdır.';draw();return;}
-  mdlBusy=true;mdlMsg='';draw();
-  try{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
-      {headers:{'x-goog-api-key':key}});
-    if(!r.ok){let m='';try{const j=await r.json();m=j.error&&j.error.message||'';}catch(e){}
-      mdlBusy=false;mdlMsg='Alınmadı ('+r.status+')'+(m?': '+m:'');draw();return;}
-    const d=await r.json();
-    mdlList=(d.models||[])
-      .filter(m=>(m.supportedGenerationMethods||[]).indexOf('generateContent')>=0)
-      .map(m=>String(m.name||'').replace(/^models\//,''))
-      .filter(n=>!/tts|image|embedding|aqa/i.test(n)).sort().slice(0,30);
-    mdlBusy=false;mdlMsg=mdlList.length?('Açarın '+mdlList.length+' modelə icazə verir — birini seç.')
-      :'Model tapılmadı.';draw();
-  }catch(e){mdlBusy=false;mdlMsg='Şəbəkə xətası.';draw();}}
 function cardSet(){
   const th=S.set.theme||'dark',L=lang();
   const sgrp=(h,...kids)=>el('div',{class:'sgrp'},el('h4',{text:h}),kids);
@@ -1902,54 +1545,28 @@ function cardSet(){
     sgrp('Siqaret',
       srow('Siqaret hədəfi',numEdit('s-goal',S.set.smokeGoal,v=>String(v),v=>setOpt('smokeGoal',Math.max(1,Math.round(v)))))),
     sgrp('Yemək',srow('Gündəlik kalori',numEdit('s-kcal',S.set.kcal,v=>String(v),v=>setOpt('kcal',Math.max(500,v)),'50'))),
-    sgrp('Gemini',keyLine(),
-      el('div',{class:'srow'},el('span',{class:'sl',text:'Model'}),
-        el('input',{class:'mdl',type:'text',value:S.ai.model,spellcheck:'false',autocapitalize:'off',
-          'aria-label':'Model adı',placeholder:'gemini-3.5-flash-lite',
-          onchange:e=>{const v=e.target.value.trim();if(v){S.ai.model=v;save();draw();}}})),
-      !mdlList.length&&el('div',{class:'chips mdls'},['gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-flash-latest'].map(m=>
-        el('button',{class:S.ai.model===m?'on':'',text:m,onclick:()=>{S.ai.model=m;save();draw();}}))),
-      el('div',{class:'minor'},el('button',{text:mdlBusy?'Yoxlanılır…':'Açarımdakı modelləri göstər',
-        disabled:mdlBusy,onclick:listModels})),
-      mdlList.length?el('div',{class:'chips mdls'},mdlList.map(m=>
-        el('button',{class:S.ai.model===m?'on':'',text:m,onclick:()=>{S.ai.model=m;save();draw();}}))):null,
-      mdlMsg?el('div',{class:'hintline',text:mdlMsg}):null,
-      el('div',{class:'hintline',text:'Xəta "404" və ya "model not found" olsa, modeli burada dəyiş.'}),
-      srow('Gündəlik sorğu həddi',numEdit('s-lim',S.ai.limit,v=>String(v),v=>{S.ai.limit=Math.max(1,Math.round(v));save();draw();}))),
     sgrp('Versiya',
       el('div',{class:'srow'},el('span',{class:'sl',text:'Proqram'}),el('b',{text:BUILD})),
       el('div',{class:'hintline',text:'Yeni fayl yüklədikdən sonra bu tarix dəyişməlidir. Dəyişmirsə brauzer köhnəsini keşdən verir.'})),
-    sgrp('Sinxron (Google Drive)',
-      el('div',{class:'srow'},el('span',{class:'sl',text:'Client ID'}),
-        el('input',{class:'mdl',type:'text',value:sy().cid||'',spellcheck:'false',autocapitalize:'off',
-          'aria-label':'Google Client ID',placeholder:'….apps.googleusercontent.com',
-          onchange:e=>{S.sync.cid=e.target.value.trim();save0();draw();}})),
+    sgrp('Bu cihazdakı nüsxələr',
+      snaps().length?el('div',{class:'snaps'},snaps().map((x,i)=>el('div',{class:'srow'},
+        el('span',{class:'sl'},fmtDay(ds(new Date(x.at)))+' '+hhmm(x.at),
+          el('small',{text:x.n.sig+' siqaret · '+x.n.xrc+' xərc · '+x.n.shf+' səhifə'+(x.tag?' · '+x.tag:'')})),
+        el('button',{class:'bk',onclick:()=>{
+          if(!confirm(t('Bu hala qaytarılsın? Hazırkı vəziyyət də nüsxələnəcək.')))return;
+          if(snapRestore(i))alert(t('Qaytarıldı.'));else alert(t('Nüsxə oxunmadı.'));}},'Qaytar'))))
+        :el('div',{class:'hintline',text:'Hələ nüsxə yoxdur.'}),
       el('div',{class:'bkrow'},
-        sy().on
-          ? el('button',{class:'bk',disabled:syncBusy,onclick:()=>pullNow(true)},syncBusy?'Gözlə…':'İndi yenilə')
-          : el('button',{class:'bk on',disabled:syncBusy,onclick:connectDrive},syncBusy?'Gözlə…':'Drive-a qoş'),
-        sy().on&&el('button',{class:'bk',disabled:syncBusy,onclick:()=>pushNow(true)},'İndi göndər'),
-        sy().on&&el('button',{class:'bk on',disabled:syncBusy,onclick:()=>{dTok='';dExp=0;connectDrive();}},'Yenidən icazə ver'),
-        sy().on&&el('button',{class:'bk',onclick:disconnectDrive},'Ayır')),
-      syncMsg?el('div',{class:'hintline',style:{color:'var(--ink)'},text:syncMsg}):null,
-      sy().on?el('div',{class:'hintline',text:'Bu cihaz: '+(dirty()?'göndəriləcək dəyişiklik var':'Drive ilə eynidir')
-        +(sy().last?' · son yoxlama '+hhmm(sy().last):'')}):null,
-      el('div',{class:'hintline',text:sy().on
-        ? 'Dəyişiklik olanda avtomatik göndərilir, hər 20 saniyədə və proqramı açanda yoxlanılır. İki cihazın qeydləri birləşir — heç biri digərini silmir.'
-        : 'Google Cloud-da OAuth Client ID yarat (Web application), icazəli ünvan: '+location.origin+'. Sonra bura yapışdır və "Drive-a qoş" bas.'})),
-    sgrp('Ehtiyat nüsxə',
-      hasBak()?el('div',{class:'bkrow'},
-        el('button',{class:'bk on',onclick:()=>{
-          if(restoreBak())alert('Sinxrondan əvvəlki nüsxə qaytarıldı.');
-          else alert('Ehtiyat nüsxə oxunmadı.');}},'Sinxrondan əvvəlki hala qaytar')):null,
-      hasBak()?el('div',{class:'hintline',text:'Hər sinxrondan əvvəl bu cihazın son halı saxlanılır. Məlumat azalıbsa bir toxunuşla qaytarılır.'}):null,
+        el('button',{class:'bk on',onclick:()=>{bkMsg=snapPut('əl ilə')?t('Nüsxə götürüldü.'):t('Yaddaşda yer çatmadı.');draw();}},'İndi nüsxə götür')),
+      el('div',{class:'hintline',text:'Proqram açılanda gündə bir dəfə özü nüsxə götürür, son 8-i saxlanılır. Hamısı bu cihazın öz yaddaşındadır — internet lazım deyil.'})),
+    sgrp('Fayl nüsxəsi',
       el('div',{class:'bkrow'},
         el('button',{class:'bk',onclick:exportData},'Nüsxə yüklə'),
         el('label',{class:'bk'},'Nüsxədən bərpa et',
           el('input',{type:'file',accept:'.json,application/json',hidden:true,
             onchange:e=>{const f=e.target.files&&e.target.files[0];e.target.value='';importData(f);}}))),
       bkMsg?el('div',{class:'hintline',style:{color:'var(--ink)'},text:bkMsg}):null,
-      el('div',{class:'hintline',text:'Bütün qeydlər bir JSON faylına yığılır (API açarı daxil deyil). Onu Google Drive-a və ya özünə göndər — cihaz dəyişsə də məlumat qalır.'})),
+      el('div',{class:'hintline',text:'Bütün qeydlər bir JSON faylına yığılır. Cihaz dəyişəndə və ya telefonla kompüter arasında məlumatı bu fayl ilə köçür.'})),
     sgrp('Məlumat',
       el('div',{class:'minor'},el('button',{style:{color:'var(--pk)'},text:'Hamısını sıfırla',
         onclick:()=>{S=seed();save();draw();}})),
@@ -1996,32 +1613,20 @@ function cardBook(){
       el('button',{class:'go',text:'✓','aria-label':'Yadda saxla',onclick:()=>{bookEdit=false;setBook(nm.value.trim(),+tp.value,+rd.value);}})));}
 
 function cardStats(){
-  const n=askedToday();
-  const body=[];
-  for(const kind of ['day','week','month','custom']){
-    if(kind!==shownKind)continue;
-    const st=stats(kind),key=kind+':'+st.dövr,c=S.ai.cache[key];
-    if(!c)continue;
-    const stale=c.fp!==fp(st);
-    body.push(el('div',{},
-      el('div',{class:'aires'+(c.err?' err':''),text:c.text}),
-      el('div',{class:'aifoot'},
-        el('span',{text:RANGES[kind]+' · '+pad(new Date(c.at).getHours())+':'+pad(new Date(c.at).getMinutes())+(c.local?' · '+tf('st.local'):c.err?'':' · '+tf('st.cached'))}),
-        stale&&el('span',{style:{color:'var(--pk2)'},text:t('məlumat dəyişib')}),
-        el('button',{text:tf('st.again'),onclick:()=>runStats(kind,true)}),
-        el('button',{text:'Bağla',onclick:()=>{delete S.ai.cache[key];shownKind='';save();draw();}}))));
-  }
+  const out=statOut&&statOut.kind===shownKind?statOut:null;
   return el('section',{class:'card'},
     el('div',{class:'ch'},el('h3',{},ico('chart',17),' Analitika'),
-      el('div',{class:'sub',text:tf('st.req',n,S.ai.limit)})),
-    el('div',{class:'ai'},['day','week','month'].map(k=>{
-      const st=stats(k),has=!!S.ai.cache[k+':'+st.dövr];
-      return el('button',{class:(aiBusy===k?'busy ':'')+(has?'on':''),disabled:!!aiBusy,
-        onclick:()=>runStats(k,false)},
-        aiBusy===k?el('span',{class:'spin'}):null,RANGES[k]);})),
+      el('div',{class:'sub',text:fmtLong(TD())})),
+    el('div',{class:'ai'},['day','week','month'].map(k=>
+      el('button',{class:shownKind===k?'on':'',onclick:()=>runStats(k)},RANGES[k]))),
     rangePick(),
-    body.length?body:el('div',{class:'hintline',text:tf('st.hint')}),
-    keyLine());}
+    out?el('div',{},
+      el('div',{class:'aires',text:out.text}),
+      el('div',{class:'aifoot'},
+        el('span',{text:RANGES[out.kind]+' · '+out.dövr}),
+        el('button',{text:'Yenidən hesabla',onclick:()=>runStats(out.kind)}),
+        el('button',{text:'Bağla',onclick:()=>{statOut=null;shownKind='';draw();}})))
+      :el('div',{class:'hintline',text:'Dövrü seç — hesablama bu cihazda aparılır, internet lazım deyil.'}));}
 
 /* seçilmiş tarix aralığı: proqramın ilk günündən bu günə qədər istənilən dövr */
 function rangePick(){
@@ -2030,7 +1635,7 @@ function rangePick(){
     onchange:e=>{rFrom=e.target.value;draw();}});
   const to=el('input',{type:'date',value:rTo||td,min:fd,max:td,'aria-label':'Son tarix',
     onchange:e=>{rTo=e.target.value;draw();}});
-  const st=stats('custom'),has=!!S.ai.cache['custom:'+st.dövr];
+  const st=stats('custom');
   return el('div',{class:'rng'},
     el('div',{class:'rng-h'},el('h4',{text:'Tarix aralığı'}),
       el('span',{text:tf('st.days',st.gün)})),
@@ -2041,16 +1646,9 @@ function rangePick(){
       el('button',{text:'Bu ay',onclick:()=>{rFrom=td.slice(0,7)+'-01';rTo=td;draw();}}),
       el('button',{text:'Keçən ay',onclick:()=>{const m=mAdd(td.slice(0,7),-1),p=m.split('-').map(Number);
         rFrom=m+'-01';rTo=m+'-'+pad(new Date(p[0],p[1],0).getDate());draw();}}),
-      el('button',{class:'go2'+(aiBusy==='custom'?' busy':'')+(has?' on':''),disabled:!!aiBusy,
-        onclick:()=>runStats('custom',false)},
-        aiBusy==='custom'?el('span',{class:'spin'}):null,'Analiz et')));}
+      el('button',{class:'go2'+(shownKind==='custom'?' on':''),
+        onclick:()=>runStats('custom')},'Hesabla')));}
 
-function keyLine(){
-  return el('div',{class:'keyline'},
-    el('span',{class:'lbl',text:S.ai.key?'Gemini açarı qoşulub':'Gemini açarı'}),
-    el('input',{type:'password',value:S.ai.key||'',placeholder:'AI Studio açarı',autocomplete:'off',spellcheck:'false',
-      onchange:e=>{S.ai.key=e.target.value.trim();save();draw();}}),
-    el('span',{class:'lbl',style:{flex:'1 1 100%'},text:S.ai.key?tf('st.keySaved'):tf('st.keyNote')}));}
 
 function cardMenu(){
   const plan=planOf(TD()),tot=plan.reduce((a,b)=>a+b[2],0);
@@ -2061,136 +1659,6 @@ function cardMenu(){
     el('div',{class:'minor'},el('button',{class:'',text:'Menyunu kalorilərə yaz',onclick:()=>act(()=>{
       plan.forEach(([w,t,kc])=>S.food.push({id:uid(),day:TD(),t:w.toLowerCase()+': '+t,kcal:kc,at:Date.now()}));})})));}
 
-/* =======================================================================
-   Fikir tutmaq: ağlına gələni yaz və ya səslə de — "Fikirlər" lövhəsinə düşür.
-   ======================================================================= */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recOn=false,recObj=null,recText='',recMsg='',recGot=false,kbdHint=false;
-let recFinal='',recWant=false,recTries=0;
-const FATAL={'not-allowed':1,'service-not-allowed':1,'audio-capture':1,'language-not-supported':1,'bad-grammar':1};
-/* Brauzer hər dili tanımır: az-AZ alınmasa türk, sonra ingilis dilinə keçir */
-const MICL=['az-AZ','tr-TR','en-US'];
-const micLang=()=>MICL[Math.min(S.set.micL||0,MICL.length-1)];
-const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)
-  ||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const DENY=IOS
-  ? 'Mikrofona icazə verilməyib. Safari-də ünvan sətrindəki «ᴀA» ikonuna bas → Veb Sayt Ayarları → Mikrofon → İcazə ver. Həm də Ayarlar → Ümumi → Klaviatura → Diktə açıq olmalıdır. Alınmasa qutuya toxun və klaviaturadakı mikrofonla danış.'
-  : 'Mikrofona icazə verilməyib. Ünvan sətrindəki kilid ikonuna bas → Mikrofon → İcazə ver.';
-const MICERR={
-  'not-allowed':DENY,
-  'service-not-allowed':DENY,
-  'audio-capture':'Mikrofon tapılmadı. Cihazda mikrofonun qoşulu olduğunu yoxla.',
-  'no-speech':'Səs eşidilmədi. Mikrofona yaxın danış və bir də cəhd et.',
-  'network':'Şəbəkə lazımdır — səs tanıma internet üzərindən işləyir.',
-  'aborted':'',
-  'language-not-supported':'Bu brauzer seçilən dili tanımır.'};
-const addIdea=t=>act(()=>{S.work.push({id:uid(),board:'fikir',title:t,due:'',time:'',steps:0,sdone:0,est:0,
-  list:'todo',done:false,at:Date.now()});S.board='fikir';});
-function cardIdea(){
-  const inp=el('input',{type:'text',value:recText,placeholder:'Ağlına gələn fikir…','aria-label':'Yeni fikir',
-    oninput:e=>{recText=e.target.value;go.disabled=!recText.trim();},
-    onkeydown:e=>{if(e.key==='Enter')send();}});
-  const send=()=>{const t=(inp.value||'').trim();if(!t)return;recText='';addIdea(t);};
-  const go=el('button',{class:'go',text:'+',disabled:!recText.trim(),'aria-label':'Fikri saxla',onclick:send});
-  /* Danışılanı yığmaq: bitmiş hissələr recFinal-da toplanır, yalnız son
-     (hələ bitməmiş) hissə üstünə əlavə olunur — belə olanda köhnə sözlər silinmir. */
-  const paint2=()=>{
-    const t=(recFinal+(recInterim?' '+recInterim:'')).replace(/\s+/g,' ').trim();
-    recText=t;
-    const n=document.querySelector('.idea input');if(n)n.value=t;
-    const g=document.querySelector('.idea .go');if(g)g.disabled=!t;};
-  let recInterim='';
-  const startRec=retry=>{
-    try{
-      recObj=new SR();
-      recObj.lang=micLang();recObj.interimResults=true;recObj.continuous=true;recObj.maxAlternatives=1;
-      recGot=false;
-      recObj.onresult=ev=>{
-        recInterim='';
-        for(let i=ev.resultIndex;i<ev.results.length;i++){
-          const r=ev.results[i],txt=r[0]&&r[0].transcript||'';
-          if(r.isFinal){recFinal=(recFinal+' '+txt).replace(/\s+/g,' ').trim();recGot=true;}
-          else recInterim+=txt;}
-        if(recInterim.trim())recGot=true;
-        paint2();};
-      recObj.onerror=ev=>{
-        const code=(ev&&ev.error)||'';
-        if(FATAL[code])recWant=false;
-        /* dili tanımırsa növbəti dilə keç və bir dəfə təkrar cəhd et */
-        if((code==='language-not-supported'||code==='bad-grammar')&&!retry
-           &&(S.set.micL||0)<MICL.length-1){
-          S.set.micL=(S.set.micL||0)+1;save();
-          recMsg='Brauzer "'+MICL[(S.set.micL||1)-1]+'" dilini tanımadı — "'+micLang()+'" ilə sınayıram.';
-          recWant=true;recOn=false;draw();setTimeout(()=>startRec(true),250);return;}
-        if(code==='no-speech'||code==='aborted')return;   /* özü yenidən başlayacaq */
-        recOn=false;
-        recMsg=MICERR[code]!==undefined?(MICERR[code]||''):('Mikrofon xətası: '+code);
-        draw();};
-      recObj.onend=()=>{
-        /* Chrome sessiyanı fasilədə özü bağlayır — istifadəçi dayandırmayıbsa davam et */
-        if(recWant&&recTries<40){recTries++;
-          try{recObj.start();return;}catch(e){}}
-        recOn=false;recWant=false;
-        if(recInterim.trim()){recFinal=(recFinal+' '+recInterim).replace(/\s+/g,' ').trim();recInterim='';}
-        recText=recFinal;
-        if(!recGot&&!recMsg)recMsg='Səs tutulmadı. Bir də cəhd et, ya da klaviaturadakı mikrofonla diktə et.';
-        draw();const n=document.querySelector('.idea input');if(n)n.focus();};
-      recObj.start();recOn=true;recMsg='';draw();
-    }catch(e){recOn=false;recWant=false;recMsg='Mikrofon açılmadı: '+(e&&e.message||e);draw();}};
-  /* iPhone: Safari veb səs tanımanı praktikada vermir — klaviaturanın öz diktəsi açılır */
-  const mic=IOS
-    ? el('button',{class:'mic','aria-label':'Klaviatura ilə danış',title:'Klaviatura ilə danış',
-        onclick:()=>{recMsg='';kbdHint=true;draw();
-          setTimeout(()=>{const n=document.querySelector('.idea input');if(n){n.focus();
-            try{n.setSelectionRange(n.value.length,n.value.length);}catch(e){}}},0);}},ico('mic',20))
-    : (SR&&el('button',{class:'mic'+(recOn?' rec':''),'aria-label':recOn?'Dayandır':'Səslə yaz',
-        title:recOn?'Dayandır':'Səslə yaz',onclick:()=>{
-          if(recOn){recWant=false;try{recObj&&recObj.stop();}catch(e){}return;}
-          recMsg='';recWant=true;recTries=0;recInterim='';
-          recFinal=((document.querySelector('.idea input')||{}).value||'').trim();
-          startRec(false);
-        }},ico('mic',20)));
-  return el('div',{},
-    el('div',{class:'idea'},inp,mic||null,go),
-    recMsg?el('div',{class:'ideahint err'},el('b',{text:recMsg}),
-      el('button',{class:'lnk',text:'Bağla',onclick:()=>{recMsg='';draw();}}))
-    :IOS?el('div',{class:'ideahint'+(kbdHint?' hi':'')},
-        el('b',{text:kbdHint
-          ? 'Klaviaturada boşluq düyməsinin yanındakı mikrofona bas və danış. Bitəndə klaviaturanı bağla, sonra + ilə saxla.'
-          : 'Mikrofona toxun — klaviatura açılacaq, oradakı mikrofonla danış. Fikir "Fikirlər" lövhəsinə düşür.'}))
-    :el('div',{class:'ideahint',text:SR
-        ? (recOn?tf('idea.rec'):tf('idea.hint')+(micLang()!=='az-AZ'?' (dil: '+micLang()+')':''))
-        :tf('idea.hintNoMic')}));}
-
-/* ---------- Work ---------- */
-function workPage(phone){
-  const tabs=el('div',{class:'btabs',role:'tablist'},BOARDS.map(([id,nm])=>
-    el('button',{class:S.board===id?'on':'',role:'tab','aria-selected':String(S.board===id),text:nm,
-      onclick:()=>{S.board=id;save();draw();}})));
-  const ts=S.work.filter(t=>t.board===S.board);
-  const lanes=el('div',{class:'lanes'},LISTS.map(([id,nm,col])=>{
-    const items=ts.filter(t=>t.list===id);
-    return el('section',{class:'lane'},
-      el('div',{class:'lh'},el('span',{class:'dot',style:{background:col}}),el('h4',{text:nm}),el('span',{class:'n',text:String(items.length)})),
-      items.length?items.map(t=>taskCard(t)):el('div',{class:'none',text:'—'}));}));
-  return el('div',{},cardIdea(),tabs,lanes);}
-
-function taskCard(t){
-  const late=!t.done&&!!t.due&&t.due<TD();
-  const segs=el('div',{class:'segs'},Array.from({length:t.steps},(_,i)=>el('i',{class:i<t.sdone?'on':''})));
-  const last=t.list==='done';
-  return el('article',{class:'tk'+(t.done?' done':'')},
-    el('button',{class:'ck',text:'✓','aria-label':'Bitdi',onclick:()=>toggleTask(t.id)}),
-    el('div',{class:'body'},
-      el('div',{class:'ti',text:t.title}),segs,
-      el('div',{class:'ft'},
-        t.due&&el('span',{class:'pill'+(late?' late':''),text:(late?'Gecikib: ':'')+fmtDay(t.due)+' '+t.time}),
-        t.steps>0&&el('span',{text:t.sdone+'/'+t.steps}),
-        t.est>0&&el('span',{text:'⏱ '+Math.floor(t.est/60)+':'+pad(t.est%60)}),
-        !t.due&&!t.steps&&t.at&&el('span',{text:agoShort(t.at)}))),
-    el('button',{class:'next',text:'›','aria-label':'Növbəti mərhələ',disabled:last,onclick:()=>nextList(t.id)}));}
-
-/* ---------- render ---------- */
 function testBar(){
   const cur=barePick||(innerWidth<900?'phone':'pc');
   return el('div',{class:'tbar'},
@@ -2198,16 +1666,14 @@ function testBar(){
     ['pc','phone'].map(k=>el('button',{class:'b'+(cur===k?' on':''),'aria-pressed':String(cur===k),
       text:k==='pc'?'PC':'Telefon',onclick:()=>{barePick=k;draw();toTop();}})));}
 function bare(){
-  /* ana ekrandan açılanda: çərçivə yox, bütün ekran. Dar ekran → Life, geniş → Work */
+  /* ana ekrandan açılanda: çərçivə yox, bütün ekran */
   const phone=barePick?barePick==='phone':innerWidth<900,kind=phone?'phone':'pc';
   const app=el('div',{class:'app'+(phone?' is-phone':'')});
   const tabs=el('div',{class:'tabs2',role:'tablist'},
-    ['life','work'].map(id=>el('button',{class:tabOf[kind]===id?'on':'',role:'tab','aria-selected':String(tabOf[kind]===id),
-      text:id==='life'?'Life':'Work',onclick:()=>{tabOf[kind]=id;xpOpen=null;draw();toTop();}})));
+    el('button',{class:'on',role:'tab','aria-selected':'true',text:'Life'}));
   app.append(el('div',{class:'top'},el('div',{class:'trow'},tabs,
-        phone&&tabOf[kind]==='life'&&statsBtn(kind),phone&&tabOf[kind]==='life'&&setBtn(kind),xpPill(kind)),
-      tabOf[kind]==='life'&&lifeBar(kind)),
-    el('div',{class:'page'},tabOf[kind]==='life'?lifePage(phone,kind):workPage(phone)));
+        phone&&statsBtn(kind),phone&&setBtn(kind),xpPill(kind)),lifeBar(kind)),
+    el('div',{class:'page'},lifePage(phone,kind)));
   const wrap=el('div',{class:'bare'+(phone&&innerWidth>=900?' sim':'')+(TESTMODE?' tst':'')},app);
   if(TESTMODE)wrap.append(testBar());
   return wrap;}
@@ -2228,12 +1694,9 @@ document.addEventListener('click',()=>{if(xpOpen){xpOpen=null;draw();}});
 let wasNarrow=innerWidth<900;
 addEventListener('resize',()=>{const n=innerWidth<900;if(n!==wasNarrow){wasNarrow=n;draw();}});
 $('#rst').addEventListener('click',()=>{S=seed();save();draw();});
-syncSmokeMoney();save0();draw();          /* açılış saxlaması dəyişiklik sayılmır */
-lastPushed=+(sy().pushedAt||0);
-loadGis().catch(()=>{});
-if(sy().on){syncLoop();setTimeout(()=>pullNow(false),1500);}
+syncSmokeMoney();save0();snapAuto();draw();
 setInterval(()=>{const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName);
-  if(!document.hidden&&!xpOpen&&!typing&&!aiBusy&&!shotBusy)draw();},60000);
+  if(!document.hidden&&!xpOpen&&!typing)draw();},60000);
 </script>
 </body>
 </html>
